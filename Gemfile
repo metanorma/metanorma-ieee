@@ -20,6 +20,10 @@ gem "pubid", "~> 2.0"
 eval_gemfile("Gemfile.devel") rescue nil
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-core", "~> 0.2.7" # published flavor/taste table (metanorma-core#18)
+
+# kaleidl loads the LADL label-style profile carried as data under lib/
+# (metanorma-document#215 item 5); dev-bundle test dependency only
+gem "kaleidl", "~> 0.1"
 # moxml 0.5.138's leptris adapter references Leptris::XML::Declaration,
 # which only exists in leptris 1.9.359 (the to_xml regression pair,
 # leptris#1733); pin the coherent 1.9.356-era moxml line
