@@ -1,5 +1,4 @@
 require "isodoc"
-require "twitter_cldr"
 
 module IsoDoc
   module Ieee
