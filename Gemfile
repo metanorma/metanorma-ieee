@@ -9,7 +9,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}" }
 gemspec
 gem "metanorma-mirror", "~> 1.0"
 
-gem "metanorma-standoc", "~> 3.5.7" # Standoc::Document rename
+gem "metanorma-standoc", "~> 3.5.42"
 # released plugin-lutaml 0.7.50 dropped the preprocessor names standoc
 # registers (LutamlDataPreprocessor); main carries them (generic#133)
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
