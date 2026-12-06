@@ -312,7 +312,7 @@ RSpec.describe Metanorma::Ieee::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref>Aluffi, P., D. Anderson, M. Hering, M. Mustaţă, and S. Payne, “Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday,” <em><em>London Mathematical Society Lecture Note Series</em> (N.S.)</em>, vol. 1 no. 7, pp. 89–112, 2022, DOI: https://doi.org/10.1017/9781108877831.</formattedref>
+      <formattedref>Aluffi, P., D. Anderson, M. Hering, M. Mustaţă, and S. Payne, “Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday,” <em><em>London Mathematical Society Lecture Note Series</em> (N.S.)</em>, vol. 1, no. 7, pp. 89–112, 2022, DOI: https://doi.org/10.1017/9781108877831.</formattedref>
     OUTPUT
     expect(renderer.render(input))
       .to be_xml_equivalent_to output
@@ -341,7 +341,7 @@ RSpec.describe Metanorma::Ieee::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref>Ribose Inc., “metanorma-standoc,” 2019, accessed September 6, 2023, <fmt-link target='https://github.com/metanorma/metanorma-standoc'>https://github.com/metanorma/metanorma-standoc</fmt-link>.</formattedref>
+      <formattedref>Ribose Inc., “metanorma-standoc,” Version 1.3.1, 2019, accessed September 6, 2023, <fmt-link target='https://github.com/metanorma/metanorma-standoc'>https://github.com/metanorma/metanorma-standoc</fmt-link>.</formattedref>
     OUTPUT
     expect(renderer.render(input))
       .to be_xml_equivalent_to output
@@ -520,7 +520,7 @@ RSpec.describe Metanorma::Ieee::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref>Portes, A., and R. G. Rumbaut, “Children of Immigrants. Longitudinal Sudy (CILS) 1991–2006 ICPSR20520,” Dataset, 2012, accessed May 6, 2018, <fmt-link target='https://doi.org/10.3886/ICPSR20520.v2'>https://doi.org/10.3886/ICPSR20520.v2</fmt-link>.</formattedref>
+      <formattedref>Portes, A., and R. G. Rumbaut, “Children of Immigrants. Longitudinal Sudy (CILS) 1991–2006 ICPSR20520,” Dataset, Version 2, 2012, accessed May 6, 2018, <fmt-link target='https://doi.org/10.3886/ICPSR20520.v2'>https://doi.org/10.3886/ICPSR20520.v2</fmt-link>. 501 GB.</formattedref>
     OUTPUT
     expect(renderer.render(input))
       .to be_xml_equivalent_to output

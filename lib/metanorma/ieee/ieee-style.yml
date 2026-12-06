@@ -84,3 +84,15 @@ perType:
   - type: webdoc
     template: "{{creator}}, {{title}} {{production}}, {{disambiguateddate}}, {{access}}, {{location}}."
     title: "&#x201C;{{title}},&#x201D;"
+  # 8.5 computer programs and 8.13 datasets carry their version after
+  # the title, a dataset its size last; 8.12 unpublished works take the
+  # resource type as their medium
+  - type: program
+    template: "{{creator}}, {{title}} {{medium}} {{edition}}, {{date}}{{disambiguator}}, {{access}}, {{location}}."
+    title: "&#x201C;{{title}},&#x201D;"
+  - type: dataset
+    template: "{{creator}}, {{title}} {{medium}} {{edition}}, {{date}}{{disambiguator}}, {{access}}, {{location}}. {{size}}."
+    title: "&#x201C;{{title}},&#x201D;"
+  - type: unpublished
+    template: "{{creator}}, {{title}} {{medium}} {{date}}{{disambiguator}}, {{access}}, {{location}}."
+    title: "&#x201C;{{title}},&#x201D;"
