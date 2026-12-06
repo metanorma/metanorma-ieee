@@ -26,7 +26,7 @@ module Metanorma
           "Source Han Sans" => nil,
           "Source Han Sans Normal" => nil,
           "STIX Two Math" => nil,
-          "Montserrat ExtraBold" => nil,
+          "Montserrat" => [400, 800],
         }
       end
 
