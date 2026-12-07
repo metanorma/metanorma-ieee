@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 gem "relaton", "~> 3.1.24"
-gem "parsanol", "~> 1.5.0" # pubid 2.0.50 and lutaml 0.11.8 both require the 1.5 line
+gem "parsanol", "~> 1.7" # pubid 2.0.66 and lutaml-model 0.8.214 require the 1.7 line
 # leptris 1.9.359 drops Leptris::XML::Declaration#to_xml (blocks_spec);
 # 1.9.356 is the last rendering-green line until leptris restores it
 
