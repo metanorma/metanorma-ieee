@@ -27,7 +27,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "asciidoctor"
   spec.add_dependency "isoics"
-  spec.add_dependency "lutaml-model"
+  spec.add_dependency "lutaml-model", "~> 0.8.214"
   spec.add_dependency "metanorma-core", "~> 0.2.7"
   spec.add_dependency "metanorma-document", "~> 0.5.15"
   spec.add_dependency "metanorma-iso", ">= 3.5.4"
@@ -35,7 +35,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "metanorma-utils"
   spec.add_dependency "mnconvert", "~> 1.20"
   spec.add_dependency "pubid", "~> 2.0.3"
-  spec.add_dependency "relaton", "~> 3.1.24"
+  spec.add_dependency "relaton", "~> 3.1.30"
 
   spec.add_development_dependency "canon"
   spec.add_development_dependency "debug"
