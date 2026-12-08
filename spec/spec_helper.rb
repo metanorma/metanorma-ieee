@@ -108,13 +108,34 @@ VALIDATING_BLANK_HDR = <<~HDR.freeze
 
 HDR
 
+# The committed relaton cache is fixture data: compiles prune and
+# reorder its entries, so every run reads a fresh copy under a temp
+# directory and the tracked directory stays untouched.
+require "fileutils"
+require "tmpdir"
+
+IEEE_RELATONDB_DIR = File.join(Dir.mktmpdir("ieee-relatondb"), "relatondb").freeze
+IEEE_RELATONDB_SRC = File.expand_path("relatondb", __dir__).freeze
+FileUtils.cp_r(IEEE_RELATONDB_SRC, IEEE_RELATONDB_DIR)
+
+RSpec.configure do |config|
+  # Every example starts from the committed cache: compiles prune and
+  # reorder entries, so a shared copy would make each example's render
+  # depend on its predecessors.
+  config.around(:example) do |example|
+    FileUtils.rm_rf(IEEE_RELATONDB_DIR)
+    FileUtils.cp_r(IEEE_RELATONDB_SRC, IEEE_RELATONDB_DIR)
+    example.run
+  end
+end
+
 LOCAL_CACHED_ISOBIB_BLANK_HDR = <<~HDR.freeze
   = Document title
   Author
   :docfile: test.adoc
   :nodoc:
   :novalid:
-  :local-cache-only: spec/relatondb
+  :local-cache-only: #{IEEE_RELATONDB_DIR}
 
 HDR
 
