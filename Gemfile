@@ -3,8 +3,18 @@ git_source(:github) { |repo| "https://github.com/#{repo}" }
 
 gemspec
 
-gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
-gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "kaleidl", "~> 0.1"
+gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
+gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
+
+group :development, :test do
+  gem "canon"
+  gem "debug"
+  gem "rake", "~> 13.0"
+  gem "rspec", "~> 3.6"
+  gem "rubocop", "~> 1"
+  gem "rubocop-performance"
+  gem "simplecov", "~> 0.15"
+end
 
 eval_gemfile("Gemfile.devel") rescue nil
