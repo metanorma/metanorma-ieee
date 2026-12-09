@@ -6,3 +6,5 @@ coverage/
 .rubocop-https--*
 
 /Gemfile.lock
+/.asciidoc.log.txt
+/test.*
