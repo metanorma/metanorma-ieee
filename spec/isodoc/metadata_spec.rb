@@ -6,7 +6,7 @@ RSpec.describe Metanorma::Ieee do
                                        "lib", "isodoc", "ieee", "html"))
 
   it "processes default metadata" do
-    csdc = IsoDoc::Ieee::HtmlConvert.new({})
+    csdc = IsoDoc::Ieee::WordConvert.new({})
     input = <<~INPUT
           <ieee-standard xmlns="https://www.calconnect.org/standards/ieee">
               <bibdata type="standard">
@@ -364,7 +364,7 @@ RSpec.describe Metanorma::Ieee do
   end
 
   it "processes ICAP, ICR metadata" do
-    csdc = IsoDoc::Ieee::HtmlConvert.new({})
+    csdc = IsoDoc::Ieee::WordConvert.new({})
     input = <<~INPUT
           <ieee-standard xmlns="https://www.calconnect.org/standards/ieee">
               <bibdata type="standard">
@@ -777,7 +777,7 @@ RSpec.describe Metanorma::Ieee do
   end
 
   it "processes metadata with no nominated contributors or scoped identifiers" do
-    csdc = IsoDoc::Ieee::HtmlConvert.new({})
+    csdc = IsoDoc::Ieee::WordConvert.new({})
     docxml, = csdc.convert_init(<<~INPUT, "test", true)
       <ieee-standard xmlns="https://www.calconnect.org/standards/ieee">
         <bibdata type="standard">

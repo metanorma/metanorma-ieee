@@ -135,7 +135,7 @@ module Metanorma
       end
 
       def xrefs(xmldoc)
-        klass = IsoDoc::Ieee::HtmlConvert.new(language: @lang, script: @script)
+        klass = IsoDoc::Ieee::WordConvert.new(language: @lang, script: @script)
         xrefs = IsoDoc::Ieee::Xref
           .new(@lang, @script, klass, IsoDoc::Ieee::I18n.new(@lang, @script),
                { hierarchicalassets: @hierarchical_assets })
