@@ -10,10 +10,12 @@ gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", bran
 group :development, :test do
   gem "canon"
   gem "debug"
+  gem "openssl"
   gem "rake", "~> 13.0"
   gem "rspec", "~> 3.6"
   gem "rubocop", "~> 1"
   gem "rubocop-performance"
+  gem "sassc-embedded", "~> 1"
   gem "simplecov", "~> 0.15"
 end
 
