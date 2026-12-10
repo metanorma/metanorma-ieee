@@ -2,6 +2,19 @@ require "spec_helper"
 require_relative "../../lib/metanorma/ieee/citation_style"
 
 RSpec.describe IsoDoc do
+  it "preserves bibliography entries without a rendering" do
+    converter = IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    bib = Nokogiri::XML(<<~XML).root
+      <bibitem id="missing" type="book">
+        <title>Unrendered reference</title>
+        <formattedref>Existing reference</formattedref>
+      </bibitem>
+    XML
+    original = bib.to_xml
+    converter.bibrender_relaton(bib, {})
+    expect(bib.to_xml).to eq(original)
+  end
+
   it "processes biblio citations" do
     input = <<~INPUT
                 <iso-standard xmlns="http://riboseinc.com/isoxml">

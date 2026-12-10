@@ -8,6 +8,8 @@ module IsoDoc
       end
 
       def bibrender_relaton(xml, renderings)
+        renderings[xml["id"]] or return
+
         bibrender_relaton1(xml, renderings)
         author_date(xml, renderings)
         @author[xml["id"]] = renderings[xml["id"]][:author]
