@@ -59,18 +59,20 @@ module Metanorma
         # Replaces each header paragraph and the member paragraphs that
         # follow it with one AffiliationTable node.
         def group_affiliation_rows(children)
-          grouped = []
-          children.each do |node|
+          children.each_with_object([]) do |node, grouped|
             if affiliation_paragraph?(node, AFFILIATION_HEADER)
               grouped << AffiliationTable.new(node, [])
-            elsif affiliation_paragraph?(node, AFFILIATION_MEMBER) &&
-                grouped.last.is_a?(AffiliationTable)
+            elsif affiliation_member_of?(node, grouped.last)
               grouped.last.body << node
             else
               grouped << node
             end
           end
-          grouped
+        end
+
+        def affiliation_member_of?(node, previous)
+          previous.is_a?(AffiliationTable) &&
+            affiliation_paragraph?(node, AFFILIATION_MEMBER)
         end
 
         def affiliation_paragraph?(node, type)
