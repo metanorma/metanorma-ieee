@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "metanorma/standoc"
-require "metanorma/iso/document"
 # Forward-declare parent namespace so this file is safe to require
 # directly (without first requiring metanorma/ieee.rb).
 module Metanorma

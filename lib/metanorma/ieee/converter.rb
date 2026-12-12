@@ -99,7 +99,7 @@ module Metanorma
       def ieee_xml_converter(node)
         return nil if node.attr("no-pdf")
 
-        IsoDoc::Iso::IeeeXMLConvert.new(html_extract_attributes(node))
+        IsoDoc::Ieee::IeeeXMLConvert.new(html_extract_attributes(node))
       end
     end
   end

@@ -6,7 +6,7 @@ module Metanorma
       # IEEE documents render iso-style: the IEEE root and sections
       # register alongside the shared standoc classes the model uses
       # (exact-class dispatch, OGC pattern).
-      class Renderer < Metanorma::Iso::Html::Renderer
+      class Renderer < Metanorma::Html::StandardRenderer
         # Office-holder lists are written as a header paragraph followed by
         # member paragraphs, with a tab between the columns. They render as
         # one table: the header paragraph is the header row and each member
@@ -15,25 +15,38 @@ module Metanorma
         AFFILIATION_HEADER = "officeorgrepmemberhdr"
         AFFILIATION_MEMBER = "officeorgrepmember"
 
-        register_render "Metanorma::Ieee::Document::Root", :render_document
+        register_render "Metanorma::Ieee::Document::Root",
+                        :render_standard_document
         register_render "Metanorma::Ieee::Document::Sections::IeeeSections",
                         :render_sections
         register_render "Metanorma::Standoc::Document::Sections::Preface",
                         :render_preface
         register_render "Metanorma::Standoc::Document::Sections::ClauseSection",
-                        :render_clause
+                        :render_standard_section
         register_render "Metanorma::Standoc::Document::Sections::AnnexSection",
-                        :render_annex
+                        :render_annex_section
         register_render "Metanorma::Standoc::Document::Sections::ContentSection",
-                        :render_clause
+                        :render_standard_section
         register_render "Metanorma::Standoc::Document::Sections::TermsSection",
                         :render_terms_section
         register_render "Metanorma::Standoc::Document::Sections::BibliographySection",
-                        :render_clause
+                        :render_references_section
         register_render "Metanorma::Standoc::Document::Sections::DefinitionSection",
-                        :render_clause
+                        :render_standard_section
         register_render "Metanorma::Ieee::Html::Renderer::AffiliationTable",
                         :render_affiliation_table
+
+        def render_sections(sections, **_opts)
+          children = collect_ordered_children(sections)
+          parts = []
+          children.each do |node|
+            next if node.is_a?(String)
+            next if is_title_element?(node, sections)
+
+            parts << (render(node, level: 1) || "")
+          end
+          parts.join
+        end
 
         def render_ordered_content(section, level = 1)
           group_affiliation_rows(collect_ordered_children(section))
