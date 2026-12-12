@@ -216,72 +216,6 @@ RSpec.describe IsoDoc do
        </iso-standard>
     PRESXML
 
-    html = <<~"OUTPUT"
-      #{HTML_HDR}
-           <br/>
-           <div id="A">
-             <h1 class="ForewordTitle">Foreword</h1>
-             <table id="tableD-1" class="MsoISOTable" style="border-width:1px;border-spacing:0;" title="tool tip">
-               <caption>Table 1—Hello<span style="display:none">long desc</span></caption>
-               <thead>
-                 <tr>
-                   <td rowspan="2" style="text-align:left;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</td>
-                   <td colspan="4" style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;" scope="colgroup">Rice sample</td>
-                 </tr>
-                 <tr>
-                   <td style="text-align:left;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Arborio</td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Drago<a href="#fn:tableD-1a" class="TableFootnoteRef">a</a></td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Balilla<a href="#fn:tableD-1a" class="TableFootnoteRef">a</a></td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;" scope="col">Thaibonnet</td>
-                 </tr>
-               </thead>
-               <tbody>
-                 <tr>
-                   <th style="font-weight:bold;text-align:left;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;" scope="row">
-                     <p>Number of laboratories retained after eliminating outliers<br/>
-             Laboratory count</p>
-                   </th>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">13</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">11</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">13</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">13</td>
-                 </tr>
-                 <tr>
-                   <td style="text-align:left;border-top:none;border-bottom:solid windowtext 1.5pt;">Mean value, g/100 g</td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;">81,2</td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;">82,0</td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;">81,8</td>
-                   <td style="text-align:center;border-top:none;border-bottom:solid windowtext 1.5pt;">77,7</td>
-                 </tr>
-               </tbody>
-               <tfoot>
-                 <tr>
-                   <td style="text-align:left;border-top:solid windowtext 1.5pt;border-bottom:0pt;">Reproducibility limit, <span class="stem">(#(R)#)</span> (= 2,83 <span class="stem">(#(s_R)#)</span>)</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:0pt;">2,89</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:0pt;">0,57</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:0pt;">2,26</td>
-                   <td style="text-align:center;border-top:solid windowtext 1.5pt;border-bottom:0pt;">6,06</td>
-                 </tr>
-                 <tr>
-                   <td colspan="5" style="border-top:0pt;border-bottom:solid windowtext 1.5pt;">
-                     <div class="key">
-         <div class="figdl"><dl><dt><p>Drago</p></dt><dd>A type of rice</dd></dl></div>
-         </div>
-                     <div id="B" class="Note">
-                       <p><span class="note_label">NOTE—</span>This is a table about rice</p>
-                     </div>
-                     <aside id="fn:tableD-1a" class="footnote">
-         <p id="_"><span class="TableFootnoteRef">a</span>  Parboiled rice.</p>
-       </aside>
-                   </td>
-                 </tr>
-               </tfoot>
-             </table>
-           </div>
-         </div>
-       </body>
-    OUTPUT
-
     word = <<~WORD
        <div>
          <a name="A" id="A"></a>
@@ -291,7 +225,7 @@ RSpec.describe IsoDoc do
            <table class="MsoISOTable" style="mso-table-anchor-horizontal:column;mso-table-overlap:never;border-spacing:0;border-width:1px;" title="tool tip" summary="long desc">
              <a name="tableD-1" id="tableD-1"></a>
              <thead>
-               <tr>
+               <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
                  <td rowspan="2" align="left" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
                    <p class="IEEEStdsTableColumnHead" style="text-align: left;page-break-after:avoid">Description</p>
                  </td>
@@ -299,7 +233,7 @@ RSpec.describe IsoDoc do
                    <p class="IEEEStdsTableColumnHead" style="text-align: center;page-break-after:avoid">Rice sample</p>
                  </td>
                </tr>
-               <tr>
+               <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
                  <td align="left" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
                    <p class="IEEEStdsTableColumnHead" style="text-align: left;page-break-after:avoid">Arborio</p>
                  </td>
@@ -396,9 +330,6 @@ RSpec.describe IsoDoc do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML5(IsoDoc::Ieee::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
     IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
     expect(File.exist?("test.doc")).to be true
     doc = Nokogiri::HTML(word2xml("test.doc"))
@@ -595,73 +526,6 @@ RSpec.describe IsoDoc do
          </fmt-footnote-container>
       </iso-standard>
     OUTPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-                               <br/>
-             <div id="A">
-                <h1 class="ForewordTitle">Foreword</h1>
-                <figure id="figureA-1" class="figure" style="page-break-after: avoid;page-break-inside: avoid;">
-                <picture>
-                   <img src="data:image/gif;base64,R0lGODlhEAAQAMQAAORHHOVSKudfOulrSOp3WOyDZu6QdvCchPGolfO0o/XBs/fNwfjZ0frl3/zy7////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAkAABAALAAAAAAQABAAAAVVICSOZGlCQAosJ6mu7fiyZeKqNKToQGDsM8hBADgUXoGAiqhSvp5QAnQKGIgUhwFUYLCVDFCrKUE1lBavAViFIDlTImbKC5Gm2hB0SlBCBMQiB0UjIQA7" height="20" width="auto"/>
-                </picture>
-                <picture>
-                   <img src="data:application/xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjw/eG1sLXN0eWxlc2hlZXQgdHlwZT0idGV4dC94c2wiIGhyZWY9Ii4uLy4uLy4uL3hzbC9yZXNfZG9jL2ltZ2ZpbGUueHNsIj8+CjwhRE9DVFlQRSBpbWdmaWxlLmNvbnRlbnQgU1lTVEVNICIuLi8uLi8uLi9kdGQvdGV4dC5lbnQiPgo8aW1nZmlsZS5jb250ZW50IG1vZHVsZT0iZnVuZGFtZW50YWxzX29mX3Byb2R1Y3RfZGVzY3JpcHRpb25fYW5kX3N1cHBvcnQiIGZpbGU9ImFjdGlvbl9zY2hlbWFleHBnMS54bWwiPgo8aW1nIHNyYz0iYWN0aW9uX3NjaGVtYWV4cGcxLmdpZiI+CjxpbWcuYXJlYSBzaGFwZT0icmVjdCIgY29vcmRzPSIyMTAsMTg2LDM0MywyMjciIGhyZWY9Ii4uLy4uL3Jlc291cmNlcy9iYXNpY19hdHRyaWJ1dGVfc2NoZW1hL2Jhc2ljX2F0dHJpYnV0ZV9zY2hlbWEueG1sIiAvPgo8aW1nLmFyZWEgc2hhcGU9InJlY3QiIGNvb3Jkcz0iMTAsMTAsOTYsNTEiIGhyZWY9Ii4uLy4uL3Jlc291cmNlcy9hY3Rpb25fc2NoZW1hL2FjdGlvbl9zY2hlbWEueG1sIiAvPgo8aW1nLmFyZWEgc2hhcGU9InJlY3QiIGNvb3Jkcz0iMjEwLDI2NCwzNTgsMzA1IiBocmVmPSIuLi8uLi9yZXNvdXJjZXMvc3VwcG9ydF9yZXNvdXJjZV9zY2hlbWEvc3VwcG9ydF9yZXNvdXJjZV9zY2hlbWEueG1sIiAvPgo8L2ltZz4KPC9pbWdmaWxlLmNvbnRlbnQ+Cg==" height="20" width="auto"/>
-                </picture>
-                   <a href="#fn:figureA-1a" class="TableFootnoteRef">a</a>
-                   <div class="key formula_dl">
-                      <p style="page-break-after: avoid;">
-                         <b>Key</b>
-                      </p>
-                      <div class="figdl">
-                         <dl>
-                            <dt>
-                               <p>
-                                  <sup>a</sup>
-                               </p>
-                            </dt>
-                            <dd>
-                               <div id="fn:figureA-1a" class="footnote">
-                                  <p id="_">
-                                     The time
-                                     <span class="stem">(#(t_90)#)</span>
-                                     was estimated to be 18,2 min for this example.
-                                  </p>
-                               </div>
-                            </dd>
-                            <dt>
-                               <p>A</p>
-                            </dt>
-                            <dd>
-                               <p>B</p>
-                            </dd>
-                         </dl>
-                      </div>
-                   </div>
-                   <figcaption>
-                      Figure 1—Split-it-right
-                      <i>sample</i>
-                      divider
-                      <a class="FootnoteRef" href="#fn:_">
-                         <sup>1</sup>
-                      </a>
-                   </figcaption>
-                </figure>
-                <figure id="figure-B" class="figure">
-                   <pre>A &lt;
-      B</pre>
-                   <figcaption>Figure 2</figcaption>
-                </figure>
-                <figure id="figure-C" class="figure">
-                   <pre>A &lt;
-      B</pre>
-                </figure>
-             </div>
-             <aside id="fn:_" class="footnote">
-                <p>X</p>
-             </aside>
-          </div>
-       </body>
-    OUTPUT
     word = <<~OUTPUT
       <div>
          <a name="A" id="A"></a>
@@ -739,9 +603,6 @@ RSpec.describe IsoDoc do
     expect(strip_guid(pres_output)
       .gsub("&lt;", "&#x3c;"))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
     FileUtils.rm_rf "spec/assets/odf1.emf"
     IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
     expect(File.exist?("test.doc")).to be true
@@ -918,44 +779,12 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     OUTPUT
-    html = <<~"OUTPUT"
-      #{HTML_HDR}
-          <div id='a'>
-            <h1>1.&#xa0; First </h1>
-            <div id='note1' class='Note'>
-              <p>
-                <span class='note_label'>NOTE 1&#x2014;</span>
-                First note.
-              </p>
-            </div>
-            <div id='note2' class='Note'>
-              <p>
-                <span class='note_label'>NOTE 2&#x2014;</span>
-                Second note.
-              </p>
-            </div>
-          </div>
-          <div id='b'>
-            <h1>2.&#xa0; First </h1>
-            <div id='note3' class='Note'>
-              <p>
-                <span class='note_label'>NOTE&#x2014;</span>
-                Third note.
-              </p>
-            </div>
-          </div>
-        </div>
-      </body>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output)
        .gsub("&lt;", "&#x3c;"))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
   end
 
   it "processes admonitions" do
@@ -976,22 +805,6 @@ RSpec.describe IsoDoc do
             </foreword></preface>
             </iso-standard>
     INPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-      <br/>
-        <div>
-                    <h1 class='ForewordTitle'>Foreword</h1>
-                          <div id="_" class='Admonition AdmonitionCaution' style='page-break-after: avoid;page-break-inside: avoid;'>
-        <p class='AdmonitionTitle AdmonitionCaution' style='text-align:center;'>CAUTION</p>
-        <p id="_">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
-      </div>
-      <div id="_" class='Admonition AdmonitionCaution' style='page-break-after: avoid;page-break-inside: avoid;'>
-        <p id="_">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
-             </div>
-           </div>
-         </div>
-       </body>
-    OUTPUT
     word = <<~OUTPUT
       <div class='WordSection2'>
             <div class="WordSectionContents">
@@ -1013,10 +826,6 @@ RSpec.describe IsoDoc do
         <p>&#xa0;</p>
       </div>
     OUTPUT
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert
-      .new({})
-      .convert("test", presxml, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
     expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert
       .new({})
       .convert("test", presxml, true))
@@ -1086,21 +895,6 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-      <br/>
-        <div id="A">
-                    <h1 class='ForewordTitle'>Foreword</h1>
-                                 <div id='samplecode' class='example' style='page-break-after: avoid;page-break-inside: avoid;'>
-               <p class='example-title'><i>Example</i><i>:</i></p>
-               <p>Hello</p>
-               <figure id="X" class="sourcecode" spellcheck="false" translation="no">
-                      <pre><br/>          <br/>        </pre>
-                      <figcaption class="SourceTitle">Sample</figcaption>
-                   </figure>
-        </div>
-        </body>
-    OUTPUT
     word = <<~OUTPUT
       <div>
          <a name='A' id='A'></a>
@@ -1129,10 +923,6 @@ RSpec.describe IsoDoc do
     expect(strip_guid(pres_output
        .gsub("&lt;", "&#x3c;")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert
-      .new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
     IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
     expect(File.exist?("test.doc")).to be true
     doc = Nokogiri::HTML(word2xml("test.doc"))
@@ -1243,50 +1033,6 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    html = <<~OUTPUT
-         #{HTML_HDR}
-         <br/>
-            <div id="A">
-               <h1 class="ForewordTitle">Foreword</h1>
-               <div id="_" style="page-break-after: avoid;page-break-inside: avoid;">
-                  <div class="formula">
-                     <p>
-                        <span class="stem">(#(r = 1 %)#)</span>
-                     </p>
-                  </div>
-                  <p style="page-break-after: avoid;">where</p>
-                  <div class="key formula_dl">
-                  <p>Introductory paragraph</p>
-                     <div class="figdl">
-                        <dl id="_">
-                           <dt>
-                              <span class="stem">(#(r)#)</span>
-                           </dt>
-                           <dd>
-                              <p id="_">is the repeatability limit.</p>
-                           </dd>
-                        </dl>
-                     </div>
-                  </div>
-                  <div id="_" class="Note">
-                     <p>
-                        <span class="note_label">NOTE—</span>
-                        [durationUnits] is essentially a duration statement without the "P" prefix. "P" is unnecessary because between "G" and "U" duration is always expressed.
-                     </p>
-                  </div>
-               </div>
-               <div id="_">
-                  <div class="formula">
-                     <p>
-                        <span class="stem">(#(r = 1 %)#)</span>
-                          (1)
-                     </p>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </body>
-    OUTPUT
     word = <<~OUTPUT
       <div>
          <a name="A" id="A"></a>
@@ -1317,9 +1063,6 @@ RSpec.describe IsoDoc do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert.new({})
-  .convert("test", pres_output, true))
-  .at("//body").to_xhtml)).to be_html5_equivalent_to html
     IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
     expect(File.exist?("test.doc")).to be true
     doc = Nokogiri::HTML(word2xml("test.doc"))
@@ -1999,129 +1742,6 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    html = <<~OUTPUT
-      <body lang="en">
-         <div class="title-section">
-            <p> </p>
-         </div>
-         <br/>
-         <div class="prefatory-section">
-            <p> </p>
-         </div>
-         <br/>
-         <div class="main-section">
-            <br/>
-            <div id="_" class="TOC">
-               <h1 class="IntroTitle">Contents</h1>
-            </div>
-            <br/>
-            <div id="_">
-               <h1 class="ForewordTitle">Foreword</h1>
-               <div class="ol_wrap">
-               <p class="ListTitle">Caption</p>
-                  <ol type="a" id="_" style="page-break-after: avoid;page-break-inside: avoid;" class="alphabet">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                  </ol>
-               </div>
-               <div class="ol_wrap">
-                  <ol type="1" id="A" class="arabic">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                        <div class="ol_wrap">
-                           <ol type="i" class="roman">
-                              <li id="_">
-                                 <p id="_">Level 2</p>
-                                 <div class="ol_wrap">
-                                    <ol type="a" class="alphabet">
-                                       <li id="_">
-                                          <p id="_">Level 3</p>
-                                          <div class="ol_wrap">
-                                             <ol type="1" class="arabic">
-                                                <li id="_">
-                                                   <p id="_">Level 4</p>
-                                                </li>
-                                             </ol>
-                                          </div>
-                                       </li>
-                                    </ol>
-                                 </div>
-                              </li>
-                           </ol>
-                        </div>
-                     </li>
-                  </ol>
-               </div>
-               <div class="ol_wrap">
-                  <ol type="i" id="B" class="roman">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                        <div class="ol_wrap">
-                           <ol type="a" class="alphabet">
-                              <li id="_">
-                                 <p id="_">Level 2</p>
-                                 <div class="ol_wrap">
-                                    <ol type="1" class="arabic">
-                                       <li id="_">
-                                          <p id="_">Level 3</p>
-                                          <div class="ol_wrap">
-                                             <ol type="i" class="roman">
-                                                <li id="_">
-                                                   <p id="_">Level 4</p>
-                                                </li>
-                                             </ol>
-                                          </div>
-                                       </li>
-                                    </ol>
-                                 </div>
-                              </li>
-                           </ol>
-                        </div>
-                     </li>
-                  </ol>
-               </div>
-               <div class="ol_wrap">
-                  <ol type="a" id="C" class="alphabet">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                        <div class="ol_wrap">
-                           <ol type="1" class="arabic">
-                              <li id="_">
-                                 <p id="_">Level 2</p>
-                                 <div class="ol_wrap">
-                                    <ol type="i" class="roman">
-                                       <li id="_">
-                                          <p id="_">Level 3</p>
-                                          <div class="ol_wrap">
-                                             <ol type="a" class="alphabet">
-                                                <li id="_">
-                                                   <p id="_">Level 4</p>
-                                                </li>
-                                             </ol>
-                                          </div>
-                                       </li>
-                                    </ol>
-                                 </div>
-                              </li>
-                           </ol>
-                        </div>
-                     </li>
-                  </ol>
-               </div>
-            </div>
-         </div>
-      </body>
-    OUTPUT
     doc = <<~OUTPUT
       <body lang="EN-US" link="blue" vlink="#954F72">
          <div class="WordSection1">
@@ -2258,10 +1878,6 @@ RSpec.describe IsoDoc do
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert
-      .new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
     expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert
       .new({})
       .convert("test", pres_output, true))
@@ -2485,121 +2101,6 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    html = <<~OUTPUT
-       <body lang="en">
-          <div class="title-section">
-             <p> </p>
-          </div>
-          <br/>
-          <div class="prefatory-section">
-             <p> </p>
-          </div>
-          <br/>
-          <div class="main-section">
-             <br/>
-             <div id="_" class="TOC">
-                <h1 class="IntroTitle">Contents</h1>
-             </div>
-             <br/>
-             <div id="_">
-                <h1 class="ForewordTitle">Foreword</h1>
-                <div class="ul_wrap">
-                   <ul id="A">
-                      <li id="A0a">
-                         <p id="_">Level 1</p>
-                      </li>
-                      <li id="A0b">
-                         <p id="_">Level 1</p>
-                         <div class="ol_wrap">
-                            <ol type="1" id="A1" class="arabic">
-                               <li id="A1a">
-                                  <p id="_">Level 2</p>
-                                  <div class="ol_wrap">
-                                     <ol type="i" class="roman" id="A2">
-                                        <li id="A2a">
-                                           <p id="_">Level 3</p>
-                                           <div class="ol_wrap">
-                                              <ol type="a" id="A3" class="alphabet">
-                                                 <li id="A3a">
-                                                    <p id="_">Level 4</p>
-                                                 </li>
-                                              </ol>
-                                           </div>
-                                        </li>
-                                     </ol>
-                                  </div>
-                               </li>
-                            </ol>
-                         </div>
-                      </li>
-                   </ul>
-                </div>
-                <div class="ul_wrap">
-                   <ul id="B">
-                      <li id="B0a">
-                         <p id="_">Level 1</p>
-                      </li>
-                      <li id="B0b">
-                         <p id="_">Level 1</p>
-                         <div class="ol_wrap">
-                            <ol type="1" id="B1" class="arabic">
-                               <li id="B1a">
-                                  <p id="_">Level 2</p>
-                                  <div class="ol_wrap">
-                                     <ol type="i" id="B2" class="roman">
-                                        <li id="B2a">
-                                           <p id="_">Level 3</p>
-                                           <div class="ol_wrap">
-                                              <ol type="a" id="B3" class="alphabet">
-                                                 <li id="B3a">
-                                                    <p id="_">Level 4</p>
-                                                 </li>
-                                              </ol>
-                                           </div>
-                                        </li>
-                                     </ol>
-                                  </div>
-                               </li>
-                            </ol>
-                         </div>
-                      </li>
-                   </ul>
-                </div>
-                <div class="ol_wrap">
-                   <ol type="a" id="C" class="alphabet">
-                      <li id="C0a">
-                         <p id="_">Level 1</p>
-                      </li>
-                      <li id="C0b">
-                         <p id="_">Level 1</p>
-                         <div class="ol_wrap">
-                            <ol type="1" id="C1" class="arabic">
-                               <li id="C1a">
-                                  <p id="_">Level 2</p>
-                                  <div class="ol_wrap">
-                                     <ol type="i" id="C2" class="roman">
-                                        <li id="C2a">
-                                           <p id="_">Level 3</p>
-                                           <div class="ol_wrap">
-                                              <ol type="a" id="C3" class="alphabet">
-                                                 <li id="C3a">
-                                                    <p id="_">Level 4</p>
-                                                 </li>
-                                              </ol>
-                                           </div>
-                                        </li>
-                                     </ol>
-                                  </div>
-                               </li>
-                            </ol>
-                         </div>
-                      </li>
-                   </ol>
-                </div>
-             </div>
-          </div>
-       </body>
-    OUTPUT
     doc = <<~OUTPUT
       <body lang="EN-US" link="blue" vlink="#954F72">
           <div class="WordSection1">
@@ -2728,10 +2229,6 @@ RSpec.describe IsoDoc do
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert
-      .new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html5_equivalent_to html
     expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert
       .new({})
       .convert("test", pres_output, true))

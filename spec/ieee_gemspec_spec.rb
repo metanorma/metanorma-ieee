@@ -3,9 +3,10 @@
 require "rubygems"
 
 RSpec.describe "metanorma-ieee gemspec" do
-  # metanorma/ieee/document requires metanorma/iso/document and subclasses
-  # the ISO document model; without the dependency the JSON output of
-  # metanorma-cli#518 fails to load the IEEE model.
+  # The IEEE renderer descends from the shared StandardRenderer, but the
+  # document model still subclasses the ISO document model
+  # (Metanorma::IsoDocument alias) until that model moves to
+  # metanorma-document.
   it "declares metanorma-iso as a runtime dependency" do
     spec = Gem::Specification.load(File.expand_path("../metanorma-ieee.gemspec", __dir__))
 

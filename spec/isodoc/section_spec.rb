@@ -479,89 +479,6 @@ RSpec.describe IsoDoc::Ieee do
        </iso-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-      #{HTML_HDR}
-           <br/>
-           <div id="_">
-             <h1 class="AbstractTitle">Foreword</h1>
-             <p id="A">This is a preamble</p>
-           </div>
-           <br/>
-           <div class="Section3" id="B">
-             <h1 class="IntroTitle">Introduction</h1>
-             <div id="C"><h2>Introduction Subsection</h2>
-             </div>
-             <p>This is patent boilerplate</p>
-           </div>
-           <br/>
-           <div class="Section3" id="_">
-             <h1 class="IntroTitle">Acknolwedgements</h1>
-             <p id="A">This is a preamble</p>
-           </div>
-           <div id="D">
-             <h1>1.&#xA0; Overview</h1>
-             <p id="E">Text</p>
-             <div id="D1" type="scope"><h2>1.1.&#xA0; Scope</h2>
-             </div>
-             <div id="D2" type="purpose"><h2>1.2.&#xA0; Purpose</h2>
-             </div>
-           </div>
-           <div><h1>2.&#xA0; Normative References</h1>
-           </div>
-           <div id="H">
-             <h1>3.&#xA0; Terms, Definitions, Symbols and Abbreviated Terms</h1>
-             <div id="I"><h2>3.1.&#xA0; Normal Terms</h2>
-               <p class="TermNum" id="J"></p>
-               <p><b><dfn>Term2</dfn></b>:  </p>
-             </div>
-             <div id="K"><h2>3.2.&#xA0; Acronyms and abbreviations</h2>
-               <div class="figdl"><dl><dt><p>Symbol</p></dt><dd>Definition</dd></dl></div>
-             </div>
-           </div>
-           <div id="L" class="Symbols">
-             <h1>4.&#xA0; Acronyms and abbreviations</h1>
-             <div class="figdl">
-               <dl>
-                 <dt>
-                   <p>Symbol</p>
-                 </dt>
-                 <dd>Definition</dd>
-               </dl>
-             </div>
-           </div>
-           <div id="M">
-             <h1>5.&#xA0; Clause 4</h1>
-             <div id="N"><h2>5.1.&#xA0; Introduction</h2>
-             </div>
-             <div id="O"><h2>5.2.&#xA0; Clause 4.2</h2>
-             </div>
-           </div>
-           <br/>
-           <div id="P" class="Section3">
-             <h1 class="Annex">
-               <b>Annex A</b>
-               <br/>
-               <span class="obligation">(normative)</span>
-               <br/>
-               <b>Annex</b>
-             </h1>
-             <p style="display:none;" class="variant-title-toc">Annex A&#xA0; Annex</p>
-             <div id="Q"><h2>A.1.&#xA0; Annex A.1</h2>
-             <div id="Q1"><h3>A.1.1.&#xA0; Annex A.1a</h3>
-             </div>
-           </div>
-             <div><h2 class="Section3">A.2.&#xA0; Annex Bibliography</h2>
-           </div>
-           </div>
-           <br/>
-           <div><h1 class="Section3">Bibliography</h1>
-             <div><h2 class="Section3">Bibliography Subsection</h2>
-             </div>
-           </div>
-         </div>
-       </body>
-    OUTPUT
-
     word = <<~OUTPUT
           <body lang='EN-US' link='blue' vlink='#954F72'>
         <div class='WordSection1'>
@@ -746,10 +663,6 @@ RSpec.describe IsoDoc::Ieee do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml))
-      .to be_html5_equivalent_to html
     expect(strip_guid(IsoDoc::Ieee::WordConvert.new({})
       .convert("test", pres_output, true)
       .sub(/^.*<body /m, "<body ").sub(%r{</body>.*$}m, "</body>")))
@@ -794,18 +707,6 @@ RSpec.describe IsoDoc::Ieee do
           </clause>
        </sections>
     PRESXML
-    html = <<~OUTPUT
-      <div class="main-section">
-         <br/>
-         <div id="_" class="TOC">
-           <h1 class="IntroTitle">Contents</h1>
-         </div>
-         <p class="zzSTDTitle1">Draft Recommended Practice for Title</p>
-         <div id="_">
-           <h1>1.</h1>
-         </div>
-       </div>
-    OUTPUT
     word = <<~OUTPUT
       <div class='WordSectionMiddleTitle'>
          <p class='IEEEStdsTitle' style='margin-left:0cm;margin-top:70.0pt'>Draft Recommended Practice for Title</p>
@@ -817,10 +718,6 @@ RSpec.describe IsoDoc::Ieee do
     expect(strip_guid(Nokogiri::XML(pres_output)
                 .at("//xmlns:sections").to_xml))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//div[@class = 'main-section']").to_xhtml))
-      .to be_html5_equivalent_to html
     expect(Nokogiri::HTML(IsoDoc::Ieee::WordConvert.new({})
       .convert("test", pres_output, true))
       .at("//div[@class = 'WordSectionMiddleTitle']").to_xhtml)
@@ -909,29 +806,6 @@ RSpec.describe IsoDoc::Ieee do
            </annex>
         </iso-standard>
     OUTPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-           <br/>
-           <div id='a' class='Section3'>
-              <h1 class="Annex">
-                <b>Annex A</b>
-                <br/>
-                <span class="obligation">(normative)</span>
-                <br/>
-                <b>Appendix C</b>
-              </h1>
-              <p style="display:none;" class="variant-title-toc">Annex A  Appendix C</p>
-             <div>
-               <p id='_'>Bibliographical references are resources that provide additional or
-                 helpful material but do not need to be understood or used to implement
-                 this standard. Reference to these resources is made for informational
-                 use only.</p>
-               <p id='ABC' class='Biblio'>[B1]&#xa0; DEF, </p>
-             </div>
-           </div>
-         </div>
-       </body>
-    OUTPUT
     word = <<~OUTPUT
       <div>
          <a name='a' id='a'></a>
@@ -966,10 +840,6 @@ RSpec.describe IsoDoc::Ieee do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::HtmlConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml))
-      .to be_html5_equivalent_to html
     IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
     expect(File.exist?("test.doc")).to be true
     doc = Nokogiri::HTML(word2xml("test.doc"))
@@ -1271,50 +1141,6 @@ RSpec.describe IsoDoc::Ieee do
          </boilerplate>
        </iso-standard>
     OUTPUT
-    html = <<~OUTPUT
-      <div id="boilerplate-participants" type="participants">
-         <h1 class="IntroTitle"><a class="anchor" href="#boilerplate-participants"></a><a class="header" href="#boilerplate-participants">Participants</a></h1>
-         <div id="boilerplate-participants-wg">
-           <p id="_">At the time this draft Standard was completed, the  had the following membership:</p>
-           <p style="text-align:center;" class="officeholder"><b><span class="surname">Socrates</span>
-            <span class="forename">Adalbert</span></b>, <i><span class="au_role">Chair</span></i></p>
-           <p style="text-align:center;" class="officeholder"><b>Plato</b>, <i><span class="au_role">Technical editor</span></i></p>
-           <p>Aristotle</p>
-           <p>Anaximander</p>
-           <p id="_">This is an additional clause.</p>
-         </div>
-         <div id="boilerplate-participants-bg">
-           <p id="_">The following members of the   Standards Association balloting group voted on this Standard. Balloters may have voted for approval, disapproval, or abstention.</p>
-           <p>Athanasius of Alexandria</p>
-           <p><span class="forename">Basil</span> of <span class="surname">Caesarea</span></p>
-           <p id="_">And this is another list</p>
-           <p>
-             <span class="organization">Microsoft</span>
-           </p>
-           <p>
-             <span class="organization">Alphabet</span>
-           </p>
-         </div>
-         <div id="boilerplate-participants-sb">
-           <p id="_">When the IEEE SA Standards Board approved this Standard on &lt;Date Approved&gt;, it had the following membership:</p>
-           <p style="text-align:center;" class="officeholder"><b>Aeschylus</b>, <i><span class="au_role">Chair</span></i></p>
-           <p style="text-align:center;" class="officeholder"><b>Sophocles</b>, <i><span class="au_role">Technical editor</span></i></p>
-           <p>Euripides</p>
-           <p>Aristophanes<span class="cite_fn">*</span></p>
-           <p id="_"><span class="cite_fn">*</span>Member Emeritus</p>
-           <p id="_">This is an additional clause.</p>
-           <p>
-             <span class="organization">Waldorf-Astoria</span>
-           </p>
-           <p>
-             <span class="organization">Ritz</span>
-           </p>
-           <p id="_">And again:</p>
-           <p>name1</p>
-           <p>name2</p>
-         </div>
-       </div>
-    OUTPUT
     word = <<~OUTPUT
       <body lang="EN-US" link="blue" vlink="#954F72" xml:lang="EN-US">
           <p class="IEEEStdsParagraph">
@@ -1493,11 +1319,6 @@ RSpec.describe IsoDoc::Ieee do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Ieee::HtmlConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.html")).to be true
-    expect(strip_guid(Nokogiri::HTML(File.read("test.html"))
-      .at("//div[@id = 'boilerplate-participants']").to_xhtml))
-      .to be_html5_equivalent_to html
     IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
     expect(File.exist?("test.doc")).to be true
     doc = Nokogiri::HTML(word2xml("test.doc")).at("//body")

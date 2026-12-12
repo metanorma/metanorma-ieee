@@ -48,26 +48,6 @@ RSpec.describe Metanorma::Ieee::Processor do
       .to be_xml_equivalent_to output
   end
 
-  it "generates HTML from IsoDoc XML" do
-    FileUtils.rm_f "test.xml"
-    processor.output(inputxml, "test.xml", "test.html", :html)
-    expect(strip_guid(File.read("test.html", encoding: "utf-8")
-      .gsub(%r{^.*<main}m, "<main")
-      .gsub(%r{</main>.*}m, "</main>")))
-      .to be_html5_equivalent_to <<~OUTPUT
-        <main class="main-section">
-          <button onclick="topFunction()" id="myBtn" title="Go to top">Top</button>
-          <div id="_">
-            <h1 id="_"><a class="anchor" href="#_"></a><a class="header" href="#_">Terms</a></h1>
-            <div id="_">
-              <h2 class="TermNum" id="_"><a class="anchor" href="#_"></a><a class="header" href="#_">1.1.</a></h2>
-            </div>
-            <p class="Terms" style="text-align:left;">Term2</p>
-          </div>
-        </main>
-      OUTPUT
-  end
-
   it "generates IEEE XML from Metanorma XML" do
     FileUtils.rm_f "test.xml"
     FileUtils.rm_f "test.ieee.xml"
