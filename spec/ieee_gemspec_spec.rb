@@ -3,12 +3,13 @@
 require "rubygems"
 
 RSpec.describe "metanorma-ieee gemspec" do
-  # The IEEE document model subclasses the shared IsoDocument model of
-  # metanorma-document and the renderer descends from the shared
-  # StandardRenderer; the ISO flavor is not a dependency of this one.
-  it "does not declare metanorma-iso as a runtime dependency" do
+  # The IEEE renderer descends from the shared StandardRenderer, but the
+  # document model still subclasses the ISO document model
+  # (Metanorma::IsoDocument alias) until that model moves to
+  # metanorma-document.
+  it "declares metanorma-iso as a runtime dependency" do
     spec = Gem::Specification.load(File.expand_path("../metanorma-ieee.gemspec", __dir__))
 
-    expect(spec.runtime_dependencies.map(&:name)).not_to include("metanorma-iso")
+    expect(spec.runtime_dependencies.map(&:name)).to include("metanorma-iso")
   end
 end
