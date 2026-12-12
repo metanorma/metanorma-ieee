@@ -225,7 +225,7 @@ RSpec.describe IsoDoc do
            <table class="MsoISOTable" style="mso-table-anchor-horizontal:column;mso-table-overlap:never;border-spacing:0;border-width:1px;" title="tool tip" summary="long desc">
              <a name="tableD-1" id="tableD-1"></a>
              <thead>
-               <tr>
+               <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
                  <td rowspan="2" align="left" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
                    <p class="IEEEStdsTableColumnHead" style="text-align: left;page-break-after:avoid">Description</p>
                  </td>
@@ -233,7 +233,7 @@ RSpec.describe IsoDoc do
                    <p class="IEEEStdsTableColumnHead" style="text-align: center;page-break-after:avoid">Rice sample</p>
                  </td>
                </tr>
-               <tr>
+               <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
                  <td align="left" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
                    <p class="IEEEStdsTableColumnHead" style="text-align: left;page-break-after:avoid">Arborio</p>
                  </td>

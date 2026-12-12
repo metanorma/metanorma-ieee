@@ -794,7 +794,7 @@ RSpec.describe IsoDoc::Ieee::WordConvert do
           <p class="IEEEStdsLevel1Header">1.</p>
           <div>
             <a name="B" id="B"></a>
-            <p class="IEEEStdsLevel2Header">1.1.</p>
+            <span class="zzMoveToFollowing inline-header"><b>1.1.<span style="mso-tab-count:1">  </span></b></span>
             <div>
               <a name="n1" id="n1"></a>
               <p class="IEEEStdsMultipleNotes" style="mso-list:l17 level1 lfo1;">First</p>
@@ -808,7 +808,7 @@ RSpec.describe IsoDoc::Ieee::WordConvert do
           </div>
           <div>
             <a name="C" id="C"></a>
-            <p class="IEEEStdsLevel2Header">1.2.</p>
+            <span class="zzMoveToFollowing inline-header"><b>1.2.<span style="mso-tab-count:1">  </span></b></span>
             <div>
               <a name="n3" id="n3"></a>
               <p class="IEEEStdsSingleNote"><span class="note_label">NOTE—</span>Third</p>
@@ -817,7 +817,7 @@ RSpec.describe IsoDoc::Ieee::WordConvert do
           </div>
           <div>
             <a name="D" id="D"></a>
-            <p class="IEEEStdsLevel2Header">1.3.</p>
+            <span class="zzMoveToFollowing inline-header"><b>1.3.<span style="mso-tab-count:1">  </span></b></span>
             <div>
               <a name="n4" id="n4"></a>
               <p class="IEEEStdsMultipleNotes" style="mso-list:l17 level1 lfo2;">Fourth</p>
@@ -1205,7 +1205,7 @@ RSpec.describe IsoDoc::Ieee::WordConvert do
             <table class="MsoISOTable" style="mso-table-anchor-horizontal:column;mso-table-overlap:never;border-spacing:0;border-width:1px;page-break-after: avoid;page-break-inside: avoid;">
               <a name="figureA-1" id="figureA-1"></a>
               <thead>
-                <tr>
+                <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
                   <th style="font-weight:bold;border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
                     <p class="IEEEStdsTableColumnHead" style="page-break-after:avoid">A</p>
                   </th>
@@ -1243,7 +1243,7 @@ RSpec.describe IsoDoc::Ieee::WordConvert do
             <table class="MsoISOTable" style="mso-table-anchor-horizontal:column;mso-table-overlap:never;border-spacing:0;border-width:1px;page-break-after: avoid;page-break-inside: avoid;">
               <a name="figureA-2" id="figureA-2"></a>
               <thead>
-                <tr>
+                <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
                   <th style="font-weight:bold;border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
                     <p class="IEEEStdsTableColumnHead" style="page-break-after:avoid">A</p>
                   </th>
