@@ -29,6 +29,9 @@ Gem::Specification.new do |spec|
   spec.add_dependency "isoics"
   spec.add_dependency "lutaml", "~> 0.12.0", "!= 0.8.215"
   spec.add_dependency "metanorma", "~> 3.0.1"
+  # The IEEE document model subclasses the ISO document model until
+  # that model moves to metanorma-document.
+  spec.add_dependency "metanorma-iso", ">= 3.5.4"
   spec.add_dependency "metanorma-plugin-glossarist", "~> 0.5"
   spec.add_dependency "metanorma-plugin-lutaml", "~> 0.7", ">= 0.7.74"
   spec.add_dependency "metanorma-plugin-plantuml", "~> 1.0.0"
