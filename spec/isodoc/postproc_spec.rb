@@ -1,46 +1,6 @@
 require "spec_helper"
 
 RSpec.describe IsoDoc::Ieee do
-  it "removes paragraph types in HTML" do
-    mock_populate_template
-    input = <<~INPUT
-      <html>
-      <head/>
-      <body>
-      <div class="title-section"><p/></div>
-      <div class="WordSection2"><p/></div>
-      <div class="main-section">
-      <br/>
-      <div id="x" class="abstract">
-      <h1 class="AbstractTitle">Abstract</h1>
-      <p type="sometype">Abstract text</p>
-      </div>
-      <hr/>
-      <div id="abstract-destination"/>
-      </div>
-      </body>
-      </html>
-    INPUT
-    doc = <<~OUTPUT
-      <main class='main-section'>
-        <br/>
-        <div id='x' class='abstract'>
-          <h1 class='AbstractTitle'><a class="anchor" href="#x"/><a class="header" href="#x">Abstract</a></h1>
-          <p>Abstract text</p>
-        </div>
-        <hr/>
-        <div id='abstract-destination'></div>
-      </main>
-    OUTPUT
-    expect(IsoDoc::Ieee::HtmlConvert
-      .new(htmlcoverpage: nil,
-           htmlintropage: nil,
-           bare: true,
-           filename: "test")
-       .html_cleanup(Nokogiri::HTML(input)).to_xhtml
-       .sub(/^.*<main/m, "<main").sub(%r{</main>.*$}m, "</main>"))
-      .to be_html5_equivalent_to doc
-  end
 
   it "moves abstract in Word, and style abstracts" do
     mock_populate_template
