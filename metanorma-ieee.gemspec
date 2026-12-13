@@ -28,7 +28,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "asciidoctor"
   spec.add_dependency "isoics"
   spec.add_dependency "lutaml", "~> 0.12.0", "!= 0.8.215"
-  spec.add_dependency "metanorma", "~> 3.0.1"
+  spec.add_dependency "metanorma", "~> 3.0.5"
   # The IEEE document model subclasses the ISO document model until
   # that model moves to metanorma-document.
   spec.add_dependency "metanorma-iso", ">= 3.5.4"
