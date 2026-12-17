@@ -28,11 +28,19 @@ module Metanorma
       def initialize(options = {})
         super
         options = deep_symbolize(options)
-        @renderer = IeeeElements::IeeeRenderer.new(
-          lang: @lang,
-          script: options[:script] || "Latn",
-          labels: options[:i18nhash] || {},
-          style: options[:style] || STYLE_PATH,
+        @renderer_opts[:style] = options[:style] || STYLE_PATH
+        @renderer = IeeeElements::IeeeRenderer.new(**@renderer_opts)
+      end
+
+      # A collection's items may each declare their own language: the
+      # per-language renderer carries the style and home-docid test too
+      def renderer_for(lang)
+        return @renderer if lang.nil? || lang == @lang
+
+        @renderers_by_lang[lang] ||= IeeeElements::IeeeRenderer.new(
+          **@renderer_opts,
+          lang: lang,
+          script: %w(ja ko zh).include?(lang) ? nil : "Latn",
         )
       end
     end
