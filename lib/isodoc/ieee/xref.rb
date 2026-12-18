@@ -78,11 +78,13 @@ module IsoDoc
           sequence = UUIDTools::UUID.random_create.to_s
           notes = t.xpath(ns("./termnote"))
           notes.noblank.each do |n|
+            # blank for a lone note, which takes no number: not "Note 0"
+            num = increment_label(notes, n, c)
             @anchors[n["id"]] =
-              { label: termnote_label(n, increment_label(notes, n, c)),
-                value: c.print, elem: @labels["termnote"],
+              { label: termnote_label(n, num),
+                value: num, elem: @labels["termnote"],
                 container: t["id"], type: "termnote",
-                xref: anchor_struct_xref(c.print, n, @labels["note_xref"]) }
+                xref: anchor_struct_xref(num, n, @labels["note_xref"]) }
                 .merge(sequence: sequence)
           end
         end
