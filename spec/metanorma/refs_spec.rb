@@ -1488,7 +1488,7 @@ RSpec.describe Metanorma::Ieee do
 
   
   
-  <docidentifier type="NIST" primary="true">NIST SP 800-171/Upd2</docidentifier>
+  <docidentifier type="NIST" primary="true">NIST SP 800-171</docidentifier>
   <docidentifier type="DOI">NIST.SP.800-171</docidentifier>
   
   
