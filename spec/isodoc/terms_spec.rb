@@ -2081,4 +2081,26 @@ RSpec.describe IsoDoc do
        .convert("test", input, true)))
       .to be_xml_equivalent_to output
   end
+
+  it "writes no number in the cross-reference label of a lone termnote" do
+    input = <<~INPUT
+      <iso-standard xmlns="http://riboseinc.com/isoxml">
+      <sections>
+      <terms id="_terms" obligation="normative"><title>Terms</title>
+      <term id="paddy1">
+      <preferred><expression><name>Rice</name></expression></preferred>
+      <definition><verbal-definition><p>rice in its husk</p></verbal-definition></definition>
+      <termnote id="N1"><p>This is a note</p></termnote>
+      </term>
+      </terms>
+      </sections>
+      </iso-standard>
+    INPUT
+    xml = Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input, true))
+    xml.remove_namespaces!
+    label = xml.at("//termnote[@id = 'N1']/fmt-xref-label[not(@container)]")
+    expect(label.text.strip).to eq("Note")
+  end
 end
