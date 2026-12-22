@@ -77,6 +77,9 @@ module IsoDoc
 
       def availability_note(bib)
         notes = bib.xpath(ns("./note[@type = 'Availability']"))
+        if bib["suppress_status_note"] == "true"
+          notes = notes.reject { |n| n.text.match?(/withdrawn/i) }
+        end
         notes.map do |note|
           id = UUIDTools::UUID.random_create.to_s
           @new_ids[id] = nil
