@@ -1684,4 +1684,21 @@ RSpec.describe Metanorma::Ieee do
     expect(strip_guid(Asciidoctor.convert(input, *OPTIONS)))
       .to be_xml_equivalent_to output
   end
+
+  it "suppresses the withdrawn footnote with nostatus()" do
+    input = <<~INPUT
+      #{LOCAL_CACHED_ISOBIB_BLANK_HDR}
+
+      [bibliography]
+      == Bibliography
+
+      * [[[ref4,nostatus(IEEE Std 194-1977)]]] REF5
+    INPUT
+    xml = Asciidoctor.convert(input, *OPTIONS)
+    expect(xml).not_to include("has been withdrawn")
+    doc = Moxml.new(:leptris).parse(xml)
+    ns = { "s" => "https://www.metanorma.org/ns/standoc" }
+    expect(doc.at("//s:bibitem[@anchor = 'ref4']", ns)["suppress_status_note"])
+      .to eq("true")
+  end
 end

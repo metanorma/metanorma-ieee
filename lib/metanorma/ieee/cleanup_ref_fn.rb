@@ -23,6 +23,7 @@ module Metanorma
 
       def withdrawn_note(xmldoc, provenance_notes)
         sorted_bibitem_no_avail(xmldoc).each do |b|
+          b["suppress_status_note"] == "true" and next
           bib_pubs(b).include?(IEEE) or next
           b.at("./status/stage")&.text == "withdrawn" or next
           docid = b.at("./docidentifier[@type = 'IEEE'][not(@scope)]")
