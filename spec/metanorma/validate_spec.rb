@@ -3,7 +3,7 @@ require "relaton/iso"
 
 RSpec.describe Metanorma::Ieee, type: :validation do
   before(:all) do
-    FileUtils.rm_f "test.err.html"
+    FileUtils.rm_f "test.diagnostics.json"
   end
 
   it "Warns of illegal doctype" do
@@ -658,8 +658,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         == Change Clause
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("Editorial instruction is missing from change")
 
       Asciidoctor.convert(<<~INPUT, *OPTIONS)
@@ -674,8 +674,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .not_to include("Editorial instruction is missing from change")
     end
 
@@ -692,8 +692,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Add' change description should start with _Insert_")
 
       Asciidoctor.convert(<<~INPUT, *OPTIONS)
@@ -708,8 +708,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Delete' change description should start with _Delete_")
 
       Asciidoctor.convert(<<~INPUT, *OPTIONS)
@@ -724,8 +724,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Modify' change description should start with _Change_ " \
                     "or _Replace_")
 
@@ -746,8 +746,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         ____
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Modify' change description for change not involving " \
                     "figure or equation should start with _Change_")
 
@@ -771,8 +771,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         ____
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Modify' change description for change involving figure " \
                     "or equation should start with _Replace_")
 
@@ -796,14 +796,14 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         ____
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .not_to include("'Modify' change description for change involving " \
                         "figure or equation should start with _Replace_")
-      expect(File.read("test.err.html"))
+      expect(diagnostics_text)
         .not_to include("'Modify' change description for change not involving " \
                         "figure or equation should start with _Change_")
-      expect(File.read("test.err.html"))
+      expect(diagnostics_text)
         .not_to include("'Modify' change description should start with " \
                         "_Change_ or _Replace_")
     end
