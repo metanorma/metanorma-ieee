@@ -13,7 +13,7 @@ require_relative "cover"
 require_relative "front_matter"
 require_relative "page_setup"
 require_relative "renderers"
-require_relative "line_numbers"
+require_relative "section_settings"
 require_relative "presentation_xml"
 require_relative "running_lines"
 
@@ -52,7 +52,7 @@ module IsoDoc
             use_template(File.join(dir, "template.docx"))
             super(xml, output_path)
           end
-          number_lines(output_path)
+          finish_sections(output_path)
         end
 
         def convert_model(*)
@@ -72,12 +72,16 @@ module IsoDoc
           Nokogiri::XML(xml, &:huge).at("/*/#{path.join('/')}")&.text
         end
 
-        # Drafts number their lines.
-        def number_lines(path)
-          return unless @meta[:unpublished] && !@layout.whitepaper?
+        def finish_sections(path)
           return if mhtml_output?(path)
 
-          LineNumbers.add(path)
+          SectionSettings.add(path, line_numbers: !@layout.whitepaper?)
+        end
+
+        # IEEE amendments keep the heading numbers of the source, which
+        # number the clauses of the standard they amend.
+        def amendment_source_numbers?
+          true
         end
 
         def parse_xml(source)
@@ -130,6 +134,10 @@ module IsoDoc
             Metanorma::Document::Components::Lists::UnorderedList,
             new_renderer(Renderers::UnorderedList),
           )
+          @registry.register(
+            Metanorma::Document::Components::Tables::TableBlock,
+            new_renderer(Renderers::Table),
+          )
         end
 
         def apply_custom_properties(_model, _doc); end
@@ -147,13 +155,18 @@ module IsoDoc
           style_plain_paragraphs(doc)
         end
 
+        # A draft standard runs its header on the title page too.
+        def cover_header?
+          !!@meta[:unpublished] && !@layout.whitepaper?
+        end
+
         def lay_out(model, doc)
           @layout.whitepaper? ? white_paper(model, doc) : standard(model, doc)
         end
 
         def prepare(model, doc)
           @writer = Writer.new(@resolver, doc)
-          @pages = PageSetup.new(@layout)
+          @pages = PageSetup.new(@layout, cover_header: cover_header?)
           @front = FrontMatter.new(
             resolver: @resolver, context: @context,
             inline_renderer: @inline_renderer, walker: @walker,
@@ -263,8 +276,12 @@ module IsoDoc
         end
 
         def white_paper_copyright(model, doc)
-          Array(model.boilerplate&.copyright_statement).each do |s|
-            @front.content(s, doc, body: :cover_copyright)
+          statements = %i[copyright_statement license_statement
+                          feedback_statement]
+          statements.each do |name|
+            Array(model.boilerplate&.public_send(name)).each do |s|
+              @front.content(s, doc, body: :cover_copyright)
+            end
           end
           doc.page_break
         end
@@ -285,8 +302,6 @@ module IsoDoc
         end
 
         def contents(model, doc)
-          return if @context.in_amendment
-
           @toc_builder.render(model, doc)
           doc.page_break
         end

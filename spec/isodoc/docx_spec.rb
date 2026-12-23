@@ -73,10 +73,15 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       expect(numbered.uniq).to eq([1])
     end
 
-    it "leaves the cover without header and footer" do
-      first, *rest = parts["document"].xpath("//w:sectPr")
-      expect(first.xpath("./w:headerReference")).to be_empty
-      expect(rest.map { |s| s.at_xpath("./w:headerReference") }).to all(be)
+    it "runs the header on every page, the title page included" do
+      sections = parts["document"].xpath("//w:sectPr")
+      expect(sections.map { |s| s.at_xpath("./w:headerReference") }).to all(be)
+    end
+
+    it "restarts footnotes in each section and repeats table headings" do
+      expect(attributes(parts, "//w:footnotePr/w:numRestart/@w:val").uniq)
+        .to eq(["eachSect"])
+      expect(parts["document"].xpath("//w:trPr/w:tblHeader")).not_to be_empty
     end
 
     it "keeps the title statement on the cover and above the body" do
@@ -112,12 +117,15 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     end
   end
 
-  it "names an amendment as its title statement does" do
+  it "names an amendment from its title statement, with contents" do
     xml = titled(sample, "Draft Amendment for Testing<br/>Amendment 2")
       .sub("<doctype>standard</doctype>", "<doctype>amendment</doctype>")
 
-    expect(texts(convert(xml), "IEEEStdsTitle").first)
+    parts = convert(xml)
+
+    expect(texts(parts, "IEEEStdsTitle").first)
       .to eq("P987.6™/D3Draft Amendment for TestingAmendment 2")
+    expect(texts(parts, "IEEEStdsLevel1frontmatter")).to include("Contents")
   end
 
   it "titles a published standard without draft marks", :aggregate_failures do
@@ -126,7 +134,9 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
 
     expect(texts(parts, "IEEEStdsTitle").first)
       .to eq("IEEE Standard for Testing")
-    expect(parts["document"].xpath("//w:lnNumType")).to be_empty
+    cover = parts["document"].at_xpath("//w:sectPr")
+    expect(cover.xpath("./w:headerReference")).to be_empty
+    expect(cover.xpath("./w:lnNumType")).not_to be_empty
   end
 
   context "with a white paper", :aggregate_failures do

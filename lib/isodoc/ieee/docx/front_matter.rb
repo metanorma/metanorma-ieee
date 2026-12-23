@@ -20,6 +20,7 @@ module IsoDoc
 
         # Participant paragraphs carry their role in @type.
         ROLES = { "officeholder" => :officeholder,
+                  "emeritus_sign" => :emeritus,
                   "officemember" => :officemember,
                   "officeorgmember" => :officemember,
                   "officeorgrepmember" => :officemember,

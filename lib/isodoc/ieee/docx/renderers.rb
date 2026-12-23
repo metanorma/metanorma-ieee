@@ -17,6 +17,22 @@ module IsoDoc
           end
         end
 
+        # The header rows of a table repeat on each page it runs to.
+        class Table < IsoDoc::Iso::Docx::Renderers::TableRenderer
+          private
+
+          def render_table_row(table_row, tbl, row_type, spans)
+            super
+            return unless row_type == :header
+
+            row = tbl.model.rows.last
+            row.properties ||= Uniword::Wordprocessingml::TableRowProperties.new
+            row.properties.tbl_header =
+              Uniword::Wordprocessingml::TableRowProperties
+                .coerce_table_header(true)
+          end
+        end
+
         # Images no wider than the IEEE text column.
         class Image < IsoDoc::Iso::Docx::Renderers::ImageRenderer
           EMU_PER_TWIP = 635
@@ -40,7 +56,7 @@ module IsoDoc
         class Toc < IsoDoc::Iso::Docx::TocBuilder
           STYLE_NAMES = {
             standard: "IEEEStds Level 1 Header,1,IEEEStds Level 2 Header,2," \
-                      "IEEEStds Level 3 Header,3,IEEEStds Annex,1," \
+                      "IEEEStds Annex,1," \
                       "IEEEStds Level 1 (front matter),1",
             whitepaper: "IEEESectionHeader,1,heading 2,2,heading 3,3," \
                         "IEEEStds Annex,1,Unnumberedheading,1",

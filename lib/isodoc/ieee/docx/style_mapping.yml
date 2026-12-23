@@ -92,6 +92,7 @@ paragraph_styles:
   cover_title: IEEEStdsTitle
   cover_line: IEEEStdsTitleParaSans
   cover_bold: IEEEStdsTitleParaSansBold
+  emeritus: IEEEStdsParaMemEmeritus
   cover_copyright: IEEEStdsTitleDraftCRaddr
   cover_copyright_body: IEEEStdsTitleDraftCRBody
   feedback: IEEEStdsCRTextReg
@@ -179,6 +180,7 @@ whitepaper:
     cover_title: Titleline
     cover_authored: AuthoredbyCover
     cover_author: Authornames
+    emeritus: IEEEnames
     cover_copyright: CopyrightInformationPage
     cover_copyright_body: CopyrightInformationPage
     disclaimer: Disclaimertext

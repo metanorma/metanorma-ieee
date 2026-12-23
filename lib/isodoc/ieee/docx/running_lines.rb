@@ -20,7 +20,9 @@ module IsoDoc
         def header
           return [] if @whitepaper
 
-          @meta[:unpublished] ? draft_header : published_header
+          return published_header unless @meta[:unpublished]
+
+          amendment? ? amendment_header : draft_header
         end
 
         def footer
@@ -30,6 +32,15 @@ module IsoDoc
         end
 
         private
+
+        def amendment?
+          %w[amendment corrigendum].include?(@meta[:doctype].to_s.downcase)
+        end
+
+        # header_amd.html: the draft alone, without the title.
+        def amendment_header
+          ["IEEE #{draft_header.first}"]
+        end
 
         def published_header
           ["IEEE Std #{@meta[:docnumeric]}-#{@meta[:docyear]}",

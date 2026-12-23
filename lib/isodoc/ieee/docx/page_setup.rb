@@ -6,15 +6,15 @@ require_relative "template"
 module IsoDoc
   module Ieee
     module Docx
-      # Section breaks. The title page has no header or footer; every later
-      # section has the same ones, and page numbers run on through.
+      # Section breaks. Every section has the same header and footer, except
+      # a title page without them, and page numbers run on through.
       class PageSetup
         COLUMN_SPACE = 720
 
-        def initialize(layout)
+        def initialize(layout, cover_header: false)
           @layout = layout
           @start = nil
-          @numbered = false
+          @numbered = cover_header
         end
 
         # Ends the current section, of +columns+ columns; the next one
