@@ -174,7 +174,7 @@ module IsoDoc
           case obj
           when ADMONITION then admonition(obj, doc)
           when PARAGRAPH then paragraph(obj, doc, body)
-          when TabbedRows::TABLE then rows(obj, doc, body)
+          when TabbedRows::TABLE then table(obj, doc, level, body)
           else other(obj, doc, level, body)
           end
         end
@@ -197,6 +197,14 @@ module IsoDoc
           return @walker.dispatch(obj, doc) unless subsection?(obj)
 
           section(obj, doc, level: level + 1, body: body)
+        end
+
+        # The tables of the copyright statements print as lines, any other
+        # as a table.
+        def table(obj, doc, level, body)
+          return other(obj, doc, level, body) unless body == :cover_copyright
+
+          rows(obj, doc, body)
         end
 
         def rows(table, doc, body)

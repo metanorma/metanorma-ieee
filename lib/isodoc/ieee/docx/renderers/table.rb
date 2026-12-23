@@ -26,12 +26,18 @@ module IsoDoc
 
           private
 
+          # A table nested in a cell renders its rows before the cells after
+          # that one, so each row and cell restores what it found.
           def render_table_row(table_row, tbl, row_type, spans)
+            outer = @row_headers
             @row_headers = Array(table_row.th)
             super
-            return unless row_type == :header
+            repeat_on_each_page(tbl.model.rows.last) if row_type == :header
+          ensure
+            @row_headers = outer
+          end
 
-            row = tbl.model.rows.last
+          def repeat_on_each_page(row)
             row.properties ||= Uniword::Wordprocessingml::TableRowProperties.new
             row.properties.tbl_header =
               Uniword::Wordprocessingml::TableRowProperties
@@ -39,16 +45,16 @@ module IsoDoc
           end
 
           def render_cell_content(cell, builder, row_type)
-            return super if row_type == :header
-
-            header = @row_headers.any? { |th| th.equal?(cell) }
-            # A cell of a table nested in this one sets its own key.
-            key = cell_key(cell, header)
-            @cell_key = key
+            outer = @cell_key
+            body = row_type != :header
+            header = body && @row_headers.any? { |th| th.equal?(cell) }
+            key = @cell_key = (cell_key(cell, header) if body)
             super
+            return unless body
+
             finish_cell(builder.model.paragraphs, cell.align, header, key)
           ensure
-            @cell_key = nil
+            @cell_key = outer
           end
 
           def table_cell_style_key(row_type)

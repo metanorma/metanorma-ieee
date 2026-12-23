@@ -36,11 +36,16 @@ module IsoDoc
         # White papers carry the abstract among the body sections, which the
         # ISO model does not read there.
         def move_abstract(xml)
-          abstract = xml.at(child("sections", "abstract"))
-          preface = xml.at("/*/*[local-name()='preface']")
-          return [] unless abstract && preface
-
+          abstract = xml.at(child("sections", "abstract")) or return []
+          preface = xml.at("/*/*[local-name()='preface']") || add_preface(xml)
           [preface.add_child(abstract)]
+        end
+
+        def add_preface(xml)
+          sections = xml.at("/*/*[local-name()='sections']")
+          preface = xml.create_element("preface")
+          preface.namespace = sections.namespace
+          sections.add_previous_sibling(preface)
         end
 
         # IEEE Presentation XML opens a term's definition with the term and
@@ -150,11 +155,26 @@ module IsoDoc
         # A bibliography entry prints its availability notes as its
         # footnotes, not after itself as well.
         def drop_printed_footnotes(xml)
-          notes = all(xml, "//bibitem/note[@type='Availability']").select do |n|
-            n.parent.at_xpath("./*[local-name()='formattedref']" \
-                              "//*[local-name()='fn']")
-          end
+          notes = all(xml, "//bibitem/note[@type='Availability']")
+            .select { |note| printed?(note) }
           notes.each(&:remove)
+        end
+
+        # Whether a footnote of the entry says all the note does. The text of
+        # a link is not copied into the footnote.
+        def printed?(note)
+          return false if note.at_xpath(".//*[local-name()='link']" \
+                                        "[not(normalize-space())]")
+
+          footnotes = note.parent.xpath("./*[local-name()='formattedref']" \
+                                        "//*[local-name()='fn']")
+          footnotes.any? do |fn|
+            words(fn.xpath("./*[local-name()='p']")) == words(note)
+          end
+        end
+
+        def words(node)
+          node.text.split.join(" ")
         end
       end
     end

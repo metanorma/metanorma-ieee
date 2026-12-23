@@ -11,12 +11,21 @@ module IsoDoc
         private
 
         def table_rows(table)
-          [table.thead, table.tbody].compact
+          [table.thead, table.tbody, table.tfoot].compact
             .flat_map { |section| Array(section.tr) }
         end
 
+        # In document order: header and data cells may alternate.
+        def cells(row)
+          list = []
+          each_ordered_element(row, allow_filter: %i[th td]) do |type, cell|
+            list << cell if type == :element
+          end
+          list.empty? ? Array(row.th) + Array(row.td) : list
+        end
+
         def write_row(row, builder)
-          (Array(row.th) + Array(row.td)).each_with_index do |cell, index|
+          cells(row).each_with_index do |cell, index|
             if index.positive?
               builder << Uniword::Wordprocessingml::Run
                 .new(tab: Uniword::Wordprocessingml::Tab.new)

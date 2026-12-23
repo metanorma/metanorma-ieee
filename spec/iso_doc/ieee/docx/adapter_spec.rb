@@ -410,6 +410,89 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     end
   end
 
+  context "with tables in and around other tables", :aggregate_failures do
+    def parts
+      shared(:tables) { document(nested_tables, preface: introduction) }
+    end
+
+    def nested_tables
+      <<~XML
+        <clause id="c"><title>Sizes</title><fmt-title>1.<tab/>Sizes</fmt-title>
+          <table id="outer"><tbody><tr>
+            <td align="center">#{inner_table}<p id="after">Tail</p></td>
+            <th>Row head</th>
+          </tr></tbody></table>
+        </clause>
+      XML
+    end
+
+    def inner_table
+      "<table id=\"inner\"><thead><tr><th>Inner head</th></tr></thead>" \
+        "<tbody><tr><td>x</td></tr></tbody></table>"
+    end
+
+    def introduction
+      <<~XML
+        <introduction id="i"><title>Introduction</title><fmt-title>Introduction</fmt-title>
+          <table id="p" unnumbered="true"><tbody><tr><td>Plain cell</td></tr></tbody></table>
+        </introduction>
+      XML
+    end
+
+    def style_of(text)
+      paragraphs(parts["document"]).find { |_, t| t == text }.first
+    end
+
+    def bold?(text)
+      !parts["document"].at_xpath("//w:r[w:t='#{text}']/w:rPr/w:b").nil?
+    end
+
+    it "keeps the row header after a nested table" do
+      expect(style_of("Row head")).to eq("IEEEStdsTableLineHead")
+      expect(bold?("Row head")).to be(true)
+    end
+
+    it "keeps the outer cell's style after a nested table" do
+      expect(style_of("Tail")).to eq("IEEEStdsTableData-Center")
+      expect(style_of("Inner head")).to eq("IEEEStdsTableColumnHead")
+    end
+
+    it "keeps a table of the introduction as a table" do
+      expect(parts["document"].xpath("//w:tbl//w:t[.='Plain cell']"))
+        .not_to be_empty
+    end
+  end
+
+  context "with a footer row and mixed cells in the ISBN table",
+          :aggregate_failures do
+    def parts
+      shared(:isbn) do
+        sample.sub(%r{(<table id="_isbn_pdf_print".*?)</tbody>}m,
+                   "\\1#{mixed_row}</tbody><tfoot>#{foot_row}</tfoot>")
+      end
+    end
+
+    def mixed_row
+      "<tr><td>First</td><th>Second</th><td>Third</td></tr>"
+    end
+
+    def foot_row
+      "<tr><td>Footer row</td></tr>"
+    end
+
+    def feedback_lines
+      paragraphs(parts["footnotes"]).map(&:last)
+    end
+
+    it "prints the footer rows" do
+      expect(feedback_lines).to include("Footer row")
+    end
+
+    it "keeps the cells in their order" do
+      expect(feedback_lines).to include("FirstSecondThird")
+    end
+  end
+
   context "with an entity ballot", :aggregate_failures do
     def parts
       shared(:entity) do
@@ -530,6 +613,11 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
 
     it "keeps the abstract the body sections carry" do
       expect(all_texts(parts)).to include("A short abstract.")
+    end
+
+    it "keeps it in a white paper with no preface" do
+      without = convert(white_paper.sub(%r{<preface>.*</preface>}, ""))
+      expect(all_texts(without)).to include("A short abstract.")
     end
 
     it "draws the title page and the back cover" do
