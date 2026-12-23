@@ -10,12 +10,12 @@ class Html2Doc
       list.xpath("./li").each do |l|
         l.name = "p"
         l["class"] ||= "BulletedList"
-        next unless l.first_element_child&.name == "p"
+        child = l.element_children.first
+        next unless child&.name == "p"
 
         l["style"] ||= ""
-        l["style"] += l.first_element_child["style"]
-          &.sub(/mso-list[^;]+;/, "") || ""
-        l.first_element_child.replace(l.first_element_child.children)
+        l["style"] += child["style"]&.sub(/mso-list[^;]+;/, "") || ""
+        child.replace(child.children)
       end
       list.replace(list.children)
     end
