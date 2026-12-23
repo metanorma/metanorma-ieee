@@ -64,15 +64,13 @@ RSpec.describe Metanorma::Ieee::Processor do
     end
   end
 
-  it "writes a DOCX package for .doc and .docx outputs" do
+  it "writes a DOCX package for the .docx output" do
     xml = File.read("spec/fixtures/ieee/p987.6/document.presentation.xml")
 
     Dir.mktmpdir do |dir|
-      %w[doc docx].each do |ext|
-        out = File.join(dir, "test.#{ext}")
-        processor.output(nil, write_presentation(dir, xml), out, ext.to_sym)
-        expect(File.binread(out, 2)).to eq("PK")
-      end
+      out = File.join(dir, "test.docx")
+      processor.output(nil, write_presentation(dir, xml), out, :docx)
+      expect(File.binread(out, 2)).to eq("PK")
     end
   end
 

@@ -1,0 +1,195 @@
+# Semantic key to DOCX styleId for IEEE Word output. The styles are built
+# from the legacy IEEE stylesheets (see template.rb). `whitepaper` entries
+# replace the standards ones for doctype whitepaper.
+paragraph_styles:
+  title: IEEEStdsTitle
+  heading1: IEEEStdsLevel1Header
+  heading2: IEEEStdsLevel2Header
+  heading3: IEEEStdsLevel3Header
+  heading4: IEEEStdsLevel4Header
+  heading5: IEEEStdsLevel5Header
+  heading6: IEEEStdsLevel6Header
+  annex: IEEEStdsAnnex
+  annex_heading1: IEEEStdsAnnex
+  annex_heading2: IEEEStdsAnnexHeading2
+  annex_heading3: IEEEStdsAnnexHeading3
+  annex_heading4: IEEEStdsAnnexHeading4
+  annex_heading5: IEEEStdsAnnexHeading5
+  annex_heading6: IEEEStdsAnnexHeading6
+
+  front_title1: IEEEStdsLevel1frontmatter
+  front_title2: IEEEStdsLevel2frontmatter
+  contents_title: IEEEStdsLevel1frontmatter
+  bibliography: IEEEStdsLevel1Header
+
+  body_text: IEEEStdsParagraph
+  introduction_note: IEEEStdsIntroduction
+  abstract: IEEEStdsAbstractBody
+  keywords: IEEEStdsKeywords
+
+  note: IEEEStdsSingleNote
+  note_continued: IEEEStdsSingleNote
+  note_indent: IEEEStdsSingleNote
+  note_indent_continued: IEEEStdsSingleNote
+  example: IEEEStdsParagraph
+  example_indent: IEEEStdsParagraph
+  example_indent_continued: IEEEStdsParagraph
+  sourcecode: IEEEStdsComputerCode
+  formula: IEEEStdsEquation
+  formula_description: IEEEStdsEquationVariableList
+  admonition: IEEEStdsWarning
+  admonition_title: IEEEStdsWarning
+
+  figure_title: IEEEStdsRegularFigureCaption
+  figure_title_annex: IEEEStdsRegularFigureCaption
+  figure_note: IEEEStdsSingleNote
+  figure_graphic: IEEEStdsImage
+  figure_image: IEEEStdsImage
+  dimension_50: IEEEStdsImage
+  dimension_75: IEEEStdsImage
+  dimension_100: IEEEStdsImage
+
+  table_title: IEEEStdsRegularTableCaption
+  table_title_annex: IEEEStdsRegularTableCaption
+  table_header: IEEEStdsTableColumnHead
+  table_header_row: IEEEStdsTableColumnHead
+  table_body: IEEEStdsTableData-Left
+  table_footer: IEEEStdsTableData-Left
+  table_footnote: IEEEStdsFootnote
+  footnote_text: IEEEStdsFootnote
+
+  toc1: TOC1
+  toc2: TOC2
+  toc3: TOC3
+
+  term_num: IEEEStdsParagraph
+  terms: IEEEStdsParagraph
+  definition: IEEEStdsDefinitions
+  admitted_term: IEEEStdsDefinitions
+  deprecated_term: IEEEStdsDefinitions
+  alt_terms: IEEEStdsDefinitions
+  source: IEEEStdsParagraph
+  key_title: IEEEStdsEquationVariableList
+  key_text: IEEEStdsEquationVariableList
+  normref: IEEEStdsParagraph
+  biblio_entry: IEEEStdsBibliographicEntry
+  biblio_text: IEEEStdsBibliographicEntry
+  biblio_description: IEEEStdsBibliographicEntry
+
+  list_continue1: IEEEStdsUnorderedList
+  list_continue2: IEEEStdsUnorderedListLevel2
+  list_continue3: IEEEStdsUnorderedListLevel2
+  list_continue4: IEEEStdsUnorderedListLevel2
+  list_number1: IEEEStdsNumberedListLevel1
+  list_number2: IEEEStdsNumberedListLevel2
+  list_number3: IEEEStdsNumberedListLevel3
+  list_number4: IEEEStdsNumberedListLevel4
+  list_paragraph: IEEEStdsParagraph
+  quote: IEEEStdsParagraph
+  quote_attributor: IEEEStdsParagraph
+
+  cover_designation: IEEEStdsDesignation
+  cover_title: IEEEStdsTitle
+  cover_line: IEEEStdsTitleParaSans
+  cover_bold: IEEEStdsTitleParaSansBold
+  cover_copyright: IEEEStdsTitleDraftCRaddr
+  cover_copyright_body: IEEEStdsTitleDraftCRBody
+  feedback: IEEEStdsCRTextReg
+  officeholder: IEEEStdsNamesCtr
+  officemember: IEEEStdsNamesList
+
+character_styles:
+  hyperlink: Hyperlink
+  footnote_reference: FootnoteReference
+  inline_code: InlineCode
+  inline_code_bold: InlineCode
+  inline_code_italic: InlineCode
+
+auto_numbered_styles:
+  - IEEEStdsLevel1Header
+  - IEEEStdsLevel2Header
+  - IEEEStdsLevel3Header
+  - IEEEStdsLevel4Header
+  - IEEEStdsLevel5Header
+  - IEEEStdsLevel6Header
+  - IEEEStdsAnnex
+  - IEEEStdsAnnexHeading2
+  - IEEEStdsAnnexHeading3
+  - IEEEStdsAnnexHeading4
+  - IEEEStdsAnnexHeading5
+  - IEEEStdsAnnexHeading6
+
+numbering:
+  dash_list: 12        # l11, IEEE bullets
+  decimal_list: 17     # l16, IEEE lettered and numbered lists
+
+# White papers: the styles of wordstyle_wp.scss and ieee_wp.scss. Their
+# clause headings keep the numbers of the text, which cross-references use.
+whitepaper:
+  paragraph_styles:
+    title: Titleofdocument
+    heading1: IEEESectionHeader
+    heading2: Heading2
+    heading3: Heading3
+    heading4: Heading4
+    heading5: Heading5
+    heading6: Heading5
+    annex_heading6: IEEEStdsAnnexHeading5
+    example_indent: BodyText
+    example_indent_continued: BodyText
+    list_continue1: Bulletedlist
+    list_continue2: Bulletedlist
+    list_continue3: Bulletedlist
+    list_continue4: Bulletedlist
+    quote: Quote
+    quote_attributor: QuoteAttribution
+    cover_designation: Titleline
+    front_title1: Unnumberedheading
+    front_title2: IEEEStdsLevel2frontmatter
+    contents_title: Unnumberedheading
+    bibliography: IEEESectionHeader
+    body_text: BodyText
+    introduction_note: Intro
+    abstract: Abstract
+    list_paragraph: BodyText
+    example: BodyText
+    term_num: BodyText
+    terms: BodyText
+    source: BodyText
+    normref: BodyText
+    biblio_entry: References
+    biblio_text: References
+    biblio_description: References
+    figure_title: FigureHeadings
+    figure_title_annex: FigureHeadings
+    figure_graphic: BodyText
+    figure_image: BodyText
+    dimension_50: BodyText
+    dimension_75: BodyText
+    dimension_100: BodyText
+    table_title: TableTitles
+    table_title_annex: TableTitles
+    table_header: Tablecolumnheader
+    table_header_row: Tablecolumnheader
+    table_body: Tablecelltext
+    table_footer: Tablecelltext
+    cover_line: BodyText
+    cover_bold: Sidebar
+    cover_program: StyleHeading3Left175
+    cover_title: Titleline
+    cover_authored: AuthoredbyCover
+    cover_author: Authornames
+    cover_copyright: CopyrightInformationPage
+    cover_copyright_body: CopyrightInformationPage
+    disclaimer: Disclaimertext
+    officeholder: IEEEnames
+    officemember: IEEEnames
+  numbering:
+    dash_list: 24    # l23, white paper bullets
+  auto_numbered_styles:
+    - IEEEStdsAnnex
+    - IEEEStdsAnnexHeading2
+    - IEEEStdsAnnexHeading3
+    - IEEEStdsAnnexHeading4
+    - IEEEStdsAnnexHeading5
+    - IEEEStdsAnnexHeading6
