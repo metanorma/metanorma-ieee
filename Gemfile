@@ -4,7 +4,13 @@ git_source(:github) { |repo| "https://github.com/#{repo}" }
 gemspec
 
 gem "kaleidl", "~> 0.1"
-gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
+# TEMPORARY, remove before merge: the DOCX output needs
+# metanorma/metanorma#1976 and metanorma/metanorma-iso#2120, neither of which
+# is released yet.
+gem "metanorma", github: "metanorma/metanorma",
+                 branch: "fix/fmt-definition-paragraphs"
+gem "metanorma-iso", github: "metanorma/metanorma-iso",
+                     branch: "fix/docx-semx-preferred-and-preface"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
 
 group :development, :test do
