@@ -3,7 +3,7 @@ require "relaton/iso"
 
 RSpec.describe Metanorma::Ieee, type: :validation do
   before(:all) do
-    FileUtils.rm_f "test.err.html"
+    FileUtils.rm_f "test.diagnostics.json"
   end
 
   it "Warns of illegal doctype" do
@@ -658,8 +658,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         == Change Clause
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("Editorial instruction is missing from change")
 
       Asciidoctor.convert(<<~INPUT, *OPTIONS)
@@ -674,8 +674,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .not_to include("Editorial instruction is missing from change")
     end
 
@@ -692,8 +692,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Add' change description should start with _Insert_")
 
       Asciidoctor.convert(<<~INPUT, *OPTIONS)
@@ -708,8 +708,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Delete' change description should start with _Delete_")
 
       Asciidoctor.convert(<<~INPUT, *OPTIONS)
@@ -724,8 +724,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         _This table contains information on polygon cells which are not included in ISO 10303-52. Remove table 2 completely and replace with:_
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Modify' change description should start with _Change_ " \
                     "or _Replace_")
 
@@ -746,8 +746,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         ____
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Modify' change description for change not involving " \
                     "figure or equation should start with _Change_")
 
@@ -771,8 +771,8 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         ____
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .to include("'Modify' change description for change involving figure " \
                     "or equation should start with _Replace_")
 
@@ -796,14 +796,14 @@ RSpec.describe Metanorma::Ieee, type: :validation do
         ____
 
       INPUT
-      expect(File.exist?("test.err.html")).to be true
-      expect(File.read("test.err.html"))
+      expect(File.exist?("test.diagnostics.json")).to be true
+      expect(diagnostics_text)
         .not_to include("'Modify' change description for change involving " \
                         "figure or equation should start with _Replace_")
-      expect(File.read("test.err.html"))
+      expect(diagnostics_text)
         .not_to include("'Modify' change description for change not involving " \
                         "figure or equation should start with _Change_")
-      expect(File.read("test.err.html"))
+      expect(diagnostics_text)
         .not_to include("'Modify' change description should start with " \
                         "_Change_ or _Replace_")
     end
@@ -1345,7 +1345,7 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
     let(:term_with_related) do
       convert_and_capture_errors(<<~"INPUT")
-        #{VALIDATING_BLANK_HDR}
+        #{validating_hdr_warning("STANDOC_26", "STANDOC_27")}
 
         == Terms and definitions
 
@@ -1356,7 +1356,7 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
     let(:term_with_missing_symbol) do
       convert_and_capture_errors(<<~"INPUT")
-        #{VALIDATING_BLANK_HDR}
+        #{validating_hdr_warning("STANDOC_26", "STANDOC_27")}
 
         == Terms and definitions
 
@@ -1367,7 +1367,7 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
     let(:term_with_all_refs) do
       convert_and_capture_errors(<<~"INPUT")
-        #{VALIDATING_BLANK_HDR}
+        #{validating_hdr_warning("STANDOC_26", "STANDOC_27")}
 
         == Terms and definitions
 
@@ -1396,9 +1396,9 @@ RSpec.describe Metanorma::Ieee, type: :validation do
     end
 
     it "warn on wrong image names" do
-      expect(wrong_image_names).to include("Image name document-2000_​fig1 is expected to be 1000-2000_​fig1")
-      expect(wrong_image_names).not_to include("Image name document-2000_​fig2 is expected to be 1000-2000_​fig2")
-      expect(wrong_image_names).to include("Image name 1000-2000_​fig4 is expected to be 1000-2000_​fig3")
+      expect(wrong_image_names).to include("Image name document-2000_fig1 is expected to be 1000-2000_fig1")
+      expect(wrong_image_names).not_to include("Image name document-2000_fig2 is expected to be 1000-2000_fig2")
+      expect(wrong_image_names).to include("Image name 1000-2000_fig4 is expected to be 1000-2000_fig3")
     end
 
     it "warn on wrong image names within tables" do
@@ -1413,10 +1413,10 @@ RSpec.describe Metanorma::Ieee, type: :validation do
     end
 
     it "warn on missing related terms" do
-      expect(term_with_related).not_to include("Error: Term reference to <code>que</code> missing:`")
-      expect(term_with_missing_symbol).to include("Symbol reference in <code>symbol​[que]</code> missing:")
-      expect(term_with_all_refs).not_to include("Error: Term reference to <code>que</code> missing:")
-      expect(term_with_all_refs).not_to include("Symbol reference in <code>symbol​[que1]</code> missing:")
+      expect(term_with_related).to include("Error: Term reference to `que` missing:")
+      expect(term_with_missing_symbol).to include("Error: Symbol reference in `symbol[que]` missing:")
+      expect(term_with_all_refs).not_to include("Error: Term reference to `que` missing:")
+      expect(term_with_all_refs).not_to include("Error: Symbol reference in `symbol[que1]` missing:")
     end
 
     it "validates document against Metanorma XML schema" do

@@ -44,13 +44,15 @@ class Html2Doc
         p["class"] ||= list_style(type, level, "Middle")
       end
       list.xpath("./li").each do |l|
+        style = attribute_value(l, "style")
+        klass = attribute_value(l, "class")
+        child = l.element_children.first
+        child_style = child && attribute_value(child, "style")
         l.name = "p"
-        l["class"] ||= list_style(type, level, "Middle")
-        next unless l&.first_element_child&.name == "p"
-
-        l["style"] +=
-          l.first_element_child["style"]&.sub(/mso-list[^;]+;/, "") || ""
-        l.first_element_child.replace(l.first_element_child.children)
+        l["class"] = klass || list_style(type, level, "Middle")
+        child&.name == "p" or next
+        l["style"] = "#{style}#{child_style&.sub(/mso-list[^;]+;/, '')}"
+        child.replace(child.children)
       end
       list.replace(list.children)
     end

@@ -341,19 +341,37 @@ def mock_pdf
   end
 end
 
+def diagnostics_text(file = "test.diagnostics.json")
+  File.exist?(file) or return ""
+  JSON.parse(File.read(file, encoding: "utf-8"))["diagnostics"].map do |d|
+    ref = d["message_ref"].to_s.empty? ? "" : "(#{d['message_ref']}) "
+    ["#{d['rule_id']} #{ref}#{d['message']}", d["context"]].compact.join("\n")
+  end.join("\n")
+end
+
 # Helper module for in-memory error capture in validation tests
 module ValidationTestHelpers
+  # VALIDATING_BLANK_HDR with the given severity-1 codes reclassified to
+  # warning (:validation-warning:), for examples that check only the
+  # message text, not the build gate (which stops on error-policy
+  # diagnostics).
+  def validating_hdr_warning(*codes)
+    VALIDATING_BLANK_HDR.sub(
+      ":no-isobib:\n",
+      ":no-isobib:\n:validation-warning: #{codes.join(', ')}\n"
+    )
+  end
+
   # Convert document and return errors without excessive file I/O
   def convert_and_capture_errors(input, options = OPTIONS)
     # Use a consistent error file location
-    error_file = "test.err.html"
+    error_file = "test.diagnostics.json"
     FileUtils.rm_rf(error_file)
 
     # Perform conversion
     Asciidoctor.convert(input, *options)
 
-    # Read and return errors if file exists
-    File.exist?(error_file) ? File.read(error_file) : ""
+    diagnostics_text(error_file)
   end
 
   # Memoized conversion helper - converts once and caches result
