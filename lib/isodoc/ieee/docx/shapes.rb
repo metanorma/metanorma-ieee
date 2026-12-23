@@ -77,7 +77,7 @@ module IsoDoc
         def toc_sidebar(_suffix)
           [rect("#231f20", [0, 0, 152.8, 792], "page"),
            rect(RULE_BLUE, [1.15, 714, 107.8, 7.15], "page"),
-           textbox([31.3, 78, 65.4, 660], "TOCSideBar",
+           textbox([31.3, 40, 65.4, 668], "TOCSideBar",
                    ["TABLE OF CONTENTS"], vertical: true)]
         end
 

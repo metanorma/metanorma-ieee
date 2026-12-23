@@ -30,9 +30,7 @@ module IsoDoc
 
         def prepare(model, doc)
           @writer = Writer.new(@resolver, doc)
-          # A white paper numbers its title page too.
-          @pages = PageSetup.new(@layout, cover_header: cover_header? ||
-                                          @layout.whitepaper?)
+          @pages = PageSetup.new(@layout, cover_header: cover_header?)
           @front = front_matter(doc)
           model.annotation_container and
             @comment_renderer.render(model.annotation_container, doc)

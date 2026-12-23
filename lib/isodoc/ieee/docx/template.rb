@@ -29,8 +29,10 @@ module IsoDoc
         HEADER_RID = "rId10"
         FOOTER_RID = "rId11"
 
-        # The golden IEEE Word output sets its lists single spaced, where the
-        # legacy stylesheet has an exact line height.
+        # Bulleted items keep the space after them, unlike other lists.
+        SPACED_ITEMS = "IEEEStdsUnorderedList"
+        # IEEE's Word documents set the lines of a list single spaced, where
+        # the legacy stylesheet has an exact line height.
         SINGLE_SPACED = /List(Level\d)?\z/
         LINE_HEIGHT = %w[line-height mso-line-height-rule].freeze
         # An annex title is three single-spaced lines.
@@ -206,6 +208,7 @@ module IsoDoc
           styles = @stylesheet.styles.to_h do |id, style|
             css = Ooxml.expand(style[:declarations])
             css = css.except(*LINE_HEIGHT) if id.match?(SINGLE_SPACED)
+            css = css.except("mso-add-space") if id == SPACED_ITEMS
             [id, style.merge(css: css)]
           end
           styles.merge(annex_styles(styles))

@@ -260,6 +260,12 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       expect(officers.xpath("./w:pPr/w:contextualSpacing")).not_to be_empty
     end
 
+    it "keeps a space between bulleted items" do
+      bullets = parts["styles"]
+        .at_xpath("//w:style[@w:styleId='IEEEStdsUnorderedList']")
+      expect(bullets.xpath("./w:pPr/w:contextualSpacing")).to be_empty
+    end
+
     it "restarts line numbers on each page" do
       expect(attributes(parts, "//w:lnNumType/@w:restart").uniq)
         .to eq(["newPage"])
@@ -461,6 +467,11 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     it "draws the images behind the text, without an outline" do
       expect(pictures.map { |p| p["style"] }).to all(include("z-index:-"))
       expect(pictures.map { |p| p["stroked"] }.uniq).to eq(["f"])
+    end
+
+    it "leaves the title page without a footer" do
+      cover = parts["document"].at_xpath("//w:sectPr")
+      expect(cover.xpath("./w:footerReference")).to be_empty
     end
 
     it "breaks the sidebar title after the publisher" do
