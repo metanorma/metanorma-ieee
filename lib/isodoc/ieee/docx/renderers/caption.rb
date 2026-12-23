@@ -24,8 +24,15 @@ module IsoDoc
           end
 
           def listed?
-            !@context.in_annex &&
-              !(@context.in_amendment && @context.amendment_source_numbers)
+            !@context.in_annex && !source_numbered?
+          end
+
+          # An amendment keeps the numbers its source writes, where the ISO
+          # converter has the hook for that.
+          def source_numbered?
+            @context.in_amendment &&
+              @context.respond_to?(:amendment_source_numbers) &&
+              @context.amendment_source_numbers
           end
 
           def number_label(name)

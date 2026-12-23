@@ -254,6 +254,12 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       expect(separators).not_to be_empty
     end
 
+    it "sets the officers' lines tight against one another" do
+      officers = parts["styles"]
+        .at_xpath("//w:style[@w:styleId='IEEEStdsNamesCtr']")
+      expect(officers.xpath("./w:pPr/w:contextualSpacing")).not_to be_empty
+    end
+
     it "restarts line numbers on each page" do
       expect(attributes(parts, "//w:lnNumType/@w:restart").uniq)
         .to eq(["newPage"])
@@ -442,9 +448,24 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     it "draws the title page and the back cover" do
       expect(parts["entries"]).to include("word/media/wp_image001.emf")
       expect(parts["document"].xpath("//w:pict//w:txbxContent").text)
-        .to include("IEEE SA WHITE PAPER", "TABLE OF")
+        .to include("IEEE SA", "TABLE OF CONTENTS")
       expect(parts["footer1"].text).to include("IEEE SA")
       expect(parts["document"].text).not_to include("\u{E000}")
+    end
+
+    def pictures
+      parts["document"].xpath("//w:pict/*[local-name()='shape']" \
+                              "[*[local-name()='imagedata']]")
+    end
+
+    it "draws the images behind the text, without an outline" do
+      expect(pictures.map { |p| p["style"] }).to all(include("z-index:-"))
+      expect(pictures.map { |p| p["stroked"] }.uniq).to eq(["f"])
+    end
+
+    it "breaks the sidebar title after the publisher" do
+      lines = parts["document"].xpath("//w:txbxContent/w:p").map(&:text)
+      expect(lines).to include("IEEE SA", "WHITE PAPER")
     end
 
     it "uses the white paper styles, without line numbers" do

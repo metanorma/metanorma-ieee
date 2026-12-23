@@ -50,8 +50,14 @@ module IsoDoc
             toggle(css, "page-break-after", "avoid", "<w:keepNext/>"),
             toggle(css, "page-break-before", "always", "<w:pageBreakBefore/>"),
             numbering(num), border(css), tabs(css["tab-stops"]),
-            spacing(css), indent(css), alignment(css), outline(css)
+            spacing(css), indent(css), contextual_spacing(css),
+            alignment(css), outline(css)
           ].join
+        end
+
+        # Paragraphs of the style are set tight against one another.
+        def contextual_spacing(css)
+          toggle(css, "mso-add-space", "auto", "<w:contextualSpacing/>")
         end
 
         # +xml+ where the declaration +key+ is +value+.

@@ -19,6 +19,13 @@ module IsoDoc
         ].freeze
         BLUE = "#50c5d8"
         RULE_BLUE = "#00aeef"
+        # The picture shape the images are instances of.
+        PICTURE_TYPE =
+          "<v:shapetype id=\"_x0000_t75\" coordsize=\"21600,21600\" " \
+          "o:spt=\"75\" filled=\"f\" stroked=\"f\"/>"
+        # Behind the text, and above the bands drawn behind it.
+        BAND_DEPTH = -251_650_000
+        PICTURE_DEPTH = -251_649_000
 
         module_function
 
@@ -31,8 +38,8 @@ module IsoDoc
 
         def cover(suffix, &)
           images = suffix == "_icr" ? ICR_IMAGES : WHITE_PAPER_IMAGES
-          pictures = images.map { |image| picture(image, suffix, &) }
-          [*cover_blocks(suffix), *pictures]
+          first, *rest = images.map { |image| picture(image, suffix, &) }
+          [*cover_blocks(suffix), "#{PICTURE_TYPE}#{first}", *rest]
         end
 
         def cover_blocks(suffix)
@@ -50,7 +57,7 @@ module IsoDoc
 
           kind = suffix == "_icap" ? "IEEE SA ICAP" : "IEEE SA"
           [textbox([20.15, 176.85, 122.4, 415.65], "Sidebar",
-                   ["#{kind} WHITE PAPER"], vertical: true)]
+                   [kind, "WHITE PAPER"], vertical: true)]
         end
 
         def icr_sidebar
@@ -70,8 +77,8 @@ module IsoDoc
         def toc_sidebar(_suffix)
           [rect("#231f20", [0, 0, 152.8, 792], "page"),
            rect(RULE_BLUE, [1.15, 714, 107.8, 7.15], "page"),
-           textbox([31.3, 78, 65.4, 624.9], "TOCSideBar",
-                   ["TABLE OF\u{a0} CONTENTS"], vertical: true)]
+           textbox([31.3, 78, 65.4, 660], "TOCSideBar",
+                   ["TABLE OF CONTENTS"], vertical: true)]
         end
 
         def back_cover(_suffix)
@@ -93,7 +100,7 @@ module IsoDoc
 
         # +box+ is [left, top, width, height].
         def rect(colour, box, relative)
-          style = "#{position(*box, relative)};z-index:-251650000"
+          style = "#{position(*box, relative)};z-index:#{BAND_DEPTH}"
           "<v:rect style=\"#{style}\" fillcolor=\"#{colour}\" " \
             "stroked=\"f\"/>"
         end
@@ -101,8 +108,9 @@ module IsoDoc
         def picture(image, suffix, relative: "text")
           name, *box = image
           id = yield "#{name}#{suffix}"
-          style = "#{position(*box, relative)};z-index:251660000"
-          "<v:shape type=\"#_x0000_t75\" style=\"#{style}\">" \
+          style = "#{position(*box, relative)};z-index:#{PICTURE_DEPTH}"
+          "<v:shape type=\"#_x0000_t75\" style=\"#{style}\" " \
+            "filled=\"f\" stroked=\"f\">" \
             "<v:imagedata r:id=\"#{id}\" o:title=\"#{name}\"/></v:shape>"
         end
 
