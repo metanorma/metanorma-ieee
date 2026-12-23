@@ -2,16 +2,19 @@ class Html2Doc
   class Ieee < ::Html2Doc
     def process_footnote_texts(docxml, footnotes, indexes)
       body = docxml.at("//body")
-      list = body.add_child("<div style='mso-element:footnote-list'/>")
+      body.add_child("<div style='mso-element:footnote-list'/>")
+      list = body.elements.last
       footnotes.each_with_index do |f, i|
         if i.zero?
-          fn = list.first.add_child(footnote_container_nofn(docxml, indexes[f["id"]]))
-          f.parent = fn.first
+          list.add_child(footnote_container_nofn(docxml, indexes[f["id"]]))
+          fn = list.elements.last
+          f.parent = fn
           f["id"] = ""
           footnote_div_to_p_unstyled(f)
         else
-          fn = list.first.add_child(footnote_container(docxml, indexes[f["id"]]))
-          f.parent = fn.first
+          list.add_child(footnote_container(docxml, indexes[f["id"]]))
+          fn = list.elements.last
+          f.parent = fn
           f["id"] = ""
           footnote_div_to_p(f)
         end
