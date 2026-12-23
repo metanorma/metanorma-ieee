@@ -19,8 +19,9 @@ module IsoDoc
           list + 1
         end
 
-        def initialize(lists)
+        def initialize(lists, styles = {})
           @lists = lists
+          @styles = styles
         end
 
         def to_xml
@@ -35,13 +36,13 @@ module IsoDoc
 
         # Level +depth+ of list +number+, its number format and label text
         # replaced by +format+ and +text+ where given.
-        def level(number, depth, format: nil, text: nil)
+        def level(number, depth, format: nil, text: nil, style: nil)
           levels = @lists.fetch(number, {})
           css = Ooxml.expand(levels[depth] || [])
           format ||= list_format(levels, css)
           text ||= level_text(format, css, depth)
           "<w:lvl w:ilvl=\"#{depth - 1}\"><w:start w:val=\"1\"/>" \
-            "<w:numFmt w:val=\"#{format}\"/>#{suffix(css)}" \
+            "<w:numFmt w:val=\"#{format}\"/>#{link(style)}#{suffix(css)}" \
             "<w:lvlText w:val=\"#{text}\"/><w:lvlJc w:val=\"left\"/>" \
             "<w:pPr>#{level_indent(css, depth)}</w:pPr>" \
             "#{level_font(format, css)}</w:lvl>"
@@ -50,9 +51,16 @@ module IsoDoc
         private
 
         def abstract(number)
-          xml = (1..9).map { |depth| level(number, depth) }
+          xml = (1..9).map do |depth|
+            style = @styles[[self.class.num_id(number), depth - 1]]
+            level(number, depth, style: style)
+          end
           "<w:abstractNum w:abstractNumId=\"#{number}\">" \
             "#{xml.join}</w:abstractNum>"
+        end
+
+        def link(style)
+          style ? "<w:pStyle w:val=\"#{style}\"/>" : ""
         end
 
         # A bulleted list stays bulleted at the levels it does not define.

@@ -143,9 +143,40 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       expect(sections.map { |s| s.at_xpath("./w:headerReference") }).to all(be)
     end
 
-    it "restarts footnotes in each section and repeats table headings" do
-      expect(attributes(parts, "//w:footnotePr/w:numRestart/@w:val").uniq)
-        .to eq(["eachSect"])
+    # Whether each section holds a footnote, and whether it restarts them.
+    def section_footnotes
+      parts["document"].xpath("//w:body/*")
+        .slice_after { |b| b.at_xpath("descendant-or-self::w:sectPr") }
+        .map do |blocks|
+          [blocks.any? { |b| b.at_xpath(".//w:footnoteReference") },
+           !blocks.last.at_xpath("descendant-or-self::w:numRestart").nil?]
+        end
+    end
+
+    # Restarting the first of them changes nothing in Word, and LibreOffice
+    # then numbers the footnotes 0.
+    it "restarts footnotes in each later section holding one" do
+      holding, others = section_footnotes.partition(&:first)
+      expect(holding.map(&:last)).to eq([false] + ([true] * (holding.size - 1)))
+      expect(others.map(&:last)).to all(be(false))
+      expect(holding.size).to be > 1
+    end
+
+    # The styles taking the annex list, and those its levels name.
+    def annex_links
+      claims = parts["styles"].xpath("//w:style[.//w:numId/@w:val='14']")
+      linked = parts["numbering"]
+        .xpath("//w:abstractNum[@w:abstractNumId='13']//w:pStyle/@w:val")
+      [claims.map { |style| style["w:styleId"] }, linked.map(&:value)]
+    end
+
+    it "numbers each annex level through the one style naming it" do
+      claims, linked = annex_links
+      expect(linked).to eq(claims)
+      expect(linked.first).to eq("IEEEStdsAnnex")
+    end
+
+    it "repeats table headings" do
       expect(parts["document"].xpath("//w:trPr/w:tblHeader")).not_to be_empty
     end
 
@@ -392,6 +423,11 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       "<p type=\"officeorgrepmemberhdr\">Organization<tab/>Name</p>" \
         "<p type=\"officeorgrepmember\">Company<tab/>Person</p>" \
         "<p type=\"officemember\">Individual</p>"
+    end
+
+    # A page break there would leave a numbered line on the page before.
+    it "starts the participants' page with a section break" do
+      expect(follows_break?("Participants")).to be(true)
     end
 
     it "starts the columns before the first member after the rows" do

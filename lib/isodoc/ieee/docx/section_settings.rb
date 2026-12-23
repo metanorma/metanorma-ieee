@@ -17,10 +17,38 @@ module IsoDoc
         module_function
 
         def apply(xml, line_numbers:)
-          xml.xpath("//w:sectPr", "w" => Template::W).each do |section|
-            restart_footnotes(section)
-            number_lines(section) if line_numbers
+          restarting(xml).each { |section| restart_footnotes(section) }
+          return unless line_numbers
+
+          xml.xpath("//w:sectPr", "w" => Template::W)
+            .each { |section| number_lines(section) }
+        end
+
+        # The sections whose footnotes follow those of an earlier section.
+        # Restarting any other changes nothing in Word, while LibreOffice
+        # takes each restart for the whole document and can number every
+        # footnote 0.
+        def restarting(xml)
+          footnoted(xml).drop(1)
+        end
+
+        # The properties of the sections that hold a footnote.
+        def footnoted(xml)
+          found = false
+          xml.xpath("//w:body/*", "w" => Template::W).filter_map do |block|
+            found ||= block.xpath(".//w:footnoteReference",
+                                  "w" => Template::W).any?
+            section = section_of(block) or next
+            holds = found
+            found = false
+            section if holds
           end
+        end
+
+        def section_of(block)
+          return block if block.name == "sectPr"
+
+          block.at_xpath("./w:pPr/w:sectPr", "w" => Template::W)
         end
 
         def restart_footnotes(section)

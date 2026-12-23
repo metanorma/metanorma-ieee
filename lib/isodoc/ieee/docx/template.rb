@@ -71,7 +71,7 @@ module IsoDoc
           package_parts.merge(
             "word/document.xml" => document,
             "word/styles.xml" => styles,
-            "word/numbering.xml" => Numbering.new(lists).to_xml,
+            "word/numbering.xml" => numbering,
             "word/settings.xml" => "<w:settings #{NAMESPACES}/>",
             "word/header1.xml" => header,
             "word/footer1.xml" => footer,
@@ -192,6 +192,20 @@ module IsoDoc
           "<w:r><w:fldChar w:fldCharType=\"#{type}\"/></w:r>"
         end
 
+        def numbering
+          Numbering.new(lists, level_styles).to_xml
+        end
+
+        # The style claiming each list level, where only one does. A level
+        # names that style, which is what ties the two in Word's own files.
+        def level_styles
+          claims = style_definitions
+            .group_by { |_, style| list_of(style[:css]) }
+          claims.filter_map do |level, styles|
+            [level, styles.first.first] if level && styles.one?
+          end.to_h
+        end
+
         def styles
           list = style_definitions.map do |id, style|
             paragraph_style(id, style)
@@ -209,6 +223,7 @@ module IsoDoc
             css = Ooxml.expand(style[:declarations])
             css = css.except(*LINE_HEIGHT) if id.match?(SINGLE_SPACED)
             css = css.except("mso-add-space") if id == SPACED_ITEMS
+            css = css.except("mso-list") if annex_heading?(id, css)
             [id, style.merge(css: css)]
           end
           styles.merge(annex_styles(styles))
@@ -228,6 +243,12 @@ module IsoDoc
                        end
             [id, { name: name, css: annex_css(heading[:css], level) }]
           end.to_h
+        end
+
+        # Only the annex styles take the annex list: two styles claiming a
+        # level leave a reader to pick which one is numbered.
+        def annex_heading?(id, css)
+          id.match?(/\AHeading\d\z/) && css["mso-list"].to_s.start_with?("l13 ")
         end
 
         def annex_css(heading, level)

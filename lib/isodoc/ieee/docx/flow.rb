@@ -157,7 +157,7 @@ module IsoDoc
           return if sections.empty?
 
           sections.each { |c| @front.section(c, doc, body: body) }
-          doc.page_break
+          end_numbered_page(doc)
         end
 
         def participants?(clause)
@@ -171,12 +171,12 @@ module IsoDoc
           # The working group, the balloting group, the Standards Board.
           @balloting = @front.subsections(section)[1]
           @front.section(section, doc)
-          end_participants(doc)
+          end_numbered_page(doc)
         end
 
         # A standard starts its next pages with a section break, as a page
         # break would leave a numbered line behind.
-        def end_participants(doc)
+        def end_numbered_page(doc)
           @layout.whitepaper? ? doc.page_break : @pages.close(doc)
         end
 
