@@ -1,4 +1,6 @@
 require "metanorma/processor"
+require "fileutils"
+require "tmpdir"
 
 module Metanorma
   module Ieee
@@ -13,6 +15,7 @@ module Metanorma
         super.merge(
           html: "html",
           doc: "doc",
+          docx: "docx",
           pdf: "pdf",
           ieee: "ieee.xml",
         )
@@ -46,9 +49,9 @@ module Metanorma
                    script: options[:script] || "Latn",
                    fonts: fonts.empty? ? nil : fonts
           ).convert(inname, isodoc_node, nil, outname)
-        when :doc
-          IsoDoc::Ieee::WordConvert.new(options).convert(inname, isodoc_node,
-                                                         nil, outname)
+        when :doc, :docx
+          output_docx(isodoc_node || File.read(inname, encoding: "utf-8"),
+                      outname)
         when :pdf
           IsoDoc::Ieee::PdfConvert.new(options).convert(inname, isodoc_node,
                                                         nil, outname)
@@ -61,6 +64,22 @@ module Metanorma
             .convert(inname, isodoc_node, nil, outname)
         else
           super
+        end
+      end
+
+      private
+
+      def output_docx(xml, outname)
+        require "isodoc/ieee/docx/adapter"
+        xml = xml.to_xml if xml.respond_to?(:to_xml)
+        adapter = IsoDoc::Ieee::Docx::Adapter.new
+        return adapter.convert(xml, outname) if File.extname(outname) == ".docx"
+
+        # The adapter writes MHTML for a .doc path, so build a DOCX first.
+        Dir.mktmpdir("ieee-docx", File.dirname(outname)) do |dir|
+          docx = File.join(dir, "out.docx")
+          adapter.convert(xml, docx)
+          FileUtils.mv(docx, outname)
         end
       end
     end

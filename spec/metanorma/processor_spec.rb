@@ -26,7 +26,7 @@ RSpec.describe Metanorma::Ieee::Processor do
 
   it "registers output formats against metanorma" do
     output = <<~OUTPUT
-      [[:doc, "doc"], [:html, "html"], [:ieee, "ieee.xml"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
+      [[:doc, "doc"], [:docx, "docx"], [:html, "html"], [:ieee, "ieee.xml"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
     OUTPUT
     expect(processor.output_formats.sort.to_s).to eq output.strip
   end
@@ -62,5 +62,21 @@ RSpec.describe Metanorma::Ieee::Processor do
       end.to raise_error StandardError
     rescue StandardError
     end
+  end
+
+  it "writes a DOCX package for .doc and .docx outputs" do
+    xml = File.read("spec/fixtures/ieee/p987.6/document.presentation.xml")
+
+    Dir.mktmpdir do |dir|
+      %w[doc docx].each do |ext|
+        out = File.join(dir, "test.#{ext}")
+        processor.output(nil, write_presentation(dir, xml), out, ext.to_sym)
+        expect(File.binread(out, 2)).to eq("PK")
+      end
+    end
+  end
+
+  def write_presentation(dir, xml)
+    File.join(dir, "test.presentation.xml").tap { |f| File.write(f, xml) }
   end
 end
