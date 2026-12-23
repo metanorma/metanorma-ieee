@@ -8,13 +8,14 @@ class Html2Doc
         p["class"] ||= "BulletedList"
       end
       list.xpath("./li").each do |l|
-        l.name = "p"
-        l["class"] ||= "BulletedList"
+        style = attribute_value(l, "style")
+        klass = attribute_value(l, "class")
         child = l.element_children.first
-        next unless child&.name == "p"
-
-        l["style"] ||= ""
-        l["style"] += child["style"]&.sub(/mso-list[^;]+;/, "") || ""
+        child_style = child && attribute_value(child, "style")
+        l.name = "p"
+        l["class"] = klass || "BulletedList"
+        child&.name == "p" or next
+        l["style"] = "#{style}#{child_style&.sub(/mso-list[^;]+;/, '')}"
         child.replace(child.children)
       end
       list.replace(list.children)
