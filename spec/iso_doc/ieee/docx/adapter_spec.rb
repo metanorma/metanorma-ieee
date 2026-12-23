@@ -296,6 +296,9 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     def extras_preface
       <<~XML
         <clause type="toc" id="toc"><fmt-title>Contents</fmt-title></clause>
+        <acknowledgements id="ack"><title>Thanks</title>
+          <fmt-title>Thanks</fmt-title><p>Thanks to the group.</p>
+        </acknowledgements>
       XML
     end
 
@@ -326,6 +329,10 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     it "prints the scope as the abstract of a standard without one" do
       expect(texts(parts, "IEEEStdsAbstractBody").first)
         .to start_with("Abstract: The scope of testing")
+    end
+
+    it "prints the acknowledgements" do
+      expect(all_texts(parts)).to include("Thanks to the group.")
     end
 
     it "anchors a review comment to its text" do
@@ -359,7 +366,21 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
 
   context "with an entity ballot", :aggregate_failures do
     def parts
-      shared(:entity) { sample.sub(first_member, representatives) }
+      shared(:entity) do
+        sample.sub(first_member, representatives)
+          .sub(last_member, "\\0<p type=\"emeritus_sign\">*Emeritus</p>")
+      end
+    end
+
+    # Whether the paragraph before the one reading +text+ breaks the section.
+    def follows_break?(text)
+      before = parts["document"]
+        .at_xpath("//w:p[w:r/w:t='#{text}']/preceding-sibling::w:p[1]")
+      !before.at_xpath("./w:pPr/w:sectPr").nil?
+    end
+
+    def last_member
+      %r{<p type="officemember"[^>]*>SBMember9</p>}
     end
 
     # The first member paragraph of the sample.
@@ -369,7 +390,16 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
 
     def representatives
       "<p type=\"officeorgrepmemberhdr\">Organization<tab/>Name</p>" \
-        "<p type=\"officeorgrepmember\">Company<tab/>Person</p>"
+        "<p type=\"officeorgrepmember\">Company<tab/>Person</p>" \
+        "<p type=\"officemember\">Individual</p>"
+    end
+
+    it "starts the columns before the first member after the rows" do
+      expect(follows_break?("Individual")).to be(true)
+    end
+
+    it "sets no blank line before the member emeritus note" do
+      expect(follows_break?("*Emeritus")).to be(true)
     end
 
     it "sets each representative at a tab with a leader to the name" do
@@ -472,6 +502,10 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     it "leaves the title page without a footer" do
       cover = parts["document"].at_xpath("//w:sectPr")
       expect(cover.xpath("./w:footerReference")).to be_empty
+    end
+
+    it "heads the authors of a document naming none" do
+      expect(texts(parts, "AuthoredbyCover")).to include("Authored by")
     end
 
     it "breaks the sidebar title after the publisher" do

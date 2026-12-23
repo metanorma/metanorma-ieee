@@ -171,7 +171,13 @@ module IsoDoc
           # The working group, the balloting group, the Standards Board.
           @balloting = @front.subsections(section)[1]
           @front.section(section, doc)
-          doc.page_break
+          end_participants(doc)
+        end
+
+        # A standard starts its next pages with a section break, as a page
+        # break would leave a numbered line behind.
+        def end_participants(doc)
+          @layout.whitepaper? ? doc.page_break : @pages.close(doc)
         end
 
         # Member names in three columns, the balloters in two.

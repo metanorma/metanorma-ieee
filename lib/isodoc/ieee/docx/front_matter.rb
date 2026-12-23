@@ -120,10 +120,10 @@ module IsoDoc
           members = []
           rows = false
           ordered_children(node).each do |child|
+            rows = close_rows(rows, child, doc)
             next members << child if member?(child) && !rows
 
-            flush(members, node, doc, body)
-            rows = close_rows(rows, child, doc)
+            flush(members, node, doc, body, following: child)
             child(child, doc, level, body)
           end
           flush(members, node, doc, body)
@@ -222,14 +222,20 @@ module IsoDoc
           attribute_value(paragraph, :type_attr).to_s
         end
 
-        # A run of member names, followed by a blank line.
-        def flush(members, node, doc, body)
+        # A run of member names, followed by a blank line, except before
+        # the member emeritus note.
+        def flush(members, node, doc, body, following: nil)
           return if members.empty?
 
           list = members.dup
           members.clear
           @columns.call(node) { list.each { |p| paragraph(p, doc, body) } }
-          doc << Uniword::Builder::ParagraphBuilder.new
+          doc << Uniword::Builder::ParagraphBuilder.new unless
+            emeritus?(following)
+        end
+
+        def emeritus?(child)
+          child.is_a?(PARAGRAPH) && role(child) == "emeritus_sign"
         end
 
         def paragraph(node, doc, body)

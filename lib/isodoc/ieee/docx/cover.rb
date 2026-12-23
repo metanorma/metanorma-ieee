@@ -131,12 +131,11 @@ module IsoDoc
           end
         end
 
+        # The heading stays on the cover of a document naming no authors.
         def authors
-          list = @meta[:authors_affiliations]
-          return if list.nil? || list.empty?
-
           line(:cover_authored, "Authored by")
-          list.each do |affiliation, names|
+          line(:cover_authored, "")
+          @meta[:authors_affiliations]&.each do |affiliation, names|
             names.each do |name|
               line(:cover_author, @writer.plain(name))
               line(:cover_author, @writer.plain(affiliation))

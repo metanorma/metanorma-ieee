@@ -98,8 +98,11 @@ module IsoDoc
         end
 
         def parse_xml(source)
-          xml = PresentationXml.adjust(source.to_s)
-          parse_model_with_ordering(Root, flatten_number_stems(xml))
+          super(PresentationXml.adjust(source.to_s))
+        end
+
+        def root_class
+          Root
         end
 
         def use_layout(layout)
