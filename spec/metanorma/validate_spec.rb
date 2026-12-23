@@ -1345,7 +1345,7 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
     let(:term_with_related) do
       convert_and_capture_errors(<<~"INPUT")
-        #{VALIDATING_BLANK_HDR}
+        #{validating_hdr_warning("STANDOC_26", "STANDOC_27")}
 
         == Terms and definitions
 
@@ -1356,7 +1356,7 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
     let(:term_with_missing_symbol) do
       convert_and_capture_errors(<<~"INPUT")
-        #{VALIDATING_BLANK_HDR}
+        #{validating_hdr_warning("STANDOC_26", "STANDOC_27")}
 
         == Terms and definitions
 
@@ -1367,7 +1367,7 @@ RSpec.describe Metanorma::Ieee, type: :validation do
 
     let(:term_with_all_refs) do
       convert_and_capture_errors(<<~"INPUT")
-        #{VALIDATING_BLANK_HDR}
+        #{validating_hdr_warning("STANDOC_26", "STANDOC_27")}
 
         == Terms and definitions
 
@@ -1413,10 +1413,10 @@ RSpec.describe Metanorma::Ieee, type: :validation do
     end
 
     it "warn on missing related terms" do
-      expect(term_with_related).not_to include("Error: Term reference to <code>que</code> missing:`")
-      expect(term_with_missing_symbol).to include("Symbol reference in <code>symbol​[que]</code> missing:")
-      expect(term_with_all_refs).not_to include("Error: Term reference to <code>que</code> missing:")
-      expect(term_with_all_refs).not_to include("Symbol reference in <code>symbol​[que1]</code> missing:")
+      expect(term_with_related).to include("Error: Term reference to `que` missing:")
+      expect(term_with_missing_symbol).to include("Error: Symbol reference in `symbol[que]` missing:")
+      expect(term_with_all_refs).not_to include("Error: Term reference to `que` missing:")
+      expect(term_with_all_refs).not_to include("Error: Symbol reference in `symbol[que1]` missing:")
     end
 
     it "validates document against Metanorma XML schema" do
