@@ -160,16 +160,15 @@ module IsoDoc
           notes.each(&:remove)
         end
 
-        # Whether a footnote of the entry says all the note does. The text of
-        # a link is not copied into the footnote.
+        # Whether a footnote of the entry says all the note does. It copies a
+        # link's text, not where the link leads, which it must spell out.
         def printed?(note)
-          return false if note.at_xpath(".//*[local-name()='link']" \
-                                        "[not(normalize-space())]")
-
+          targets = note.xpath(".//*[local-name()='link']/@target").map(&:value)
           footnotes = note.parent.xpath("./*[local-name()='formattedref']" \
                                         "//*[local-name()='fn']")
           footnotes.any? do |fn|
-            words(fn.xpath("./*[local-name()='p']")) == words(note)
+            text = words(fn.xpath("./*[local-name()='p']"))
+            text == words(note) && targets.all? { |t| text.include?(t) }
           end
         end
 
