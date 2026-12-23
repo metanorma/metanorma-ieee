@@ -176,6 +176,21 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       expect(linked.first).to eq("IEEEStdsAnnex")
     end
 
+    # Windows refuses to delete a file that is still open.
+    def keep_the_template_locked
+      allow(FileUtils).to receive(:remove_entry)
+        .and_wrap_original do |remove, path, force = false|
+          raise Errno::EACCES, path if !force && path.include?("ieee-docx")
+
+          remove.call(path, force)
+        end
+    end
+
+    it "finishes when the temporary template cannot be deleted" do
+      keep_the_template_locked
+      expect(convert(sample)["document"]).not_to be_nil
+    end
+
     it "repeats table headings" do
       expect(parts["document"].xpath("//w:trPr/w:tblHeader")).not_to be_empty
     end

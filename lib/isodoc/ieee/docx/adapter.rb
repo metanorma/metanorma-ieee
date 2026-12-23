@@ -54,10 +54,7 @@ module IsoDoc
           xml = read(xml_input)
           @meta = Metadata.of(xml)
           use_layout(Layout.for(doctype(xml)))
-          Dir.mktmpdir("ieee-docx") do |dir|
-            use_template(File.join(dir, "template.docx"))
-            super(xml, output_path)
-          end
+          with_template { super(xml, output_path) }
           finish(output_path)
         end
 
@@ -66,6 +63,16 @@ module IsoDoc
         end
 
         private
+
+        # Windows cannot delete the template while a reader of it has not
+        # let go, which must not fail a conversion already written.
+        def with_template
+          dir = Dir.mktmpdir("ieee-docx")
+          use_template(File.join(dir, "template.docx"))
+          yield
+        ensure
+          FileUtils.remove_entry(dir, true) if dir
+        end
 
         def read(input)
           return input.to_s unless File.exist?(input.to_s)
