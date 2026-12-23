@@ -12,8 +12,8 @@ module IsoDoc
         PAGE_WIDTH = 12_240
         PAGE_HEIGHT = 15_840
         # Lists whose label Word generates; elsewhere the text has its own.
-        WORD_NUMBERED = { standard: [11, 13, 20, 21].freeze,
-                          whitepaper: [13, 23].freeze }.freeze
+        WORD_NUMBERED = { standard: [11, 13, 14, 18, 20, 21].freeze,
+                          whitepaper: [13, 22, 23, 24, 27].freeze }.freeze
 
         attr_reader :name
 
@@ -40,8 +40,16 @@ module IsoDoc
             gutter: 0 }
         end
 
-        def text_width
-          PAGE_WIDTH - margins[:left] - margins[:right]
+        def page_width(orientation = "portrait")
+          orientation == "landscape" ? PAGE_HEIGHT : PAGE_WIDTH
+        end
+
+        def page_height(orientation = "portrait")
+          orientation == "landscape" ? PAGE_WIDTH : PAGE_HEIGHT
+        end
+
+        def text_width(orientation = "portrait")
+          page_width(orientation) - margins[:left] - margins[:right]
         end
 
         def stylesheet

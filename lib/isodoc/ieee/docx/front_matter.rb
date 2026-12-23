@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "tabbed_rows"
+
 module IsoDoc
   module Ieee
     module Docx
@@ -8,6 +10,7 @@ module IsoDoc
       class FrontMatter
         include IsoDoc::Iso::Docx::ModelUtils
         include IsoDoc::Iso::Docx::Renderers::Base
+        include TabbedRows
 
         TITLE_ELEMENTS = [
           Metanorma::Document::Components::Inline::FmtTitleElement,
@@ -18,6 +21,12 @@ module IsoDoc
         PARAGRAPH = Metanorma::Document::Components::Paragraphs::ParagraphBlock
         ADMONITION = Metanorma::Document::Components::MultiParagraph::AdmonitionBlock
 
+        # What a clause copied as the abstract keeps.
+        COPIED = [
+          PARAGRAPH, Metanorma::Document::Components::Lists::OrderedList,
+          Metanorma::Document::Components::Lists::UnorderedList
+        ].freeze
+
         # Participant paragraphs carry their role in @type.
         ROLES = { "officeholder" => :officeholder,
                   "emeritus_sign" => :emeritus,
@@ -26,9 +35,16 @@ module IsoDoc
                   "officeorgrepmember" => :officemember,
                   "officeorgrepmemberhdr" => :officemember }.freeze
         MEMBERS = %w[officemember officeorgmember].freeze
+        # The rows of representatives, their names at a right tab: the space
+        # before and after, and the leader up to the name.
+        REPRESENTATIVES = {
+          "officeorgrepmemberhdr" => { after: 120, leader: nil },
+          "officeorgrepmember" => { before: 120, leader: "dot" },
+        }.freeze
+        NAME_TAB = 8640
 
-        # +columns+ is called with a block that renders a run of member
-        # names, to set them in columns.
+        # +columns+ is called with a clause and a block that renders its run
+        # of member names, to set them in columns.
         def initialize(resolver:, context:, inline_renderer:, walker:, columns:)
           super(resolver: resolver, context: context,
                 inline_renderer: inline_renderer, walker: walker)
@@ -65,6 +81,15 @@ module IsoDoc
           @lead = nil
         end
 
+        # The words of a body clause as the abstract: its paragraphs and
+        # lists, not what is numbered or laid out with it.
+        def abstract_copy(node, doc, label:)
+          @copied = COPIED
+          abstract(node, doc, label: label)
+        ensure
+          @copied = nil
+        end
+
         # The clauses of a boilerplate statement.
         def subsections(node)
           if node
@@ -93,13 +118,31 @@ module IsoDoc
 
         def children(node, doc, level, body)
           members = []
+          rows = false
           ordered_children(node).each do |child|
-            next members << child if member?(child)
+            next members << child if member?(child) && !rows
 
-            flush(members, doc, body)
+            flush(members, node, doc, body)
+            rows = close_rows(rows, child, doc)
             child(child, doc, level, body)
           end
-          flush(members, doc, body)
+          flush(members, node, doc, body)
+          close_rows(rows, nil, doc)
+        end
+
+        # Whether +child+ continues the rows of representatives; a blank line
+        # follows the last of them.
+        def close_rows(rows, child, doc)
+          row = representative?(child, rows)
+          doc << Uniword::Builder::ParagraphBuilder.new if rows && !row
+          row
+        end
+
+        def representative?(child, rows)
+          return false unless child.is_a?(PARAGRAPH)
+
+          REPRESENTATIVES.key?(role(child)) ||
+            (rows && role(child) == "officeorgmember")
         end
 
         def ordered_children(node)
@@ -125,17 +168,42 @@ module IsoDoc
         end
 
         def child(obj, doc, level, body)
+          return if skipped?(obj)
+
           # An admonition is also a ParagraphBlock: test it first.
           case obj
-          when ADMONITION
-            list = Array(obj.paragraphs)
-            (list.empty? ? [obj] : list)
-              .each { |p| paragraph(p, doc, :introduction_note) }
+          when ADMONITION then admonition(obj, doc)
           when PARAGRAPH then paragraph(obj, doc, body)
-          else
-            return @walker.dispatch(obj, doc) unless subsection?(obj)
+          when TabbedRows::TABLE then rows(obj, doc, body)
+          else other(obj, doc, level, body)
+          end
+        end
 
-            section(obj, doc, level: level + 1, body: body)
+        def admonition(obj, doc)
+          list = Array(obj.paragraphs)
+          (list.empty? ? [obj] : list)
+            .each { |p| paragraph(p, doc, :introduction_note) }
+        end
+
+        # An admonition is also a paragraph, and no part of a copy.
+        def skipped?(obj)
+          return false unless @copied
+
+          obj.is_a?(ADMONITION) ||
+            !(subsection?(obj) || @copied.any? { |klass| obj.is_a?(klass) })
+        end
+
+        def other(obj, doc, level, body)
+          return @walker.dispatch(obj, doc) unless subsection?(obj)
+
+          section(obj, doc, level: level + 1, body: body)
+        end
+
+        def rows(table, doc, body)
+          table_rows(table).each do |row|
+            para = build_paragraph(body)
+            write_row(row, para)
+            doc << para
           end
         end
 
@@ -154,21 +222,40 @@ module IsoDoc
           attribute_value(paragraph, :type_attr).to_s
         end
 
-        def flush(members, doc, body)
+        # A run of member names, followed by a blank line.
+        def flush(members, node, doc, body)
           return if members.empty?
 
           list = members.dup
           members.clear
-          @columns.call { list.each { |p| paragraph(p, doc, body) } }
+          @columns.call(node) { list.each { |p| paragraph(p, doc, body) } }
+          doc << Uniword::Builder::ParagraphBuilder.new
         end
 
         def paragraph(node, doc, body)
           body = @closing_role if node.equal?(@closing)
-          para = build_paragraph(ROLES.fetch(role(node), body))
+          para = role_paragraph(node, body)
           lead_in(para)
           @inline_renderer.render(node, para)
           anchor_paragraph(node, para)
           doc << para
+        end
+
+        def role_paragraph(node, body)
+          para = build_paragraph(ROLES.fetch(role(node), body))
+          # Justification would stretch the lines a forced break ends.
+          para.align = "left" unless Array(node.br).empty?
+          name_tab(para, REPRESENTATIVES[role(node)])
+          para
+        end
+
+        def name_tab(para, row)
+          return unless row
+
+          para.spacing(**row.slice(:before, :after))
+          para << Uniword::Properties::TabStop.new(
+            alignment: "right", position: NAME_TAB, leader: row[:leader],
+          )
         end
 
         def lead_in(para)

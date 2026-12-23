@@ -43,8 +43,9 @@ module IsoDoc
         end
 
         def published_header
-          ["IEEE Std #{@meta[:docnumeric]}-#{@meta[:docyear]}",
-           "IEEE #{@meta[:full_doctitle]}"]
+          title = @meta[:full_doctitle].to_s
+          title = "IEEE #{title}" unless title.start_with?("IEEE ")
+          ["IEEE Std #{@meta[:docnumeric]}-#{@meta[:docyear]}", title]
         end
 
         def draft_header

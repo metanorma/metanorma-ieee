@@ -106,22 +106,29 @@ module IsoDoc
         end
 
         def white_paper
-          sidebar
-          line(:cover_program, value(:program)) if @meta[:program]
-          line(:cover_title, value(:doctitle))
-          authors
-          line(:cover_line, "")
-          line(:cover_line, ADDRESS)
+          @writer.art(:cover, images)
+          @writer.blank(3)
+          @writer.art(:sidebar, images)
+          @writer.blank(5)
+          white_paper_title
+          @writer.art(:cover_foot, images)
         end
 
-        def sidebar
-          kind = case @meta[:docsubtype]
-                 when "Industry Connection Report"
-                   "INDUSTRY CONNECTIONS REPORT"
-                 else "WHITE PAPER"
-                 end
-          icap = " ICAP" if @meta[:docsubtype] == "ICAP"
-          line(:cover_bold, "IEEE SA#{icap}\n#{kind}")
+        def white_paper_title
+          line(:cover_program, value(:program)) if @meta[:program]
+          @writer.blank
+          line(:cover_title, value(:doctitle))
+          @writer.blank(2)
+          authors
+        end
+
+        # The legacy image set of the kind of white paper.
+        def images
+          case @meta[:docsubtype]
+          when "Industry Connection Report" then "_icr"
+          when "ICAP" then "_icap"
+          else ""
+          end
         end
 
         def authors

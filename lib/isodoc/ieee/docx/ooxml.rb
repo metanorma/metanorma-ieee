@@ -11,6 +11,9 @@ module IsoDoc
         ALIGNMENT = { "left" => "left", "right" => "right",
                       "center" => "center", "justify" => "both" }.freeze
 
+        NAMED_COLORS = { "white" => "FFFFFF", "black" => "000000",
+                         "green" => "008000" }.freeze
+
         module_function
 
         def twips(value)
@@ -65,7 +68,7 @@ module IsoDoc
 
         def border(css)
           style = css["mso-border-alt"] or return ""
-          size = style[/([\d.]+)pt/, 1].to_f
+          size = style.split.find { |word| word.end_with?("pt") }.to_f
           sides = %w[top left bottom right].map do |side|
             "<w:#{side} w:val=\"single\" w:sz=\"#{(size * 8).round}\" " \
               "w:space=\"4\" w:color=\"auto\"/>"
@@ -96,8 +99,10 @@ module IsoDoc
 
         def spacing(css)
           attrs = []
-          before = twips(css["margin-top"]) and attrs << "w:before=\"#{before}\""
-          after = twips(css["margin-bottom"]) and attrs << "w:after=\"#{after}\""
+          before = twips(css["margin-top"]) and
+            attrs << "w:before=\"#{before}\""
+          after = twips(css["margin-bottom"]) and
+            attrs << "w:after=\"#{after}\""
           attrs << line_spacing(css)
           attrs.compact.empty? ? "" : "<w:spacing #{attrs.compact.join(' ')}/>"
         end
@@ -107,7 +112,8 @@ module IsoDoc
           if line.end_with?("%")
             "w:line=\"#{(line.to_f * 2.4).round}\" w:lineRule=\"auto\""
           elsif (value = twips(line))
-            rule = css["mso-line-height-rule"] == "exactly" ? "exact" : "atLeast"
+            exact = css["mso-line-height-rule"] == "exactly"
+            rule = exact ? "exact" : "atLeast"
             "w:line=\"#{value}\" w:lineRule=\"#{rule}\""
           end
         end
@@ -165,7 +171,7 @@ module IsoDoc
         end
 
         def color(value)
-          hex = { "white" => "FFFFFF", "black" => "000000" }[value] ||
+          hex = NAMED_COLORS[value] ||
             value.to_s[/\A#(\h{6})\z/, 1]
           hex ? "<w:color w:val=\"#{hex}\"/>" : ""
         end

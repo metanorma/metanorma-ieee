@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "zip"
 require "nokogiri"
 
 module IsoDoc
@@ -17,21 +16,11 @@ module IsoDoc
 
         module_function
 
-        def add(path, line_numbers:)
-          Zip::File.open(path) do |zip|
-            xml = Nokogiri::XML(zip.read("word/document.xml"), &:huge)
-            xml.xpath("//w:sectPr", "w" => Template::W).each do |section|
-              restart_footnotes(section)
-              number_lines(section) if line_numbers
-            end
-            zip.get_output_stream("word/document.xml") do |out|
-              out.write(serialize(xml))
-            end
+        def apply(xml, line_numbers:)
+          xml.xpath("//w:sectPr", "w" => Template::W).each do |section|
+            restart_footnotes(section)
+            number_lines(section) if line_numbers
           end
-        end
-
-        def serialize(xml)
-          xml.to_xml(save_with: Nokogiri::XML::Node::SaveOptions::AS_XML)
         end
 
         def restart_footnotes(section)
@@ -45,7 +34,7 @@ module IsoDoc
         def number_lines(section)
           lines = element(section, "lnNumType")
           lines["w:countBy"] = "1"
-          lines["w:restart"] = "continuous"
+          lines["w:restart"] = "newPage"
           place(section, lines)
         end
 

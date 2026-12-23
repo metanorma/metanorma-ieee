@@ -25,10 +25,23 @@ module IsoDoc
           para
         end
 
-        def paragraph(key, text, bold_lead: nil)
+        def paragraph(key, text, bold_lead: nil, indent: nil)
           para = builder(key)
+          para.indent(left: indent) if indent
           para << run(bold_lead, bold: true) if bold_lead
           add_lines(para, text)
+          @doc << para
+        end
+
+        def blank(count = 1)
+          count.times { @doc << Uniword::Builder::ParagraphBuilder.new }
+        end
+
+        # A paragraph anchoring the drawing +name+.
+        def art(name, suffix = "")
+          para = Uniword::Builder::ParagraphBuilder.new
+          para.style = "Normal"
+          para << run(Artwork.marker(name, suffix))
           @doc << para
         end
 

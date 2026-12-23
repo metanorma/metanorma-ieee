@@ -7,14 +7,18 @@ module IsoDoc
   module Ieee
     module Docx
       # Section breaks. Every section has the same header and footer, except
-      # a title page without them, and page numbers run on through.
+      # a title page without them, and page numbers run on through. A
+      # section is portrait unless the document turns its pages.
       class PageSetup
         COLUMN_SPACE = 720
+
+        attr_reader :orientation
 
         def initialize(layout, cover_header: false)
           @layout = layout
           @start = nil
           @numbered = cover_header
+          @orientation = "portrait"
         end
 
         # Ends the current section, of +columns+ columns; the next one
@@ -28,6 +32,12 @@ module IsoDoc
           doc << model
           @start = following
           @numbered = true
+        end
+
+        # Ends the current section; the following pages are +orientation+.
+        def turn(doc, orientation)
+          close(doc)
+          @orientation = orientation
         end
 
         def finish(doc)
@@ -48,12 +58,19 @@ module IsoDoc
 
         def page
           sec = Uniword::Wordprocessingml::SectionProperties.new
-          sec.page_size = Uniword::Wordprocessingml::PageSize.new(
-            width: Layout::PAGE_WIDTH, height: Layout::PAGE_HEIGHT,
-          )
+          sec.page_size = page_size
           sec.page_margins =
             Uniword::Wordprocessingml::PageMargins.new(**@layout.margins)
           sec
+        end
+
+        def page_size
+          width = @layout.page_width(orientation)
+          height = @layout.page_height(orientation)
+          size = Uniword::Wordprocessingml::PageSize.new(width: width,
+                                                         height: height)
+          size.orientation = orientation if orientation == "landscape"
+          size
         end
 
         def section_type

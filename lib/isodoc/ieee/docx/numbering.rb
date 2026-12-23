@@ -13,6 +13,7 @@ module IsoDoc
                     "roman-lower" => "lowerRoman",
                     "roman-upper" => "upperRoman",
                     "bullet" => "bullet" }.freeze
+        BULLET = "\u{F0B7}"
 
         def self.num_id(list)
           list + 1
@@ -23,7 +24,7 @@ module IsoDoc
         end
 
         def to_xml
-          abstracts = @lists.sort.map { |n, levels| abstract(n, levels) }
+          abstracts = @lists.keys.sort.map { |n| abstract(n) }
           nums = @lists.keys.sort.map do |n|
             "<w:num w:numId=\"#{self.class.num_id(n)}\">" \
               "<w:abstractNumId w:val=\"#{n}\"/></w:num>"
@@ -32,23 +33,26 @@ module IsoDoc
             "#{abstracts.join}#{nums.join}</w:numbering>"
         end
 
-        private
-
-        def abstract(number, levels)
-          xml = (1..9).map { |i| level(levels, i) }
-          "<w:abstractNum w:abstractNumId=\"#{number}\">" \
-            "#{xml.join}</w:abstractNum>"
-        end
-
-        def level(levels, depth)
+        # Level +depth+ of list +number+, its number format and label text
+        # replaced by +format+ and +text+ where given.
+        def level(number, depth, format: nil, text: nil)
+          levels = @lists.fetch(number, {})
           css = Ooxml.expand(levels[depth] || [])
-          format = list_format(levels, css)
+          format ||= list_format(levels, css)
+          text ||= level_text(format, css, depth)
           "<w:lvl w:ilvl=\"#{depth - 1}\"><w:start w:val=\"1\"/>" \
             "<w:numFmt w:val=\"#{format}\"/>#{suffix(css)}" \
-            "<w:lvlText w:val=\"#{level_text(format, css, depth)}\"/>" \
-            "<w:lvlJc w:val=\"left\"/>" \
+            "<w:lvlText w:val=\"#{text}\"/><w:lvlJc w:val=\"left\"/>" \
             "<w:pPr>#{level_indent(css, depth)}</w:pPr>" \
-            "#{bullet_font(format)}</w:lvl>"
+            "#{level_font(format, css)}</w:lvl>"
+        end
+
+        private
+
+        def abstract(number)
+          xml = (1..9).map { |depth| level(number, depth) }
+          "<w:abstractNum w:abstractNumId=\"#{number}\">" \
+            "#{xml.join}</w:abstractNum>"
         end
 
         # A bulleted list stays bulleted at the levels it does not define.
@@ -67,12 +71,11 @@ module IsoDoc
         end
 
         def level_text(format, css, depth)
-          return "\u{F0B7}" if format == "bullet"
+          text = css["mso-level-text"].to_s.delete_prefix('"')
+            .delete_suffix('"').delete("\\")
+          return Ooxml.escape(text) unless text.empty?
 
-          text = css["mso-level-text"]
-          return "%#{depth}." unless text
-
-          Ooxml.escape(text.delete_prefix('"').delete_suffix('"').delete("\\"))
+          format == "bullet" ? BULLET : "%#{depth}."
         end
 
         def level_indent(css, depth)
@@ -81,10 +84,22 @@ module IsoDoc
           "<w:ind w:left=\"#{left}\" w:hanging=\"#{-first}\"/>"
         end
 
-        def bullet_font(format)
-          return "" unless format == "bullet"
+        # The bullet's symbol font; for a number, the label's font, size and
+        # colour where the list sets them.
+        def level_font(format, css)
+          return bullet_font(css) if format == "bullet"
 
-          "<w:rPr><w:rFonts w:ascii=\"Symbol\" w:hAnsi=\"Symbol\" " \
+          label = css.slice("font-family", "color", "text-transform")
+          label["font-size"] = css["mso-ansi-font-size"]
+          label["font-weight"] = css["mso-ansi-font-weight"]
+          run = Ooxml.run_properties(label.compact)
+          run.empty? ? "" : "<w:rPr>#{run}</w:rPr>"
+        end
+
+        def bullet_font(css)
+          name = css["font-family"].to_s.delete("\"'").split(",").first ||
+            "Symbol"
+          "<w:rPr><w:rFonts w:ascii=\"#{name}\" w:hAnsi=\"#{name}\" " \
             "w:hint=\"default\"/></w:rPr>"
         end
       end

@@ -13,9 +13,12 @@ require_relative "cover"
 require_relative "front_matter"
 require_relative "page_setup"
 require_relative "renderers"
-require_relative "section_settings"
+require_relative "lists"
+require_relative "feedback"
+require_relative "finisher"
 require_relative "presentation_xml"
 require_relative "running_lines"
+require_relative "flow"
 
 module IsoDoc
   module Ieee
@@ -23,6 +26,9 @@ module IsoDoc
       # IEEE DOCX output: the ISO adapter for the document body, laid out
       # and styled as IEEE's Word design (the legacy assets in ../html).
       class Adapter < IsoDoc::Iso::Docx::Adapter
+        include Flow
+
+        COMPONENTS = Metanorma::Document::Components
         class Preface < Metanorma::Iso::Document::Sections::IsoPreface
           attribute :acknowledgements,
                     Metanorma::Standoc::Document::Sections::ContentSection
@@ -52,7 +58,7 @@ module IsoDoc
             use_template(File.join(dir, "template.docx"))
             super(xml, output_path)
           end
-          finish_sections(output_path)
+          finish(output_path)
         end
 
         def convert_model(*)
@@ -72,10 +78,17 @@ module IsoDoc
           Nokogiri::XML(xml, &:huge).at("/*/#{path.join('/')}")&.text
         end
 
-        def finish_sections(path)
+        def save_document(model, output_path)
+          @lists.register(model)
+          super
+        end
+
+        def finish(path)
           return if mhtml_output?(path)
 
-          SectionSettings.add(path, line_numbers: !@layout.whitepaper?)
+          Finisher.new(layout: @layout, lists: @lists,
+                       comments: @comment_renderer.comment_id_map,
+                       unmarked_footnote: @feedback_id).finish(path)
         end
 
         # IEEE amendments keep the heading numbers of the source, which
@@ -91,10 +104,17 @@ module IsoDoc
 
         def use_layout(layout)
           @layout = layout
+          @stylesheet = layout.stylesheet
+          @lists = Lists.new(Numbering.new(@stylesheet.lists))
+          @feedback_id = nil
+          use_style_mapping
+        end
+
+        def use_style_mapping
           @style_mapping = IsoDoc::Iso::DocxStyleMapping.new(
             config_path: STYLE_MAPPING,
           )
-          use_white_paper_styles if layout.whitepaper?
+          use_white_paper_styles if @layout.whitepaper?
         end
 
         def use_white_paper_styles
@@ -119,248 +139,65 @@ module IsoDoc
 
         def build_top_level_renderers
           super
-          @toc_builder = Renderers::Toc.new(@resolver, @inline_renderer,
-                                            @context, layout: @layout)
+          @toc_builder = Renderers::Toc.new(
+            @resolver, @inline_renderer, @context,
+            layout: @layout, meta: @meta, style_name: method(:style_name)
+          )
+        end
+
+        def style_name(id)
+          @stylesheet.styles.fetch(id, { name: id })[:name]
         end
 
         def build_internal_renderers
           super
           @image_renderer = new_renderer(Renderers::Image)
+          @definition_list_renderer = new_renderer(Renderers::DefinitionList)
         end
 
         def build_registry
           super
-          @registry.register(
-            Metanorma::Document::Components::Lists::UnorderedList,
-            new_renderer(Renderers::UnorderedList),
-          )
-          @registry.register(
-            Metanorma::Document::Components::Tables::TableBlock,
-            new_renderer(Renderers::Table),
+          { **list_renderers, **block_renderers }.each do |model, renderer|
+            @registry.register(model, renderer)
+          end
+        end
+
+        # The lists, and the notes numbered as lists.
+        def list_renderers
+          {
+            COMPONENTS::Lists::UnorderedList =>
+              new_renderer(Renderers::UnorderedList),
+            COMPONENTS::Lists::OrderedList =>
+              new_renderer(Renderers::OrderedList, lists: @lists),
+            COMPONENTS::Blocks::NoteBlock =>
+              new_renderer(Renderers::Note, lists: @lists),
+          }
+        end
+
+        def block_renderers
+          {
+            Metanorma::Iso::Document::Terms::IsoTerm =>
+              new_renderer(Renderers::Term),
+            COMPONENTS::Tables::TableBlock => new_renderer(Renderers::Table),
+            COMPONENTS::MultiParagraph::AdmonitionBlock =>
+              new_renderer(Renderers::Admonition),
+            COMPONENTS::EmptyElements::PageBreakElement =>
+              Renderers::PageBreak.new { |to, doc| turn(to, doc) },
+          }
+        end
+
+        def register_figure(registry)
+          registry.register(
+            COMPONENTS::AncillaryBlocks::FigureBlock,
+            new_renderer(Renderers::Figure, layout: @layout,
+                                            image_renderer:
+                                              @image_renderer.method(:call)),
           )
         end
 
         def apply_custom_properties(_model, _doc); end
 
         def apply_custom_xml(_doc); end
-
-        def visit_root(model, doc)
-          @context.in_amendment =
-            IsoDoc::Iso::Docx::AmendmentDoctype.amendment?(model)
-          @context.text_width = @layout.text_width
-          prepare(model, doc)
-          Cover.new(@writer, @meta).render(whitepaper: @layout.whitepaper?)
-          lay_out(model, doc)
-          @pages.finish(doc)
-          style_plain_paragraphs(doc)
-        end
-
-        # A draft standard runs its header on the title page too.
-        def cover_header?
-          !!@meta[:unpublished] && !@layout.whitepaper?
-        end
-
-        def lay_out(model, doc)
-          @layout.whitepaper? ? white_paper(model, doc) : standard(model, doc)
-        end
-
-        def prepare(model, doc)
-          @writer = Writer.new(@resolver, doc)
-          @pages = PageSetup.new(@layout, cover_header: cover_header?)
-          @front = FrontMatter.new(
-            resolver: @resolver, context: @context,
-            inline_renderer: @inline_renderer, walker: @walker,
-            columns: ->(&block) { in_columns(doc, &block) }
-          )
-          @balloting_group = false
-          model.annotation_container and
-            @comment_renderer.render(model.annotation_container, doc)
-          @toc_builder.register(model)
-        end
-
-        # Title page; abstract; notices; participants; introduction;
-        # contents; the body.
-        def standard(model, doc)
-          cover_statements(model, doc)
-          @pages.close(doc)
-          abstract_page(model, doc)
-          notices(model, doc)
-          participants(model, doc)
-          preface(model, doc)
-          contents(model, doc)
-          body(model, doc)
-        end
-
-        # Title page; notices and participants; contents; abstract and
-        # body; back cover.
-        def white_paper(model, doc)
-          @pages.close(doc)
-          participants(model, doc)
-          notices(model, doc)
-          white_paper_copyright(model, doc)
-          contents(model, doc)
-          preface(model, doc)
-          body(model, doc)
-          back_cover(doc)
-        end
-
-        # Drafts print the copyright and licence statements on the cover.
-        def cover_statements(model, doc)
-          return unless @meta[:unpublished] && model.boilerplate
-
-          [model.boilerplate.copyright_statement,
-           model.boilerplate.license_statement].each do |statements|
-            Array(statements).each do |s|
-              @front.statement(s, doc, body: :cover_copyright,
-                                       last: :cover_copyright_body)
-            end
-          end
-        end
-
-        def abstract_page(model, doc)
-          abstract = model.preface&.abstract
-          Array(abstract).each do |a|
-            @front.abstract(a, doc, label: "Abstract: ")
-          end
-          keywords(doc)
-          Array(model.boilerplate&.feedback_statement).each do |s|
-            @front.content(s, doc, body: :feedback)
-          end
-          doc.page_break
-        end
-
-        def keywords(doc)
-          words = Array(@meta[:keywords]).map { |k| @writer.plain(k) }
-          return if words.empty?
-
-          @writer.paragraph(:keywords, words.join(", "),
-                            bold_lead: "Keywords: ")
-          doc
-        end
-
-        def legal_sections(model)
-          Array(model.boilerplate&.legal_statement)
-            .flat_map { |s| @front.subsections(s) }
-        end
-
-        def notices(model, doc)
-          body = @layout.whitepaper? ? :disclaimer : :body_text
-          sections = legal_sections(model).reject { |c| participants?(c) }
-          return if sections.empty?
-
-          sections.each { |c| @front.section(c, doc, body: body) }
-          doc.page_break
-        end
-
-        def participants?(clause)
-          clause.anchor.to_s == "boilerplate-participants"
-        end
-
-        def participants(model, doc)
-          section = legal_sections(model).find do |c|
-            participants?(c)
-          end or return
-          @balloting_group = @meta[:balloting_group_type] == "entity"
-          @front.section(section, doc)
-          doc.page_break
-        end
-
-        # Member names in three columns, two for an entity ballot.
-        def in_columns(doc)
-          return yield if @layout.whitepaper?
-
-          @pages.close(doc, following: "continuous")
-          yield
-          @pages.close(doc, columns: @balloting_group ? 2 : 3,
-                            following: "continuous")
-        end
-
-        def white_paper_copyright(model, doc)
-          statements = %i[copyright_statement license_statement
-                          feedback_statement]
-          statements.each do |name|
-            Array(model.boilerplate&.public_send(name)).each do |s|
-              @front.content(s, doc, body: :cover_copyright)
-            end
-          end
-          doc.page_break
-        end
-
-        def preface(model, doc)
-          sections = model.preface ? preface_sections(model.preface) : []
-          return if sections.empty?
-
-          sections.each { |s| @front.section(s, doc) }
-          doc.page_break
-        end
-
-        def preface_sections(node)
-          abstract = @layout.whitepaper? ? Array(node.abstract) : []
-          clauses = Array(node.clause).reject { |c| c.type == "toc" }
-          [*abstract, *Array(node.foreword), node.introduction, *clauses,
-           node.acknowledgements].compact
-        end
-
-        def contents(model, doc)
-          @toc_builder.render(model, doc)
-          doc.page_break
-        end
-
-        def body(model, doc)
-          middle_title(model, doc)
-          visit_sections(model.sections, doc) if model.sections
-          model.annex&.each { |a| dispatch(a, doc) }
-          visit_bibliography(model.bibliography, doc) if model.bibliography
-          end_matter(model, doc)
-        end
-
-        def end_matter(model, doc)
-          model.colophon and @colophon_renderer.render(model.colophon, doc)
-          model.indexsect and @indexsect_renderer.render(model.indexsect, doc)
-        end
-
-        def middle_title(model, doc)
-          return unless model.sections
-
-          Array(attribute_value(model.sections, :p)).each do |p|
-            para = @writer.builder(:title)
-            @inline_renderer.render(p, para)
-            doc << para
-          end
-        end
-
-        def back_cover(doc)
-          doc.page_break
-          @writer.paragraph(:cover_title, "RAISING THE WORLD’S STANDARDS")
-          ["3 Park Avenue, New York, NY 10016-5997 USA",
-           "http://standards.ieee.org",
-           "Tel.+1732-981-0060 Fax+1732-562-1571"].each do |line|
-            @writer.paragraph(:body_text, line)
-          end
-        end
-
-        # As the legacy Word output, a body paragraph without a style takes
-        # the IEEE paragraph style.
-        def style_plain_paragraphs(doc)
-          style = @resolver.paragraph_style(:body_text)
-          doc.model.body.paragraphs.each do |para|
-            apply_style(para, style) if plain?(para)
-          end
-        end
-
-        def plain?(para)
-          props = para.properties
-          return false if props && (props.style || props.section_properties)
-
-          para.runs.any? { |run| !run.text.to_s.empty? }
-        end
-
-        def apply_style(para, style)
-          para.properties ||=
-            Uniword::Wordprocessingml::ParagraphProperties.new
-          para.properties.style =
-            Uniword::Properties::StyleReference.new(value: style)
-        end
       end
     end
   end

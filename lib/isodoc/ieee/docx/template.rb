@@ -29,6 +29,14 @@ module IsoDoc
         HEADER_RID = "rId10"
         FOOTER_RID = "rId11"
 
+        # The golden IEEE Word output sets its lists single spaced, where the
+        # legacy stylesheet has an exact line height.
+        SINGLE_SPACED = /List(Level\d)?\z/
+        LINE_HEIGHT = %w[line-height mso-line-height-rule].freeze
+        # An annex title is three single-spaced lines.
+        ANNEX_TITLE = { "margin-top" => "18pt",
+                        "margin-bottom" => "18pt" }.freeze
+
         # Styles that are Word's own, or built from another rule.
         CHARACTER_STYLES = {
           "Hyperlink" => "<w:color w:val=\"0000FF\"/><w:u w:val=\"single\"/>",
@@ -61,11 +69,19 @@ module IsoDoc
           package_parts.merge(
             "word/document.xml" => document,
             "word/styles.xml" => styles,
-            "word/numbering.xml" => Numbering.new(@stylesheet.lists).to_xml,
+            "word/numbering.xml" => Numbering.new(lists).to_xml,
             "word/settings.xml" => "<w:settings #{NAMESPACES}/>",
             "word/header1.xml" => header,
             "word/footer1.xml" => footer,
           )
+        end
+
+        # The "Annex A" label is bold, as the title is; the obligation
+        # between them is not, so the style itself is not bold.
+        def lists
+          levels = @stylesheet.lists.fetch(13)
+          bold = levels.fetch(1) + [["mso-ansi-font-weight", "bold"]]
+          @stylesheet.lists.merge(13 => levels.merge(1 => bold))
         end
 
         def package_parts
@@ -124,12 +140,33 @@ module IsoDoc
         end
 
         def footer
-          align = @layout.whitepaper? ? "right" : "center"
-          page = paragraph("Footer", page_field, align)
+          paragraphs = @layout.whitepaper? ? white_paper_footer : page_footer
+          "<w:ftr #{NAMESPACES}>#{paragraphs.join}</w:ftr>"
+        end
+
+        def page_footer
           lines = @footer.map do |line|
-            paragraph("Footer", text_run(line), align)
+            paragraph("Footer", text_run(line), "center")
           end
-          "<w:ftr #{NAMESPACES}>#{page}#{lines.join}</w:ftr>"
+          [paragraph("Footer", page_field, "center"), *lines]
+        end
+
+        # The page number and "IEEE SA" at the left, the copyright at the
+        # right.
+        def white_paper_footer
+          tab = "<w:tabs><w:tab w:val=\"clear\" w:pos=\"4320\"/>" \
+                "<w:tab w:val=\"clear\" w:pos=\"8640\"/>" \
+                "<w:tab w:val=\"right\" w:pos=\"#{@layout.text_width}\"/>" \
+                "</w:tabs>"
+          runs = [page_field, text_run("   IEEE SA"), "<w:r><w:tab/></w:r>",
+                  small_run(@footer.first)]
+          ["<w:p><w:pPr><w:pStyle w:val=\"FooterNew\"/>#{tab}</w:pPr>" \
+           "#{runs.join}</w:p>"]
+        end
+
+        def small_run(text)
+          "<w:r><w:rPr><w:b w:val=\"0\"/><w:sz w:val=\"14\"/></w:rPr>" \
+            "<w:t xml:space=\"preserve\">#{Ooxml.escape(text)}</w:t></w:r>"
         end
 
         def paragraph(style, runs, align = nil)
@@ -142,8 +179,9 @@ module IsoDoc
         end
 
         def page_field
-          [field_char("begin"),
-           "<w:r><w:instrText xml:space=\"preserve\"> PAGE </w:instrText></w:r>",
+          keep = "xml:space=\"preserve\""
+          code = "<w:r><w:instrText #{keep}> PAGE </w:instrText></w:r>"
+          [field_char("begin"), code,
            field_char("separate"), "<w:r><w:t>1</w:t></w:r>",
            field_char("end")].join
         end
@@ -157,15 +195,18 @@ module IsoDoc
             paragraph_style(id, style)
           end
           chars = CHARACTER_STYLES.map { |id, rpr| character_style(id, rpr) }
+          body_font = Ooxml.fonts(@layout.fonts[:bodyfont])
           "<w:styles #{NAMESPACES}><w:docDefaults><w:rPrDefault><w:rPr>" \
-            "#{Ooxml.fonts(@layout.fonts[:bodyfont])}<w:lang w:val=\"en-US\"/>" \
+            "#{body_font}<w:lang w:val=\"en-US\"/>" \
             "</w:rPr></w:rPrDefault></w:docDefaults>" \
             "#{list.join}#{chars.join}</w:styles>"
         end
 
         def style_definitions
-          styles = @stylesheet.styles.transform_values do |style|
-            style.merge(css: Ooxml.expand(style[:declarations]))
+          styles = @stylesheet.styles.to_h do |id, style|
+            css = Ooxml.expand(style[:declarations])
+            css = css.except(*LINE_HEIGHT) if id.match?(SINGLE_SPACED)
+            [id, style.merge(css: css)]
           end
           styles.merge(annex_styles(styles))
         end
@@ -182,10 +223,16 @@ module IsoDoc
                          ["IEEEStdsAnnexHeading#{level}",
                           "IEEEStds Annex Heading #{level}"]
                        end
-            css = heading[:css].except("page-break-before")
-              .merge("mso-list" => "l13 level#{level}")
-            [id, { name: name, css: css }]
+            [id, { name: name, css: annex_css(heading[:css], level) }]
           end.to_h
+        end
+
+        def annex_css(heading, level)
+          css = heading.except("page-break-before")
+            .merge("mso-list" => "l13 level#{level}")
+          return css unless level == 1
+
+          css.except("font-weight", *LINE_HEIGHT).merge(ANNEX_TITLE)
         end
 
         def paragraph_style(id, style)

@@ -32,10 +32,25 @@ module IsoDoc
         private
 
         def read(css, variables)
+          rules(expand(css, variables)).each do |selector, body|
+            read_rule(selector.strip.lines.last.to_s.strip, declarations(body))
+          end
+        end
+
+        # +css+ without its comments and Liquid tags, its variables set.
+        def expand(css, variables)
           css = css.gsub(%r{/\*.*?\*/}m, "").gsub(/\{%.*?%\}/m, "")
           variables.each { |k, v| css = css.gsub(/\$#{k}(?![a-z])/i, v.to_s) }
-          css.scan(/([^{}]+)\{([^{}]*)\}/) do |selector, body|
-            read_rule(selector.strip.lines.last.to_s.strip, declarations(body))
+          css
+        end
+
+        # The selector and body of each innermost rule. Split rather than
+        # matched: a pattern would backtrack on a long run without braces.
+        def rules(css)
+          css.split("}", -1)[0...-1].filter_map do |chunk|
+            head, brace, body = chunk.rpartition("{")
+            selector = head.split("{", -1).last.to_s
+            [selector, body] unless brace.empty? || selector.empty?
           end
         end
 
@@ -77,8 +92,8 @@ module IsoDoc
             return ["TOC#{level}", "toc #{level}"]
           end
 
-          name = style_name && style_name.delete('"\\')
-          [css_class.sub(/\AMso/, ""), name || css_class]
+          name = style_name&.delete('"\\')
+          [css_class.delete_prefix("Mso"), name || css_class]
         end
       end
     end
