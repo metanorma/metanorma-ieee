@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "metanorma-iso"
+require "moxml"
 require "isodoc/iso/docx/adapter"
 require "metanorma/standoc"
 require "tmpdir"
@@ -82,7 +83,7 @@ module IsoDoc
 
         def doctype(xml)
           path = %w[bibdata ext doctype].map { |n| "*[local-name()='#{n}']" }
-          Nokogiri::XML(xml, &:huge).at("/*/#{path.join('/')}")&.text
+          Moxml.new.parse(xml, strict: false).at("/*/#{path.join('/')}")&.text
         end
 
         def save_document(model, output_path)

@@ -168,7 +168,7 @@ module IsoDoc
       end
 
       def create_new_para(original_para)
-        new_para = Nokogiri::XML::Node.new("p", original_para.document)
+        new_para = original_para.document.create_element("p")
         # Copy all attributes from original para
         original_para.attributes.each do |name, attr|
           new_para[name] = attr.value

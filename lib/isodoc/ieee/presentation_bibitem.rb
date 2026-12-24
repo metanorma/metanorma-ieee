@@ -1,4 +1,6 @@
 
+require "moxml"
+
 module IsoDoc
   module Ieee
     class PresentationXMLConvert < IsoDoc::PresentationXMLConvert
@@ -52,7 +54,7 @@ module IsoDoc
         Metanorma::Ieee::CitationStyle.new(language: @lang,
                                            i18nhash: @i18n.get)
           .creator_names(
-            Nokogiri::XML(bib.to_xml).tap(&:remove_namespaces!).root.to_xml,
+            Moxml.new.parse(bib.to_xml, strict: false).tap(&:remove_namespaces!).root.to_xml,
           )
       end
 

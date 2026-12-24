@@ -33,11 +33,11 @@ module IsoDoc
 
       def wrap_termsource_in_parens(xpath)
         xpath.empty? and return xpath
-        opening_paren = Nokogiri::XML::Node.new("span", xpath[0].document)
+        opening_paren = xpath[0].document.create_element("span")
         opening_paren["class"] = "fmt-termsource-delim"
         opening_paren.content = "("
         xpath[0].add_previous_sibling(opening_paren)
-        closing_paren = Nokogiri::XML::Node.new("span", xpath[-1].document)
+        closing_paren = xpath[-1].document.create_element("span")
         closing_paren["class"] = "fmt-termsource-delim"
         closing_paren.content = ")"
         xpath[-1].add_next_sibling(closing_paren)

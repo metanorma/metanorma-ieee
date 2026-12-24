@@ -1,4 +1,5 @@
 require "isodoc"
+require "moxml"
 require_relative "init"
 require_relative "word_cleanup"
 require_relative "word_cleanup_blocks"
@@ -29,7 +30,7 @@ module IsoDoc
       def convert(input_filename, file = nil, debug = false,
           output_filename = nil)
         file ||= File.read(input_filename, encoding: "utf-8")
-        docxml = Nokogiri::XML(file, &:huge)
+        docxml = Moxml.new.parse(file, strict: false)
         doctype = docxml&.at(ns("//bibdata/ext/doctype"))&.text
         if @wp && doctype == "whitepaper"
           @wp.convert(input_filename, file, debug, output_filename)

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "nokogiri"
+require "moxml"
 
 module IsoDoc
   module Ieee
@@ -16,8 +16,7 @@ module IsoDoc
         module_function
 
         def of(xml)
-          docxml = Nokogiri::XML(xml, &:huge)
-          docxml.root.default_namespace = ""
+          docxml = Moxml.new.parse(xml, strict: false)
           converter = converter_for(docxml)
           converter.info(docxml, nil)
             .merge(title_statement: title_statement(docxml))
@@ -40,7 +39,7 @@ module IsoDoc
         # "IEEE Standard for" or "Draft Amendment for" prefix.
         def title_statement(docxml)
           docxml.at("//*[local-name()='p'][@class='zzSTDTitle1']")
-            &.inner_html
+            &.inner_xml
         end
 
         def contents(docxml)

@@ -1,4 +1,5 @@
 require "pubid"
+require "moxml"
 
 module IsoDoc
   module Ieee
@@ -87,8 +88,8 @@ module IsoDoc
             ord: bib.at(ns("./docidentifier[@type = 'metanorma' or " \
                          "@type = 'metanorma-ordinal']")) }
         %i(title author ord).each do |k|
-          acc[bib["id"]][k].is_a?(Nokogiri::XML::Node) and
-            acc[bib["id"]][k] = acc[bib["id"]][k].text
+          value = acc[bib["id"]][k]
+          value.is_a?(String) or acc[bib["id"]][k] = value&.text
         end
       end
 
@@ -165,9 +166,11 @@ module IsoDoc
       end
 
       def strip_initial_clause(linkend)
-        x = Nokogiri::XML("<a>#{linkend}</a>")
-        x.at(".//span[@class = 'fmt-element-name']")&.remove
-        to_xml(x.elements.first.children).strip
+        x = Moxml.new.parse("<a>#{linkend}</a>", strict: false)
+        # Document-anchored: a leading ".//" answers empty on a Moxml
+        # document, where "//" resolves on every path.
+        x.at_xpath("//span[@class = 'fmt-element-name']")&.remove
+        to_xml(x.root.children).strip
       end
 
       def eref_locality_populate(type, node, number)
@@ -199,16 +202,13 @@ module IsoDoc
 
       # If so, split the text at the punctuation
       # and replace the text node with punctuation + footnote + remaining text
-      def insert_biblio_footnote_with_punctuation1(node, match, docxml)
+      def insert_biblio_footnote_with_punctuation1(node, match, _docxml)
         punct = match[0]
         remaining_text = node.content[punct.length..-1]
         node.content = punct
         node.add_next_sibling(biblio_ref_inform_fn)
         remaining_text && !remaining_text.empty? and
-          node.next_sibling
-            .add_next_sibling(Nokogiri::XML::Text.new(
-                                remaining_text, docxml
-                              ))
+          node.next_sibling.add_next_sibling(remaining_text)
       end
 
       def biblio_ref_inform_fn

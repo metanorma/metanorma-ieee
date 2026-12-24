@@ -112,7 +112,7 @@ module IsoDoc
           if prev == member
             !m[-1].empty? && m[-1][-1]["class"] == stylesmap[:nameslist] &&
               e["class"] != stylesmap[:nameslist] and
-              m[-1] << Nokogiri::XML("<p>&#xa0;</p>").root
+              m[-1] << blank_para(m[-1][-1])
             m[-1] << e
           else
             m << [e]
@@ -122,16 +122,25 @@ module IsoDoc
       end
 
       def three_column_officemembers_split_balance(ret)
-        blank = Nokogiri::XML("<p class='IEEEStdsNamesList'>&#xa0;</p>").root
         ret.each do |r|
           s = r.size
           r[0].name == "p" && r[0]["type"] == "officemember" && s > 3 or next
           extras = s % 3
-          extras == 1 and r.insert((s / 3).floor, blank)
+          extras == 1 and
+            r.insert((s / 3).floor, blank_para(r.last, "IEEEStdsNamesList"))
           extras == 2 and
-            r.insert((s / 3).ceil + (s / 3).floor + 1, blank)
+            r.insert((s / 3).ceil + (s / 3).floor + 1,
+                     blank_para(r.last, "IEEEStdsNamesList"))
         end
         ret
+      end
+
+      # A filler paragraph on the same document as +context+.
+      def blank_para(context, css_class = nil)
+        context.document.create_element("p").tap do |para|
+          para["class"] = css_class if css_class
+          para.content = "\u00a0"
+        end
       end
 
       def three_column_officemembers_render(div, ret)

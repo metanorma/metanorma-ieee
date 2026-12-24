@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "zip"
-require "nokogiri"
+require "moxml"
 require_relative "section_settings"
 require_relative "artwork"
 
@@ -42,11 +42,10 @@ module IsoDoc
         end
 
         def edit(zip, part)
-          xml = Nokogiri::XML(zip.read(part), &:huge)
+          xml = Moxml.new.parse(zip.read(part), strict: false)
           yield xml
           zip.get_output_stream(part) do |out|
-            out.write(xml.to_xml(save_with:
-                                 Nokogiri::XML::Node::SaveOptions::AS_XML))
+            out.write(xml.to_xml)
           end
         end
 

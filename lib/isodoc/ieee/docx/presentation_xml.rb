@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "nokogiri"
+require "moxml"
 require_relative "comment_marks"
 
 module IsoDoc
@@ -23,7 +23,7 @@ module IsoDoc
         module_function
 
         def adjust(source)
-          xml = Nokogiri::XML(source, &:huge)
+          xml = Moxml.new.parse(source, strict: false)
           changed = STEPS.flat_map { |step| send(step, xml).to_a }
           changed.empty? ? source : xml.to_xml
         end
@@ -46,6 +46,7 @@ module IsoDoc
           preface = xml.create_element("preface")
           preface.namespace = sections.namespace
           sections.add_previous_sibling(preface)
+          preface
         end
 
         # IEEE Presentation XML opens a term's definition with the term and
@@ -80,7 +81,7 @@ module IsoDoc
         def link_mark(mark, annotation)
           edge = mark.name.delete_prefix("fmt-annotation-")
           text = mark.document
-            .create_text_node(CommentMarks.marker(edge, annotation))
+            .create_text(CommentMarks.marker(edge, annotation))
           return mark.replace(text) unless BLOCKS.include?(mark.parent.name)
 
           move_into_text(mark, edge, text)
@@ -92,11 +93,13 @@ module IsoDoc
           axis = edge == "start" ? "following" : "preceding"
           block = mark.at_xpath("#{axis}::*[local-name()='p' or " \
                                 "local-name()='fmt-title'][1]")
-          mark.unlink
+          mark.remove
           return unless block
-          return block.add_child(text) if edge == "end" || !block.child
 
-          block.child.add_previous_sibling(text)
+          first = block.first_child
+          return block.add_child(text) if edge == "end" || !first
+
+          first.add_previous_sibling(text)
         end
 
         def comment_bodies(xml)
@@ -124,7 +127,7 @@ module IsoDoc
         def paragraphs_at_breaks(cell)
           lines = cell.children.slice_when { |node, _| node.name == "br" }
           paragraphs = lines.map { |nodes| paragraph_of(cell, nodes) }
-          cell.children.unlink
+          cell.children.remove
           paragraphs.each { |paragraph| cell.add_child(paragraph) }
         end
 

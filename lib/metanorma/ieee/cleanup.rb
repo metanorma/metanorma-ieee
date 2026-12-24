@@ -1,3 +1,4 @@
+require "moxml"
 require_relative "cleanup_ref"
 require_relative "cleanup_ref_fn"
 require_relative "cleanup_boilerplate"
@@ -96,7 +97,7 @@ module Metanorma
 
       def boilerplate_isodoc(xmldoc)
         x = dup_with_namespace(xmldoc.root)
-        xml = Nokogiri::XML(x.to_xml)
+        xml = Moxml.new.parse(x.to_xml, strict: false)
         @isodoc ||= isodoc(@lang, @script, @locale)
         @isodoc.bibdata_i18n(xml.at("//xmlns:bibdata"))
         @isodoc.localdir = @localdir

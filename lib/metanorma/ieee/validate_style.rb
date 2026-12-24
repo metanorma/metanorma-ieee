@@ -1,3 +1,5 @@
+require "moxml"
+
 module Metanorma
   module Ieee
     class Validate < Standoc::Validate
@@ -10,10 +12,12 @@ module Metanorma
       def extract_text(node)
         return "" if node.nil?
 
-        node1 = Nokogiri::XML.fragment(node.to_s)
+        node1 = Moxml::DocumentFragment.parse(node.to_s)
         node1.xpath("//link | //locality | //localityStack").each(&:remove)
         ret = ""
-        node1.traverse { |x| ret += x.text if x.text? }
+        node1.children.each do |child|
+          child.traverse { |x| ret += x.text if x.text? }
+        end
         HTMLEntities.new.decode(ret)
       end
 
