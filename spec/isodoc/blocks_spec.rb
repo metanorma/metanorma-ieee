@@ -216,128 +216,11 @@ RSpec.describe IsoDoc do
        </iso-standard>
     PRESXML
 
-    word = <<~WORD
-       <div>
-         <a name="A" id="A"></a>
-         <p class="IEEEStdsLevel1Header">Foreword</p>
-         <p class="IEEEStdsRegularTableCaption" style="text-align:center;">—Hello</p>
-         <div align="center" class="table_container">
-           <table class="MsoISOTable" style="mso-table-anchor-horizontal:column;mso-table-overlap:never;border-spacing:0;border-width:1px;" title="tool tip" summary="long desc">
-             <a name="tableD-1" id="tableD-1"></a>
-             <thead>
-               <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
-                 <td rowspan="2" align="left" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableColumnHead" style="text-align: left;page-break-after:avoid">Description</p>
-                 </td>
-                 <td colspan="4" align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;mso-border-bottom-alt:solid windowtext 1.0pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableColumnHead" style="text-align: center;page-break-after:avoid">Rice sample</p>
-                 </td>
-               </tr>
-               <tr style="mso-yfti-firstrow:yes;display:table-header-group;">
-                 <td align="left" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableColumnHead" style="text-align: left;page-break-after:avoid">Arborio</p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableColumnHead" style="text-align: center;page-break-after:avoid">Drago<a href="#ftntableD-1a" class="TableFootnoteRef">a</a></p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableColumnHead" style="text-align: center;page-break-after:avoid">Balilla<a href="#ftntableD-1a" class="TableFootnoteRef">a</a></p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableColumnHead" style="text-align: center;page-break-after:avoid">Thaibonnet</p>
-                 </td>
-               </tr>
-             </thead>
-             <tbody>
-               <tr>
-                 <th align="left" style="font-weight:bold;border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;mso-border-bottom-alt:solid windowtext 1.0pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableLineHead" style="text-align: left;page-break-after:avoid">Number of laboratories retained after eliminating outliers</p>
-                   <p class="IEEEStdsTableLineSubhead" style="text-align: left;page-break-after:avoid">
-             Laboratory count</p>
-                 </th>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;mso-border-bottom-alt:solid windowtext 1.0pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:avoid">13</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;mso-border-bottom-alt:solid windowtext 1.0pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:avoid">11</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;mso-border-bottom-alt:solid windowtext 1.0pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:avoid">13</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;mso-border-bottom-alt:solid windowtext 1.0pt;page-break-after:avoid;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:avoid">13</p>
-                 </td>
-               </tr>
-               <tr>
-                 <td align="left" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Left" style="text-align: left;page-break-after:auto">Mean value, g/100 g</p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">81,2</p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">82,0</p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">81,8</p>
-                 </td>
-                 <td align="center" style="border-top:none;mso-border-top-alt:none;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">77,7</p>
-                 </td>
-               </tr>
-             </tbody>
-             <tfoot>
-               <tr>
-                 <td align="left" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:0pt;mso-border-bottom-alt:0pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Left" style="text-align: left;page-break-after:auto">Reproducibility limit, <span class="stem">(#(R)#)</span> (= 2,83 <span class="stem">(#(s_R)#)</span>)</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:0pt;mso-border-bottom-alt:0pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">2,89</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:0pt;mso-border-bottom-alt:0pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">0,57</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:0pt;mso-border-bottom-alt:0pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">2,26</p>
-                 </td>
-                 <td align="center" style="border-top:solid windowtext 1.5pt;mso-border-top-alt:solid windowtext 1.5pt;border-bottom:0pt;mso-border-bottom-alt:0pt;page-break-after:auto;">
-                   <p class="IEEEStdsTableData-Center" style="text-align: center;page-break-after:auto">6,06</p>
-                 </td>
-               </tr>
-               <tr>
-                 <td colspan="5" style="border-top:0pt;mso-border-top-alt:0pt;border-bottom:solid windowtext 1.5pt;mso-border-bottom-alt:solid windowtext 1.5pt;">
-                   <p class="IEEEStdsTableData-Left">
-                     <aside><a name="ftntableD-1a" id="ftntableD-1a"></a>
-         <p class="IEEEStdsParagraph"><a name="_" id="_"></a><span class="TableFootnoteRef">a</span><span style="mso-tab-count:1">  </span>Parboiled rice.</p>
-       </aside>
-                   </p>
-                   <div class="key">
-         <div class="figdl"><p style="text-indent: -2.0cm; margin-left: 2.0cm; tab-stops: 2.0cm;" class="IEEEStdsParagraph">Drago<span style="mso-tab-count:1">  </span>A type of rice</p></div>
-         </div>
-                   <div>
-                     <a name="B" id="B"></a>
-                     <p class="IEEEStdsSingleNote"><span class="note_label">NOTE—</span>This is a table about rice</p>
-                   </div>
-                 </td>
-               </tr>
-             </tfoot>
-           </table>
-         </div>
-       </div>
-    WORD
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.doc")).to be true
-    doc = Nokogiri::HTML(word2xml("test.doc"))
-      .at("//div[a[@id = 'A']]")
-    expect(strip_guid(doc.to_xhtml
-      .gsub("<m:", "<").gsub("</m:", "</")))
-      .to be_html4_equivalent_to word
-
     expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
       .new({ hierarchicalassets: true })
       .convert("test", input, true))
@@ -526,95 +409,12 @@ RSpec.describe IsoDoc do
          </fmt-footnote-container>
       </iso-standard>
     OUTPUT
-    word = <<~OUTPUT
-      <div>
-         <a name="A" id="A"></a>
-         <p class="IEEEStdsLevel1Header">Foreword</p>
-         <div class="IEEEStdsImage" style="page-break-after: avoid;page-break-inside: avoid;">
-            <a name="figureA-1" id="figureA-1"></a>
-            <img src="_.gif" height="20" width="20"/>
-            <img src="_.xml" height="20" width="0"/>
-            <a href="#ftnfigureA-1a" class="TableFootnoteRef">a</a>
-            <div class="key formula_dl" style="page-break-after:avoid;">
-               <p style="page-break-after: avoid;" class="IEEEStdsParagraph">
-                  <b>Key</b>
-               </p>
-               <div align="left">
-                  <table style="text-align:left;" class="formula_dl">
-                     <tr>
-                        <td valign="top" align="left">
-                           <p align="left" style="margin-left:0pt;text-align:left;" class="IEEEStdsParagraph"></p>
-                              <p class="IEEEStdsParagraph">
-                                 <sup>a</sup>
-                              </p>
-                        </td>
-                        <td valign="top">
-                           <div>
-                              <a name="ftnfigureA-1a" id="ftnfigureA-1a"></a>
-                              <p class="IEEEStdsParagraph">
-                                 <a name="_" id="_"></a>
-                                 The time
-                                 <span class="stem">(#(t_90)#)</span>
-                                 was estimated to be 18,2 min for this example.
-                              </p>
-                           </div>
-                        </td>
-                     </tr>
-                     <tr>
-                        <td valign="top" align="left">
-                           <p align="left" style="margin-left:0pt;text-align:left;" class="IEEEStdsParagraph">A</p>
-                        </td>
-                        <td valign="top">
-                           <p class="IEEEStdsParagraph">B</p>
-                        </td>
-                     </tr>
-                  </table>
-               </div>
-            </div>
-            <p class="IEEEStdsRegularFigureCaption" style="text-align:center;">
-               —Split-it-right
-               <i>sample</i>
-               divider
-               <span style="mso-bookmark:_Ref" class="MsoFootnoteReference">
-                  <a class="FootnoteRef" type="footnote" href="#_ftn1" style="mso-footnote-id:ftn1" name="_" title="" id="_">
-                     <span class="MsoFootnoteReference">
-                        <span style="mso-special-character:footnote"></span>
-                     </span>
-                  </a>
-               </span>
-            </p>
-         </div>
-         <div class="IEEEStdsImage">
-            <a name="figure-B" id="figure-B"></a>
-            <pre style="page-break-after:avoid;">A &lt;
-      B</pre>
-            <p class="IEEEStdsRegularFigureCaption" style="text-align:center;"></p>
-         </div>
-         <div class="IEEEStdsImage">
-            <a name="figure-C" id="figure-C"></a>
-            <pre>A &lt;
-      B</pre>
-         </div>
-      </div>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output)
       .gsub("&lt;", "&#x3c;"))
       .to be_xml_equivalent_to presxml
-    FileUtils.rm_rf "spec/assets/odf1.emf"
-    IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.doc")).to be true
-    doc = Nokogiri::HTML(word2xml("test.doc"))
-      .at("//div[a[@id = 'A']]")
-    expect(strip_guid(doc.to_xhtml
-      .gsub("<m:", "<").gsub("</m:", "</")
-      .gsub(/['"][^'".]+\.(gif|xml)['"]/, "'_.\\1'")
-      .gsub("epub:", "")
-      .gsub(/mso-bookmark:_Ref\d+/, "mso-bookmark:_Ref")))
-      .to be_html4_equivalent_to word
-
     output = <<~OUTPUT
           <fmt-name id="_">
          <span class="fmt-caption-label">
@@ -787,52 +587,6 @@ RSpec.describe IsoDoc do
       .to be_xml_equivalent_to presxml
   end
 
-  it "processes admonitions" do
-    presxml = <<~INPUT
-            <iso-standard xmlns="http://riboseinc.com/isoxml" type='presentation'>
-            <preface>
-                <clause type="toc" id="_" displayorder="1">
-        <fmt-title id="_" depth="1">Contents</fmt-title>
-      </clause>
-            <foreword displayorder="2"><fmt-title id="_">Foreword</fmt-title>
-            <admonition id="_70234f78-64e5-4dfc-8b6f-f3f037348b6a" type="caution" keep-with-next="true" keep-lines-together="true">
-            <fmt-name id="_">CAUTION</fmt-name>
-          <p id="_e94663cc-2473-4ccc-9a72-983a74d989f2">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
-        </admonition>
-            <admonition id="_70234f78-64e5-4dfc-8b6f-f3f037348b6b" type="caution" keep-with-next="true" keep-lines-together="true" notag="true">
-          <p id="_e94663cc-2473-4ccc-9a72-983a74d989f2">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
-        </admonition>
-            </foreword></preface>
-            </iso-standard>
-    INPUT
-    word = <<~OUTPUT
-      <div class='WordSection2'>
-            <div class="WordSectionContents">
-          <h1 class="IEEEStdsLevel1frontmatter">Contents</h1>
-        </div>
-        <p class="page-break">
-          <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
-        </p>
-        <div>
-          <h1 class='ForewordTitle'>Foreword</h1>
-          <div id="_" class='IEEEStdsWarning' style='page-break-after: avoid;page-break-inside: avoid;'>
-            <p class='IEEEStdsWarning' style='text-align:center;'><b>CAUTION</b></p>
-            <p id="_">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
-          </div>
-          <div id="_" class='IEEEStdsWarning' style='page-break-after: avoid;page-break-inside: avoid;'>
-            <p id="_">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
-          </div>
-        </div>
-        <p>&#xa0;</p>
-      </div>
-    OUTPUT
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert
-      .new({})
-      .convert("test", presxml, true))
-                .at("//div[@class = 'WordSection2']").to_xhtml))
-      .to be_html4_equivalent_to word
-  end
-
   it "processes examples" do
     input = <<~INPUT
       <iso-standard xmlns='http://riboseinc.com/isoxml' type="presentation">
@@ -895,41 +649,12 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    word = <<~OUTPUT
-      <div>
-         <a name='A' id='A'></a>
-         <p class='IEEEStdsLevel1Header'>Foreword</p>
-         <div class='IEEEStdsParagraph' style='page-break-after: avoid;page-break-inside: avoid;'>
-           <a name='samplecode' id='samplecode'></a>
-           <p class='IEEEStdsParagraph'>
-             <i>Example</i><i>:</i>
-           </p>
-           <p class='IEEEStdsParagraph'>Hello</p>
-             <p class="IEEEStdsComputerCode" style="page-break-after:avoid;">
-                <a name="X" id="X"></a>
-      #{'                   '}
-             </p>
-             <p class="IEEEStdsComputerCode" style="page-break-after:avoid;">
-                <a name="X" id="X"></a>
-      #{'                 '}
-             </p>
-           <p class='SourceTitle' style='text-align:center;'>Sample</p>
-         </div>
-       </div>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
        .gsub("&lt;", "&#x3c;")))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.doc")).to be true
-    doc = Nokogiri::HTML(word2xml("test.doc"))
-      .at("//div[a[@id = 'A']]")
-    expect(strip_guid(doc.to_xhtml
-      .gsub("<m:", "<").gsub("</m:", "</")))
-      .to be_html4_equivalent_to word
   end
 
   it "process formulae" do
@@ -1033,43 +758,11 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    word = <<~OUTPUT
-      <div>
-         <a name="A" id="A"></a>
-         <p class="IEEEStdsLevel1Header">Foreword</p>
-         <div style="page-break-after: avoid;page-break-inside: avoid;"><a name="_" id="_"></a>
-           <div class="IEEEStdsEquation">
-             <p class="IEEEStdsEquation"><span class="stem">(#(r = 1 %)#)</span><span style="mso-tab-count:1">  </span></p>
-           </div>
-           <p style="page-break-after: avoid;" class="IEEEStdsParagraph">where</p>
-           <p class="IEEEStdsParagraph">Introductory paragraph</p>
-           <p class="IEEEStdsEquationVariableList">
-            <span class="stem">(#(r)#)</span>
-            <span style="mso-tab-count:1">  </span>is the repeatability limit.</p>
-           <div>
-             <a name="_" id="_"></a>
-             <p class="IEEEStdsSingleNote"><span class="note_label">NOTE—</span>[durationUnits] is essentially a duration statement without the "P" prefix. "P" is unnecessary because between "G" and "U" duration is always expressed.</p>
-           </div>
-         </div>
-         <div><a name="_" id="_"></a>
-           <div class="IEEEStdsEquation">
-             <p class="IEEEStdsEquation"><span class="stem">(#(r = 1 %)#)</span><span style="mso-tab-count:1">  </span>(1)</p>
-           </div>
-         </div>
-       </div>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.doc")).to be true
-    doc = Nokogiri::HTML(word2xml("test.doc"))
-      .at("//div[a[@id = 'A']]")
-    expect(strip_guid(doc.to_xhtml
-      .gsub("<m:", "<").gsub("</m:", "</")))
-      .to be_html4_equivalent_to word
   end
 
   it "processes amend blocks" do
@@ -1742,146 +1435,11 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    doc = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72">
-         <div class="WordSection1">
-            <p> </p>
-         </div>
-         <p class="section-break">
-            <br clear="all" class="section"/>
-         </p>
-         <div class="WordSection2">
-            <div class="WordSectionContents">
-               <h1 class="IEEEStdsLevel1frontmatter">Contents</h1>
-            </div>
-            <p class="page-break">
-               <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-            </p>
-            <div id="_">
-               <h1 class="ForewordTitle">Foreword</h1>
-               <div class="ol_wrap">
-               <p class="ListTitle">Caption</p>
-                  <ol type="a" id="_" style="page-break-after: avoid;page-break-inside: avoid;">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                  </ol>
-               </div>
-               <div class="ol_wrap">
-                  <ol type="1" id="A">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                        <div class="ol_wrap">
-                           <ol type="i">
-                              <li id="_">
-                                 <p id="_">Level 2</p>
-                                 <div class="ol_wrap">
-                                    <ol type="a">
-                                       <li id="_">
-                                          <p id="_">Level 3</p>
-                                          <div class="ol_wrap">
-                                             <ol type="1">
-                                                <li id="_">
-                                                   <p id="_">Level 4</p>
-                                                </li>
-                                             </ol>
-                                          </div>
-                                       </li>
-                                    </ol>
-                                 </div>
-                              </li>
-                           </ol>
-                        </div>
-                     </li>
-                  </ol>
-               </div>
-               <div class="ol_wrap">
-                  <ol type="i" id="B">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                        <div class="ol_wrap">
-                           <ol type="a">
-                              <li id="_">
-                                 <p id="_">Level 2</p>
-                                 <div class="ol_wrap">
-                                    <ol type="1">
-                                       <li id="_">
-                                          <p id="_">Level 3</p>
-                                          <div class="ol_wrap">
-                                             <ol type="i">
-                                                <li id="_">
-                                                   <p id="_">Level 4</p>
-                                                </li>
-                                             </ol>
-                                          </div>
-                                       </li>
-                                    </ol>
-                                 </div>
-                              </li>
-                           </ol>
-                        </div>
-                     </li>
-                  </ol>
-               </div>
-               <div class="ol_wrap">
-                  <ol type="a" id="C">
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                     </li>
-                     <li id="_">
-                        <p id="_">Level 1</p>
-                        <div class="ol_wrap">
-                           <ol type="1">
-                              <li id="_">
-                                 <p id="_">Level 2</p>
-                                 <div class="ol_wrap">
-                                    <ol type="i">
-                                       <li id="_">
-                                          <p id="_">Level 3</p>
-                                          <div class="ol_wrap">
-                                             <ol type="a">
-                                                <li id="_">
-                                                   <p id="_">Level 4</p>
-                                                </li>
-                                             </ol>
-                                          </div>
-                                       </li>
-                                    </ol>
-                                 </div>
-                              </li>
-                           </ol>
-                        </div>
-                     </li>
-                  </ol>
-               </div>
-            </div>
-            <p> </p>
-         </div>
-         <p class="section-break">
-            <br clear="all" class="section"/>
-         </p>
-         <div class="WordSectionMiddleTitle"></div>
-         <p class="section-break">
-            <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-         </p>
-         <div class="WordSectionMain"></div>
-      </body>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert.new({})
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert
-      .new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html4_equivalent_to doc
   end
 
   it "processes mixed ordered and unordered lists" do
@@ -2101,137 +1659,334 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    doc = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72">
-          <div class="WordSection1">
-             <p> </p>
-          </div>
-          <p class="section-break">
-             <br clear="all" class="section"/>
-          </p>
-          <div class="WordSection2">
-             <div class="WordSectionContents">
-                <h1 class="IEEEStdsLevel1frontmatter">Contents</h1>
-             </div>
-             <p class="page-break">
-                <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-             </p>
-             <div id="_">
-                <h1 class="ForewordTitle">Foreword</h1>
-                <div class="ul_wrap">
-                   <ul id="A">
-                      <li id="A0a">
-                         <p id="_">Level 1</p>
-                      </li>
-                      <li id="A0b">
-                         <p id="_">Level 1</p>
-                         <div class="ol_wrap">
-                            <ol type="1" id="A1">
-                               <li id="A1a">
-                                  <p id="_">Level 2</p>
-                                  <div class="ol_wrap">
-                                     <ol type="i" id="A2">
-                                        <li id="A2a">
-                                           <p id="_">Level 3</p>
-                                           <div class="ol_wrap">
-                                              <ol type="a" id="A3">
-                                                 <li id="A3a">
-                                                    <p id="_">Level 4</p>
-                                                 </li>
-                                              </ol>
-                                           </div>
-                                        </li>
-                                     </ol>
-                                  </div>
-                               </li>
-                            </ol>
-                         </div>
-                      </li>
-                   </ul>
-                </div>
-                <div class="ul_wrap">
-                   <ul id="B">
-                      <li id="B0a">
-                         <p id="_">Level 1</p>
-                      </li>
-                      <li id="B0b">
-                         <p id="_">Level 1</p>
-                         <div class="ol_wrap">
-                            <ol type="1" id="B1">
-                               <li id="B1a">
-                                  <p id="_">Level 2</p>
-                                  <div class="ol_wrap">
-                                     <ol type="i" id="B2">
-                                        <li id="B2a">
-                                           <p id="_">Level 3</p>
-                                           <div class="ol_wrap">
-                                              <ol type="a" id="B3">
-                                                 <li id="B3a">
-                                                    <p id="_">Level 4</p>
-                                                 </li>
-                                              </ol>
-                                           </div>
-                                        </li>
-                                     </ol>
-                                  </div>
-                               </li>
-                            </ol>
-                         </div>
-                      </li>
-                   </ul>
-                </div>
-                <div class="ol_wrap">
-                   <ol type="a" id="C">
-                      <li id="C0a">
-                         <p id="_">Level 1</p>
-                      </li>
-                      <li id="C0b">
-                         <p id="_">Level 1</p>
-                         <div class="ol_wrap">
-                            <ol type="1" id="C1">
-                               <li id="C1a">
-                                  <p id="_">Level 2</p>
-                                  <div class="ol_wrap">
-                                     <ol type="i" id="C2">
-                                        <li id="C2a">
-                                           <p id="_">Level 3</p>
-                                           <div class="ol_wrap">
-                                              <ol type="a" id="C3">
-                                                 <li id="C3a">
-                                                    <p id="_">Level 4</p>
-                                                 </li>
-                                              </ol>
-                                           </div>
-                                        </li>
-                                     </ol>
-                                  </div>
-                               </li>
-                            </ol>
-                         </div>
-                      </li>
-                   </ol>
-                </div>
-             </div>
-             <p> </p>
-          </div>
-          <p class="section-break">
-             <br clear="all" class="section"/>
-          </p>
-          <div class="WordSectionMiddleTitle"></div>
-          <p class="section-break">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </p>
-          <div class="WordSectionMain"></div>
-       </body>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert.new({})
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert
-      .new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html4_equivalent_to doc
+  end
+
+  it "processes lists" do
+    input = <<~INPUT
+        <iso-standard xmlns="http://riboseinc.com/isoxml">
+        <bibdata><ext><doctype>standard</doctype></bibdata>
+                <sections>
+      <clause id="A" displayorder="1"><p>
+      <ol type="alphabet" id="B">
+      <li><p>A</p></li>
+      <li><p>B</p></li>
+      <li><ol type="arabic" id="C">
+      <li>C</li>
+      <li>D</li>
+      <li><ol type="roman" id="D">
+      <li>E</li>
+      <li>F</li>
+      <li><ol type="alphabet" id="E">
+      <li>G</li>
+      <li>H</li>
+      <li><ol type="arabic" id="F">
+      <li>I</li>
+      <li>J</li>
+      <li><ol type="roman" id="G">
+      <li>K</li>
+      <li>L</li>
+      <li>M</li>
+      </ol></li>
+      <li>N</li>
+      </ol></li>
+      <li>O</li>
+      </ol></li>
+      <li>P</li>
+      </ol></li>
+      <li>Q</li>
+      </ol></li>
+      <li>R</li>
+      </ol>
+      <ul id="B1">
+      <li><p>A</p></li>
+      <li><p>B</p></li>
+      <li><p>B1</p><ul id="C1">
+      <li>C</li>
+      <li>D</li>
+      <li><ul id="D1">
+      <li>E</li>
+      <li>F</li>
+      </ul></li>
+      <li>Q</li>
+      </ul></li>
+      <li>R</li>
+      </ul>
+      </p></clause>
+      </sections>
+            </iso-standard>
+    INPUT
+    presxml = <<~OUTPUT
+      <iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
+          <bibdata>
+             <ext>
+                <doctype>standard</doctype>
+             </ext>
+             <preface>
+                <clause type="toc" id="_" displayorder="1">
+                   <fmt-title depth="1" id="_">Contents</fmt-title>
+                </clause>
+             </preface>
+             <sections>
+                <clause id="A" displayorder="2">
+                   <fmt-title depth="1" id="_">
+                      <span class="fmt-caption-label">
+                         <semx element="autonum" source="A">1</semx>
+                         <span class="fmt-clause-delim">.</span>
+                      </span>
+                   </fmt-title>
+                   <fmt-xref-label>
+                      <span class="fmt-element-name">Clause</span>
+                      <semx element="autonum" source="A">1</semx>
+                   </fmt-xref-label>
+                   <p>
+                      <ol type="alphabet" id="B">
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">a</semx>
+                               <span class="fmt-label-delim">)</span>
+                            </fmt-name>
+                            <p>A</p>
+                         </li>
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">b</semx>
+                               <span class="fmt-label-delim">)</span>
+                            </fmt-name>
+                            <p>B</p>
+                         </li>
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">c</semx>
+                               <span class="fmt-label-delim">)</span>
+                            </fmt-name>
+                            <ol type="arabic" id="C">
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">1</semx>
+                                     <span class="fmt-label-delim">)</span>
+                                  </fmt-name>
+                                  C
+                               </li>
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">2</semx>
+                                     <span class="fmt-label-delim">)</span>
+                                  </fmt-name>
+                                  D
+                               </li>
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">3</semx>
+                                     <span class="fmt-label-delim">)</span>
+                                  </fmt-name>
+                                  <ol type="roman" id="D">
+                                     <li id="_">
+                                        <fmt-name id="_">
+                                           <semx element="autonum" source="_">i</semx>
+                                           <span class="fmt-label-delim">)</span>
+                                        </fmt-name>
+                                        E
+                                     </li>
+                                     <li id="_">
+                                        <fmt-name id="_">
+                                           <semx element="autonum" source="_">ii</semx>
+                                           <span class="fmt-label-delim">)</span>
+                                        </fmt-name>
+                                        F
+                                     </li>
+                                     <li id="_">
+                                        <fmt-name id="_">
+                                           <semx element="autonum" source="_">iii</semx>
+                                           <span class="fmt-label-delim">)</span>
+                                        </fmt-name>
+                                        <ol type="alphabet" id="E">
+                                           <li id="_">
+                                              <fmt-name id="_">
+                                                 <semx element="autonum" source="_">a</semx>
+                                                 <span class="fmt-label-delim">)</span>
+                                              </fmt-name>
+                                              G
+                                           </li>
+                                           <li id="_">
+                                              <fmt-name id="_">
+                                                 <semx element="autonum" source="_">b</semx>
+                                                 <span class="fmt-label-delim">)</span>
+                                              </fmt-name>
+                                              H
+                                           </li>
+                                           <li id="_">
+                                              <fmt-name id="_">
+                                                 <semx element="autonum" source="_">c</semx>
+                                                 <span class="fmt-label-delim">)</span>
+                                              </fmt-name>
+                                              <ol type="arabic" id="F">
+                                                 <li id="_">
+                                                    <fmt-name id="_">
+                                                       <semx element="autonum" source="_">1</semx>
+                                                       <span class="fmt-label-delim">)</span>
+                                                    </fmt-name>
+                                                    I
+                                                 </li>
+                                                 <li id="_">
+                                                    <fmt-name id="_">
+                                                       <semx element="autonum" source="_">2</semx>
+                                                       <span class="fmt-label-delim">)</span>
+                                                    </fmt-name>
+                                                    J
+                                                 </li>
+                                                 <li id="_">
+                                                    <fmt-name id="_">
+                                                       <semx element="autonum" source="_">3</semx>
+                                                       <span class="fmt-label-delim">)</span>
+                                                    </fmt-name>
+                                                    <ol type="roman" id="G">
+                                                       <li id="_">
+                                                          <fmt-name id="_">
+                                                             <semx element="autonum" source="_">i</semx>
+                                                             <span class="fmt-label-delim">)</span>
+                                                          </fmt-name>
+                                                          K
+                                                       </li>
+                                                       <li id="_">
+                                                          <fmt-name id="_">
+                                                             <semx element="autonum" source="_">ii</semx>
+                                                             <span class="fmt-label-delim">)</span>
+                                                          </fmt-name>
+                                                          L
+                                                       </li>
+                                                       <li id="_">
+                                                          <fmt-name id="_">
+                                                             <semx element="autonum" source="_">iii</semx>
+                                                             <span class="fmt-label-delim">)</span>
+                                                          </fmt-name>
+                                                          M
+                                                       </li>
+                                                    </ol>
+                                                 </li>
+                                                 <li id="_">
+                                                    <fmt-name id="_">
+                                                       <semx element="autonum" source="_">4</semx>
+                                                       <span class="fmt-label-delim">)</span>
+                                                    </fmt-name>
+                                                    N
+                                                 </li>
+                                              </ol>
+                                           </li>
+                                           <li id="_">
+                                              <fmt-name id="_">
+                                                 <semx element="autonum" source="_">d</semx>
+                                                 <span class="fmt-label-delim">)</span>
+                                              </fmt-name>
+                                              O
+                                           </li>
+                                        </ol>
+                                     </li>
+                                     <li id="_">
+                                        <fmt-name id="_">
+                                           <semx element="autonum" source="_">iv</semx>
+                                           <span class="fmt-label-delim">)</span>
+                                        </fmt-name>
+                                        P
+                                     </li>
+                                  </ol>
+                               </li>
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">4</semx>
+                                     <span class="fmt-label-delim">)</span>
+                                  </fmt-name>
+                                  Q
+                               </li>
+                            </ol>
+                         </li>
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">d</semx>
+                               <span class="fmt-label-delim">)</span>
+                            </fmt-name>
+                            R
+                         </li>
+                      </ol>
+                      <ul id="B1">
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">—</semx>
+                            </fmt-name>
+                            <p>A</p>
+                         </li>
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">—</semx>
+                            </fmt-name>
+                            <p>B</p>
+                         </li>
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">—</semx>
+                            </fmt-name>
+                            <p>B1</p>
+                            <ul id="C1">
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">—</semx>
+                                  </fmt-name>
+                                  C
+                               </li>
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">—</semx>
+                                  </fmt-name>
+                                  D
+                               </li>
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">—</semx>
+                                  </fmt-name>
+                                  <ul id="D1">
+                                     <li id="_">
+                                        <fmt-name id="_">
+                                           <semx element="autonum" source="_">—</semx>
+                                        </fmt-name>
+                                        E
+                                     </li>
+                                     <li id="_">
+                                        <fmt-name id="_">
+                                           <semx element="autonum" source="_">—</semx>
+                                        </fmt-name>
+                                        F
+                                     </li>
+                                  </ul>
+                               </li>
+                               <li id="_">
+                                  <fmt-name id="_">
+                                     <semx element="autonum" source="_">—</semx>
+                                  </fmt-name>
+                                  Q
+                               </li>
+                            </ul>
+                         </li>
+                         <li id="_">
+                            <fmt-name id="_">
+                               <semx element="autonum" source="_">—</semx>
+                            </fmt-name>
+                            R
+                         </li>
+                      </ul>
+                   </p>
+                </clause>
+             </sections>
+          </bibdata>
+       </iso-standard>
+    OUTPUT
+    pres_output = IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      .convert("test", input, true)
+    expect(strip_guid(pres_output
+      .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
+      .to be_xml_equivalent_to presxml
   end
 end

@@ -51,7 +51,7 @@ module Metanorma
         html_converter(node).convert("#{@filename}.presentation.xml",
                                      nil, false, "#{@filename}.html")
         doc_converter(node).convert("#{@filename}.presentation.xml",
-                                    nil, false, "#{@filename}.doc")
+                                    nil, false, "#{@filename}.docx")
         node.attr("no-pdf") or
           pdf_converter(node)&.convert("#{@filename}.presentation.xml",
                                        nil, false, "#{@filename}.pdf")
@@ -80,10 +80,10 @@ module Metanorma
       def html_converter(node)
         Metanorma::Core::Isodoc.create(
           :ieee, presxml: false, html_engine: :document,
-                lang: node&.attr("language") || "en",
-                script: (node && html_extract_attributes(node)[:script]) ||
+                 lang: node&.attr("language") || "en",
+                 script: (node && html_extract_attributes(node)[:script]) ||
                   "Latn",
-                fonts: document_fonts(node)
+                 fonts: document_fonts(node)
         )
       end
 
@@ -93,8 +93,9 @@ module Metanorma
         IsoDoc::Ieee::PdfConvert.new(pdf_extract_attributes(node))
       end
 
+      # Word output is a DOCX package from the IEEE DOCX adapter.
       def doc_converter(node)
-        IsoDoc::Ieee::WordConvert.new(doc_extract_attributes(node))
+        IsoDoc::Ieee::Docx::Converter.new(doc_extract_attributes(node))
       end
 
       def ieee_xml_converter(node)

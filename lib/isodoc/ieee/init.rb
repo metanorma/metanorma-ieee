@@ -2,6 +2,7 @@ require "isodoc"
 require_relative "metadata"
 require_relative "xref"
 require_relative "i18n"
+require_relative "base_convert"
 
 module IsoDoc
   module Ieee
@@ -11,9 +12,12 @@ module IsoDoc
       end
 
       def xref_init(lang, script, _klass, i18n, options)
-        html = WordConvert.new(language: lang, script: script)
         options = options.merge(hierarchicalassets: @hierarchical_assets)
-        @xrefs = Xref.new(lang, script, html, i18n, options)
+        @xrefs = Xref.new(lang, script, xref_host(lang, script), i18n, options)
+      end
+
+      def xref_host(lang, script)
+        XrefHost.new(language: lang, script: script)
       end
 
       def i18n_init(lang, script, locale, i18nyaml = nil)
@@ -31,6 +35,19 @@ module IsoDoc
       def fileloc(loc)
         File.join(File.dirname(__FILE__), loc)
       end
+    end
+
+    # The IEEE converter behaviour without an output-format (Word or HTML)
+    # stack: what Xref asks for clause XPaths, and what reads the cover
+    # metadata for DOCX and validation.
+    class XrefHost < IsoDoc::Convert
+      def initialize(options)
+        @libdir = File.dirname(__FILE__)
+        super
+      end
+
+      include BaseConvert
+      include Init
     end
   end
 end

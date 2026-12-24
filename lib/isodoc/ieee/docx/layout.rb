@@ -14,6 +14,23 @@ module IsoDoc
         # Lists whose label Word generates; elsewhere the text has its own.
         WORD_NUMBERED = { standard: [11, 13, 14, 18, 20, 21].freeze,
                           whitepaper: [13, 22, 23, 24, 27].freeze }.freeze
+        # The values the stylesheets' $bodyfont and other variables take.
+        FONTS = {
+          standard: { bodyfont: '"Times New Roman",serif',
+                      headerfont: '"Arial",sans-serif',
+                      monospacefont: '"Courier New",monospace',
+                      normalfontsize: "12.0pt",
+                      footnotefontsize: "11.0pt",
+                      smallerfontsize: "10.0pt",
+                      monospacefontsize: "10.0pt" }.freeze,
+          whitepaper: { bodyfont: '"Calibri",sans-serif',
+                        headerfont: '"Arial Black",sans-serif',
+                        monospacefont: '"Courier New",monospace',
+                        normalfontsize: "11.0pt",
+                        footnotefontsize: "7.0pt",
+                        smallerfontsize: "10.0pt",
+                        monospacefontsize: "10.0pt" }.freeze,
+        }.freeze
 
         attr_reader :name
 
@@ -61,8 +78,7 @@ module IsoDoc
         end
 
         def fonts
-          klass = whitepaper? ? IsoDoc::Ieee::WordWPConvert : IsoDoc::Ieee::WordConvert
-          klass.new({}).default_fonts({})
+          FONTS.fetch(name)
         end
       end
     end

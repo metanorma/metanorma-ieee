@@ -479,194 +479,11 @@ RSpec.describe IsoDoc::Ieee do
        </iso-standard>
     OUTPUT
 
-    word = <<~OUTPUT
-          <body lang='EN-US' link='blue' vlink='#954F72'>
-        <div class='WordSection1'>
-          <p>&#xa0;</p>
-        </div>
-        <p class="section-break">
-          <br clear='all' class='section'/>
-        </p>
-        <div class='WordSection2'>
-            <div class="WordSectionContents">
-          <h1 class="IEEEStdsLevel1frontmatter">Contents</h1>
-        </div>
-          <p class="page-break">
-            <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
-          </p>
-          <div class='abstract' id="_">
-            <h1 class='AbstractTitle'>Foreword</h1>
-            <p id='A'>This is a preamble</p>
-          </div>
-          <p class="page-break">
-            <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
-          </p>
-          <div class='Section3' id='B'>
-            <h1 class='IntroTitle'>Introduction</h1>
-            <div id='C'>
-              <h2>Introduction Subsection</h2>
-            </div>
-            <p>This is patent boilerplate</p>
-          </div>
-          <p class="page-break">
-            <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
-          </p>
-          <div class='Section3' id='_'>
-            <h1 class='IntroTitle'>Acknolwedgements</h1>
-            <p id='A'>This is a preamble</p>
-          </div>
-          <p>&#xa0;</p>
-        </div>
-        <p class="section-break">
-          <br clear='all' class='section'/>
-        </p>
-        <div class='WordSectionMiddleTitle'></div>
-        <p class="section-break">
-          <br clear='all' style='page-break-before:auto;mso-break-type:section-break'/>
-        </p>
-        <div class='WordSectionMain'>
-          <div id='D'>
-            <h1>
-              1.<span style='mso-tab-count:1'>&#xa0; </span>
-              Overview
-            </h1>
-            <p id='E'>Text</p>
-            <div id='D1' type='scope'>
-              <h2>
-                1.1.<span style='mso-tab-count:1'>&#xa0; </span>
-                Scope
-              </h2>
-            </div>
-            <div id='D2' type='purpose'>
-              <h2>
-                1.2.<span style='mso-tab-count:1'>&#xa0; </span>
-                Purpose
-              </h2>
-            </div>
-          </div>
-          <div>
-            <h1>
-              2.<span style='mso-tab-count:1'>&#xa0; </span>
-              Normative References
-            </h1>
-          </div>
-          <div id='H'>
-            <h1>
-              3.<span style='mso-tab-count:1'>&#xa0; </span>
-              Terms, Definitions, Symbols and Abbreviated Terms
-            </h1>
-            <div id='I'>
-              <h2>
-                3.1.<span style='mso-tab-count:1'>&#xa0; </span>
-                Normal Terms
-              </h2>
-              <p class='TermNum' id='J'></p>
-              <p>
-                <b>Term2</b>
-                :
-              </p>
-            </div>
-            <div id='K'>
-                   <h2>
-                      3.2.<span style="mso-tab-count:1">  </span>
-                      Acronyms and abbreviations
-                   </h2>
-                   <div align="left">
-              <table class='dl'>
-                <tr>
-                  <td valign='top' align='left'>
-                    <p align='left' style='margin-left:0pt;text-align:left;'>Symbol</p>
-                  </td>
-                  <td valign='top'>Definition</td>
-                </tr>
-              </table>
-              </div>
-            </div>
-          </div>
-          <div id='L' class='Symbols'>
-                <h1>
-                   4.<span style="mso-tab-count:1">  </span>
-                   Acronyms and abbreviations
-                </h1>
-                <div align="left">
-            <table class='dl'>
-              <tr>
-                <td valign='top' align='left'>
-                  <p align='left' style='margin-left:0pt;text-align:left;'>Symbol</p>
-                </td>
-                <td valign='top'>Definition</td>
-              </tr>
-            </table>
-            </div>
-          </div>
-          <div id='M'>
-            <h1>
-              5.<span style='mso-tab-count:1'>&#xa0; </span>
-              Clause 4
-            </h1>
-            <div id='N'>
-              <h2>
-                5.1.<span style='mso-tab-count:1'>&#xa0; </span>
-                Introduction
-              </h2>
-            </div>
-            <div id='O'>
-              <h2>
-                5.2.<span style='mso-tab-count:1'>&#xa0; </span>
-                Clause 4.2
-              </h2>
-            </div>
-          </div>
-          <p class="page-break">
-            <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
-          </p>
-          <div id='P' class='Annex'>
-            <h1 class='Annex'><br/><span style='font-weight:normal;'>(normative)</span><br/><b>Annex</b></h1>
-         <p style="display:none;" class="variant-title-toc">
-            Annex A
-            <span style="mso-tab-count:1">  </span>
-            Annex
-         </p>
-            <div id='Q'>
-              <h2>
-                A.1.<span style='mso-tab-count:1'>&#xa0; </span>
-                Annex A.1
-              </h2>
-              <div id='Q1'>
-                <h3>
-                  A.1.1.<span style='mso-tab-count:1'>&#xa0; </span>
-                  Annex A.1a
-                </h3>
-              </div>
-            </div>
-            <div>
-              <h2 class='Section3'>
-                A.2.<span style='mso-tab-count:1'>&#xa0; </span>
-                Annex Bibliography
-              </h2>
-            </div>
-          </div>
-          <p class="page-break">
-            <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
-          </p>
-          <div>
-            <h1 class='Section3'>Bibliography</h1>
-            <div>
-              <h2 class='Section3'>Bibliography Subsection</h2>
-            </div>
-          </div>
-        </div>
-      </body>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Ieee::WordConvert.new({})
-      .convert("test", pres_output, true)
-      .sub(/^.*<body /m, "<body ").sub(%r{</body>.*$}m, "</body>")))
-      .to be_html4_equivalent_to word
   end
 
   it "processes middle title" do
@@ -707,21 +524,12 @@ RSpec.describe IsoDoc::Ieee do
           </clause>
        </sections>
     PRESXML
-    word = <<~OUTPUT
-      <div class='WordSectionMiddleTitle'>
-         <p class='IEEEStdsTitle' style='margin-left:0cm;margin-top:70.0pt'>Draft Recommended Practice for Title</p>
-       </div>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(Nokogiri::XML(pres_output)
                 .at("//xmlns:sections").to_xml))
       .to be_xml_equivalent_to presxml
-    expect(Nokogiri::HTML(IsoDoc::Ieee::WordConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//div[@class = 'WordSectionMiddleTitle']").to_xhtml)
-      .to be_html4_equivalent_to word
   end
 
   it "processes bibliography annex" do
@@ -806,46 +614,11 @@ RSpec.describe IsoDoc::Ieee do
            </annex>
         </iso-standard>
     OUTPUT
-    word = <<~OUTPUT
-      <div>
-         <a name='a' id='a'></a>
-         <h1 style='mso-list:l13 level1 lfo33;'>
-           <br/>
-           <span style='font-weight:normal;'>(normative)</span>
-           <br/>
-           <b>Appendix C</b>
-         </h1>
-          <p style="display:none;" class="variant-title-toc">
-              Annex A
-              <span style="mso-tab-count:1">  </span>
-              Appendix C
-          </p>
-         <div>
-           <p class='IEEEStdsParagraph'>
-             <a name='_' id='_'></a>
-              Bibliographical references are resources that provide additional or
-             helpful material but do not need to be understood or used to implement
-             this standard. Reference to these resources is made for informational use
-             only.
-           </p>
-           <p class='IEEEStdsBibliographicEntry'>
-             <a name='ABC' id='ABC'></a>
-             DEF,
-           </p>
-         </div>
-       </div>
-    OUTPUT
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.doc")).to be true
-    doc = Nokogiri::HTML(word2xml("test.doc"))
-      .at("//div[a[@id = 'a']]")
-    expect(strip_guid(doc.to_xhtml))
-      .to be_html4_equivalent_to word
   end
 
   it "processes participants" do
@@ -1141,193 +914,296 @@ RSpec.describe IsoDoc::Ieee do
          </boilerplate>
        </iso-standard>
     OUTPUT
-    word = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72" xml:lang="EN-US">
-          <p class="IEEEStdsParagraph">
-             <br clear="all" class="section"/>
-          </p>
-          <span lang="EN-US" style="font-size:10.0pt;font-family:&quot;Times New Roman&quot;,serif; mso-fareast-font-family:&quot;Times New Roman&quot;;color:white;mso-ansi-language:EN-US; mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:always;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection3">
-             <div>
-                <a name="boilerplate-disclaimers-destination" id="boilerplate-disclaimers-destination"></a>
-             </div>
-          </div>
-          <b style="mso-bidi-font-weight:normal">
-             <span lang="EN-US" style="font-size:12.0pt; mso-bidi-font-size:10.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family: &quot;Times New Roman&quot;;mso-bidi-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-                <br clear="all" style="page-break-before:always;mso-break-type:section-break"/>
-             </span>
-          </b>
-          <div class="WordSection4">
-             <div type="participants">
-                <a name="boilerplate-participants" id="boilerplate-participants"></a>
-                <p class="IEEEStdsLevel1frontmatter">Participants</p>
-                <p class="IEEEStdsParagraph">
-                   <a name="_" id="_"></a>
-                   At the time this draft Standard was completed, the had the following membership:
-                </p>
-                <p style="text-align:center;" align="center" class="IEEEStdsNamesCtrCxSpFirst">
-                   <b>
-                      <span class="au_surname">Socrates</span>
-                      <span class="au_fname">Adalbert</span>
-                   </b>
-                   ,
-                   <i>
-                      <span class="au_role">Chair</span>
-                   </i>
-                </p>
-                <p style="text-align:center;" align="center" class="IEEEStdsNamesCtrCxSpLast">
-                   <b>Plato</b>
-                   ,
-                   <i>
-                      <span class="au_role">Technical editor</span>
-                   </i>
-                </p>
-             </div>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection5">
-             <p class="IEEEStdsNamesList">Aristotle</p>
-             <p class="IEEEStdsNamesList">Anaximander</p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection6">
-             <p class="IEEEStdsParagraph"> </p>
-             <p class="IEEEStdsParagraph">
-                <a name="_" id="_"></a>
-                This is an additional clause.
-             </p>
-             <p class="IEEEStdsParagraph">
-                <a name="_" id="_"></a>
-                The following members of the Standards Association balloting group voted on this Standard. Balloters may have voted for approval, disapproval, or abstention.
-             </p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection7">
-             <p class="IEEEStdsNamesList">Athanasius of Alexandria</p>
-             <p class="IEEEStdsNamesList">
-                <span class="au_fname">Basil</span>
-                of
-                <span class="au_surname">Caesarea</span>
-             </p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection8">
-             <p class="IEEEStdsParagraph"> </p>
-             <p class="IEEEStdsParagraph">
-                <a name="_" id="_"></a>
-                And this is another list
-             </p>
-             <p class="IEEEStdsNamesList">
-                <span class="organization">Microsoft</span>
-             </p>
-             <p class="IEEEStdsNamesList">
-                <span class="organization">Alphabet</span>
-             </p>
-             <p class="IEEEStdsParagraph"> </p>
-             <p class="IEEEStdsParagraph">
-                <a name="_" id="_"></a>
-                When the IEEE SA Standards Board approved this Standard on &lt;Date Approved&gt;, it had the following membership:
-             </p>
-             <p style="text-align:center;" align="center" class="IEEEStdsNamesCtrCxSpFirst">
-                <b>Aeschylus</b>
-                ,
-                <i>
-                   <span class="au_role">Chair</span>
-                </i>
-             </p>
-             <p style="text-align:center;" align="center" class="IEEEStdsNamesCtrCxSpLast">
-                <b>Sophocles</b>
-                ,
-                <i>
-                   <span class="au_role">Technical editor</span>
-                </i>
-             </p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection9">
-             <p class="IEEEStdsNamesList">Euripides</p>
-             <p class="IEEEStdsNamesList">Aristophanes<span class="cite_fn">*</span></p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection10">
-             <p class="IEEEStdsParagraph"> </p>
-             <p class="IEEEStdsParaMemEmeritus"><a name="_" id="_"></a><span class="cite_fn">*</span>Member Emeritus</p>
-             <p class="IEEEStdsParagraph">
-                <a name="_" id="_"></a>
-                This is an additional clause.
-             </p>
-             <p class="IEEEStdsNamesList">
-                <span class="organization">Waldorf-Astoria</span>
-             </p>
-             <p class="IEEEStdsNamesList">
-                <span class="organization">Ritz</span>
-             </p>
-             <p class="IEEEStdsParagraph"> </p>
-             <p class="IEEEStdsParagraph">
-                <a name="_" id="_"></a>
-                And again:
-             </p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <div class="WordSection11">
-             <p class="IEEEStdsNamesList">name1</p>
-             <p class="IEEEStdsNamesList">name2</p>
-          </div>
-          <span lang="EN-US" style="font-size:9.0pt;mso-bidi-font-size:10.0pt;font-family: &quot;Times New Roman&quot;,serif;mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </span>
-          <b style="mso-bidi-font-weight:normal">
-             <span lang="EN-US" style="font-size:12.0pt; mso-bidi-font-size:10.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family: &quot;Times New Roman&quot;;mso-bidi-font-family:&quot;Times New Roman&quot;;mso-ansi-language: EN-US;mso-fareast-language:JA;mso-bidi-language:AR-SA" xml:lang="EN-US">
-                <br clear="all" style="page-break-before:always;mso-break-type:section-break"/>
-             </span>
-          </b>
-          <div class="authority">
-             <div class="boilerplate-legal">
-            
-               </div>
-          </div>
-          <p class="IEEEStdsParagraph"> </p>
-          <p class="IEEEStdsParagraph">
-             <br clear="all" class="section"/>
-          </p>
-          <p class="IEEEStdsParagraph">
-             <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-          </p>
-          <div style="mso-element:footnote-list"></div>
-       </body>
-    OUTPUT
     FileUtils.rm_rf "test.html"
-    FileUtils.rm_rf "test.doc"
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Ieee::WordConvert.new({}).convert("test", pres_output, false)
-    expect(File.exist?("test.doc")).to be true
-    doc = Nokogiri::HTML(word2xml("test.doc")).at("//body")
-    doc.at("//div[@class = 'WordSection1']")&.remove
-    doc.at("//div[@class = 'WordSection2']")&.remove
-    doc.at("//div[@class = 'WordSectionContents']")&.remove
-    doc.at("//div[@class = 'WordSectionMiddleTitle']")&.remove
-    doc.at("//div[@class = 'WordSectionMain']")&.remove
-    expect(strip_guid(doc.to_xhtml))
-      .to be_html4_equivalent_to word
+  end
+
+  it "process clause" do
+    input = <<~INPUT
+          <iso-standard xmlns='http://riboseinc.com/isoxml' type="presentation">
+          <bibdata><ext><doctype>standard</doctype></ext></bibdata>
+          <sections>
+        <clause id="A"><title>This is the clause title</title>
+        <p>body</p>
+        <clause id="B"><title>This is a subclause</title>
+        <p>body</p>
+        </clause>
+        </clause>
+        </sections>
+      </iso-standard>
+    INPUT
+    presxml = <<~OUTPUT
+      <iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
+         <bibdata>
+            <ext>
+               <doctype>standard</doctype>
+            </ext>
+         </bibdata>
+         <preface>
+            <clause type="toc" id="_" displayorder="1">
+               <fmt-title id="_" depth="1">Contents</fmt-title>
+            </clause>
+         </preface>
+         <sections>
+            <clause id="A" displayorder="2">
+               <title id="_">This is the clause title</title>
+               <fmt-title id="_" depth="1">
+                  <span class="fmt-caption-label">
+                     <semx element="autonum" source="A">1</semx>
+                     <span class="fmt-clause-delim">.</span>
+                     </span>
+                     <span class="fmt-caption-delim">
+                        <tab/>
+                     </span>
+                     <semx element="title" source="_">This is the clause title</semx>
+               </fmt-title>
+               <fmt-xref-label>
+                  <span class="fmt-element-name">Clause</span>
+                  <semx element="autonum" source="A">1</semx>
+               </fmt-xref-label>
+               <p>body</p>
+               <clause id="B">
+                  <title id="_">This is a subclause</title>
+                  <fmt-title id="_" depth="2">
+                     <span class="fmt-caption-label">
+                        <semx element="autonum" source="A">1</semx>
+                        <span class="fmt-autonum-delim">.</span>
+                        <semx element="autonum" source="B">1</semx>
+                        <span class="fmt-clause-delim">.</span>
+                        </span>
+                        <span class="fmt-caption-delim">
+                           <tab/>
+                        </span>
+                        <semx element="title" source="_">This is a subclause</semx>
+                  </fmt-title>
+                  <fmt-xref-label>
+                     <span class="fmt-element-name">Clause</span>
+                     <semx element="autonum" source="A">1</semx>
+                     <span class="fmt-autonum-delim">.</span>
+                     <semx element="autonum" source="B">1</semx>
+                  </fmt-xref-label>
+                  <p>body</p>
+               </clause>
+            </clause>
+         </sections>
+      </iso-standard>
+    OUTPUT
+    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input, true)
+    xml = Nokogiri::XML(pres_output)
+    xml.at("//xmlns:localized-strings")&.remove
+    expect(strip_guid(xml.to_xml))
+      .to be_xml_equivalent_to presxml
+
+    presxml = <<~OUTPUT
+      <iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
+          <bibdata>
+             <ext>
+                <doctype>whitepaper</doctype>
+             </ext>
+          </bibdata>
+          <preface>
+             <clause type="toc" id="_" displayorder="1">
+                <fmt-title id="_" depth="1">Contents</fmt-title>
+             </clause>
+          </preface>
+          <sections>
+             <clause id="A" displayorder="2">
+                <title id="_">This is the clause title</title>
+                <fmt-title id="_" depth="1">
+                   <span class="fmt-caption-label">
+                      <semx element="autonum" source="A">1</semx>
+                      <span class="fmt-clause-delim">.</span>
+                      </span>
+                      <span class="fmt-caption-delim">
+                         <tab/>
+                      </span>
+                      <semx element="title" source="_">This is the clause title</semx>
+                </fmt-title>
+                <fmt-xref-label>
+                   <span class="fmt-element-name">Clause</span>
+                   <semx element="autonum" source="A">1</semx>
+                </fmt-xref-label>
+                <p>body</p>
+                <clause id="B">
+                   <title id="_">This is a subclause</title>
+                   <fmt-title id="_" depth="2">
+                      <span class="fmt-caption-label">
+                         <semx element="autonum" source="A">1</semx>
+                         <span class="fmt-autonum-delim">.</span>
+                         <semx element="autonum" source="B">1</semx>
+                         <span class="fmt-clause-delim">.</span>
+                         </span>
+                         <span class="fmt-caption-delim">
+                            <tab/>
+                         </span>
+                         <semx element="title" source="_">This is a subclause</semx>
+                   </fmt-title>
+                   <fmt-xref-label>
+                      <span class="fmt-element-name">Clause</span>
+                      <semx element="autonum" source="A">1</semx>
+                      <span class="fmt-autonum-delim">.</span>
+                      <semx element="autonum" source="B">1</semx>
+                   </fmt-xref-label>
+                   <p>body</p>
+                </clause>
+             </clause>
+          </sections>
+       </iso-standard>
+    OUTPUT
+    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input.sub("<doctype>standard</doctype>",
+                                 "<doctype>whitepaper</doctype>"), true)
+    xml = Nokogiri::XML(pres_output)
+    xml.at("//xmlns:localized-strings")&.remove
+    expect(strip_guid(xml.to_xml))
+      .to be_xml_equivalent_to presxml
+  end
+
+  it "process annex" do
+    input = <<~INPUT
+          <iso-standard xmlns='http://riboseinc.com/isoxml' type="presentation">
+          <bibdata><ext><doctype>standard</doctype></ext></bibdata>
+        <annex id="A"><title>This is the annex title</title>
+        <p>body</p>
+        <clause id="B"><title>This is a subclause</title>
+        <p>body</p>
+        </clause>
+        </annex>
+      </iso-standard>
+    INPUT
+    presxml = <<~OUTPUT
+      <annex id="A" autonum="A" displayorder="2">
+         <title id="_">This is the annex title</title>
+         <fmt-title id="_">
+            <strong>
+               <span class="fmt-caption-label">
+                  <span class="fmt-element-name">Annex</span>
+                  <semx element="autonum" source="A">A</semx>
+               </span>
+            </strong>
+            <br/>
+            <span class="fmt-obligation">(informative)</span>
+            <span class="fmt-caption-delim">
+               <br/>
+            </span>
+            <semx element="title" source="_">
+               <strong>This is the annex title</strong>
+            </semx>
+         </fmt-title>
+         <fmt-xref-label>
+            <span class="fmt-element-name">Annex</span>
+            <semx element="autonum" source="A">A</semx>
+         </fmt-xref-label>
+         <variant-title type="toc">
+            <span class="fmt-caption-label">
+               <span class="fmt-element-name">Annex</span>
+               <semx element="autonum" source="A">A</semx>
+            </span>
+            <span class="fmt-caption-delim">
+               <tab/>
+            </span>
+            <semx element="title" source="_">This is the annex title</semx>
+         </variant-title>
+         <p>body</p>
+         <clause id="B" autonum="A.1">
+            <title id="_">This is a subclause</title>
+            <fmt-title depth="2" id="_">
+               <span class="fmt-caption-label">
+                  <semx element="autonum" source="A">A</semx>
+                  <span class="fmt-autonum-delim">.</span>
+                  <semx element="autonum" source="B">1</semx>
+                  <span class="fmt-clause-delim">.</span>
+               </span>
+               <span class="fmt-caption-delim">
+                  <tab/>
+               </span>
+               <semx element="title" source="_">This is a subclause</semx>
+            </fmt-title>
+            <fmt-xref-label>
+               <span class="fmt-element-name">Annex</span>
+               <semx element="autonum" source="A">A</semx>
+               <span class="fmt-autonum-delim">.</span>
+               <semx element="autonum" source="B">1</semx>
+            </fmt-xref-label>
+            <p>body</p>
+         </clause>
+      </annex>
+    OUTPUT
+    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input, true)
+    expect(strip_guid(Nokogiri::XML(pres_output)
+      .at("//xmlns:annex").to_xml))
+      .to be_xml_equivalent_to presxml
+
+    presxml = <<~OUTPUT
+      <annex id="A" autonum="A" displayorder="2">
+         <title id="_">This is the annex title</title>
+         <fmt-title id="_">
+            <span class="fmt-caption-label">
+               <span class="fmt-element-name">Annex</span>
+               <semx element="autonum" source="A">A</semx>
+            </span>
+            <span class="fmt-caption-delim">
+               <br/>
+            </span>
+            <semx element="title" source="_">
+               This is the annex title
+            </semx>
+         </fmt-title>
+         <fmt-xref-label>
+            <span class="fmt-element-name">Annex</span>
+            <semx element="autonum" source="A">A</semx>
+         </fmt-xref-label>
+         <variant-title type="toc">
+            <span class="fmt-caption-label">
+               <span class="fmt-element-name">Annex</span>
+               <semx element="autonum" source="A">A</semx>
+            </span>
+            <span class="fmt-caption-delim">
+               <tab/>
+            </span>
+            <semx element="title" source="_">This is the annex title</semx>
+         </variant-title>
+         <variant-title type="sub">This is the annex title</variant-title>
+         <p>body</p>
+         <clause id="B" autonum="A.1">
+            <title id="_">This is a subclause</title>
+            <fmt-title depth="2" id="_">
+               <span class="fmt-caption-label">
+                  <semx element="autonum" source="A">A</semx>
+                  <span class="fmt-autonum-delim">.</span>
+                  <semx element="autonum" source="B">1</semx>
+                  <span class="fmt-clause-delim">.</span>
+               </span>
+               <span class="fmt-caption-delim">
+                  <tab/>
+               </span>
+               <semx element="title" source="_">This is a subclause</semx>
+            </fmt-title>
+            <fmt-xref-label>
+               <span class="fmt-element-name">Annex</span>
+               <semx element="autonum" source="A">A</semx>
+               <span class="fmt-autonum-delim">.</span>
+               <semx element="autonum" source="B">1</semx>
+            </fmt-xref-label>
+            <p>body</p>
+         </clause>
+      </annex>
+    OUTPUT
+    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input.sub("<doctype>standard</doctype>",
+                                 "<doctype>whitepaper</doctype>"), true)
+    expect(strip_guid(Nokogiri::XML(pres_output)
+      .at("//xmlns:annex").to_xml))
+      .to be_xml_equivalent_to presxml
   end
 end

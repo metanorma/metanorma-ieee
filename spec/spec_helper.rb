@@ -327,14 +327,6 @@ HTML_HDR = <<~HDR.freeze
     </div>
 HDR
 
-def word2xml(filename)
-  File.read(filename, encoding: "UTF-8")
-    .sub(/^.*<html/m, "<html")
-    .sub(/<\/html>.*$/m, "</html>")
-    .gsub("</o:", "</").gsub("<o:", "<")
-    .gsub("epub:type", "type")
-end
-
 def mock_pdf
   allow(Mn2pdf).to receive(:convert) do |url, output, _c, _d|
     FileUtils.cp(url.gsub('"', ""), output.gsub('"', ""))
@@ -358,7 +350,7 @@ module ValidationTestHelpers
   def validating_hdr_warning(*codes)
     VALIDATING_BLANK_HDR.sub(
       ":no-isobib:\n",
-      ":no-isobib:\n:validation-warning: #{codes.join(', ')}\n"
+      ":no-isobib:\n:validation-warning: #{codes.join(', ')}\n",
     )
   end
 
