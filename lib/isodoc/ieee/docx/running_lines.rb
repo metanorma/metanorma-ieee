@@ -26,9 +26,17 @@ module IsoDoc
         end
 
         def footer
-          lines = ["Copyright © #{@meta[:docyear]} IEEE. All rights reserved."]
+          lines = ["Copyright © #{copyright_year} IEEE. All rights reserved."]
           lines << UNAPPROVED if @meta[:draft] && !@whitepaper
           lines
+        end
+
+        # header_amd.html dates the copyright by the draft, header.html and
+        # header_wp.html by the document.
+        def copyright_year
+          return @meta[:docyear] unless amendment? && !@whitepaper
+
+          @meta[:draft_year] || @meta[:docyear]
         end
 
         private
