@@ -3,16 +3,28 @@ require "metanorma/processor"
 module Metanorma
   module Ieee
     class Processor < Metanorma::Processor
+      # :doc and :docx write the same file, on two threads when both are
+      # asked for.
+      DOCX_LOCK = Thread::Mutex.new
+
       def initialize
         @short = :ieee
         @input_format = :asciidoc
         @asciidoctor_backend = :ieee
       end
 
+      # Both Word formats need the fmt-* renderings of presentation XML: from
+      # semantic XML the participants, numbers and labels come out raw.
+      def use_presentation_xml(ext)
+        return true if %i[doc docx].include?(ext)
+
+        super
+      end
+
       def output_formats
         super.merge(
           html: "html",
-          doc: "doc",
+          doc: "docx",
           docx: "docx",
           pdf: "pdf",
           ieee: "ieee.xml",
@@ -35,17 +47,23 @@ module Metanorma
         "Metanorma::Ieee #{Metanorma::Ieee::VERSION}"
       end
 
-      # The converters of the legacy and intermediate formats.
+      # The converters of the PDF and intermediate formats.
       CONVERTERS = {
-        doc: :WordConvert, pdf: :PdfConvert,
-        presentation: :PresentationXMLConvert, ieee: :IeeeXMLConvert
+        pdf: :PdfConvert, presentation: :PresentationXMLConvert,
+        ieee: :IeeeXMLConvert
       }.freeze
 
+      # :doc is another name for :docx: both go to the IEEE DOCX adapter,
+      # and the file written is a .docx package.
       def output(isodoc_node, inname, outname, format, options = {})
         options_preprocess(options)
         case format
         when :html then output_html(isodoc_node, inname, outname, options)
-        when :docx then output_docx(isodoc_node, inname, outname)
+        when :doc, :docx
+          DOCX_LOCK.synchronize do
+            IsoDoc::Ieee::Docx::Converter.new(options)
+              .convert(inname, isodoc_node, nil, outname)
+          end
         when *CONVERTERS.keys
           IsoDoc::Ieee.const_get(CONVERTERS[format]).new(options)
             .convert(inname, isodoc_node, nil, outname)
@@ -68,13 +86,6 @@ module Metanorma
         fonts = { body: options[:bodyfont], header: options[:headerfont],
                   monospace: options[:monospacefont] }.compact
         fonts unless fonts.empty?
-      end
-
-      def output_docx(isodoc_node, inname, outname)
-        require "isodoc/ieee/docx/adapter"
-        xml = isodoc_node || File.read(inname, encoding: "utf-8")
-        xml = xml.to_xml if xml.respond_to?(:to_xml)
-        IsoDoc::Ieee::Docx::Adapter.new.convert(xml, outname)
       end
     end
   end

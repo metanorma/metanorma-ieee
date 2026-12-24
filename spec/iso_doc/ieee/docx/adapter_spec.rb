@@ -103,6 +103,36 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     parts["document"].xpath("//w:instrText").map(&:text).grep(/TOC/)
   end
 
+  # The running lines of the legacy header.html and header_amd.html, for
+  # the sample (draft 3 of P987.6, copyright 2020).
+  let(:draft_header) do
+    ["P987.6/D3, January 2021",
+     "Draft Standard for Recommended Practice for Preparing an IEEE " \
+     "Standards Draft"]
+  end
+  let(:copyright) { "Copyright © 2020 IEEE. All rights reserved." }
+  let(:draft_footer) do
+    ["{PAGE}1", copyright,
+     "This is an unapproved IEEE Standards Draft, subject to change."]
+  end
+  let(:wp_art) do
+    %w[wp_image001 wp_image003 wp_image008].map { |i| "word/media/#{i}.emf" }
+  end
+
+  # The lines of a header or footer part, fields as {CODE} and tabs as
+  # spaces, blank lines left out.
+  def running_lines(parts, name)
+    parts[name].xpath("//w:p").map do |p|
+      p.xpath(".//w:t | .//w:instrText | .//w:tab").map do |n|
+        case n.name
+        when "instrText" then "{#{n.text.strip}}"
+        when "tab" then " "
+        else n.text
+        end
+      end.join.strip
+    end.reject(&:empty?)
+  end
+
   # A standard of the given sections.
   def document(sections, preface: "", extension: "", trailer: "")
     <<~XML
@@ -118,6 +148,22 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
         #{trailer}
       </metanorma>
     XML
+  end
+
+  # Released metanorma-iso (3.5.74 and before) parses into the ISO root
+  # model, without the root_class hook of metanorma-iso#2120; the IEEE
+  # preface (acknowledgements) must not depend on it.
+  context "when the ISO adapter reads only its own root model" do
+    before(:example) do
+      allow_any_instance_of(IsoDoc::Iso::Docx::Adapter) # rubocop:disable RSpec/AnyInstance
+        .to receive(:parse_xml).and_raise("ISO parse_xml used")
+    end
+
+    it "parses into the IEEE root, with its preface", :aggregate_failures do
+      model = described_class.new.send(:parse_xml, sample)
+      expect(model).to be_a(described_class::Root)
+      expect(model.preface).to respond_to(:acknowledgements)
+    end
   end
 
   context "with a draft standard", :aggregate_failures do
@@ -141,6 +187,12 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     it "runs the header on every page, the title page included" do
       sections = parts["document"].xpath("//w:sectPr")
       expect(sections.map { |s| s.at_xpath("./w:headerReference") }).to all(be)
+    end
+
+    # header.html, header h1 and footer f3 of a draft.
+    it "keeps the legacy draft header and footer lines" do
+      expect(running_lines(parts, "header1")).to eq(draft_header)
+      expect(running_lines(parts, "footer1")).to eq(draft_footer)
     end
 
     # Whether each section holds a footnote, and whether it restarts them.
@@ -560,6 +612,15 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     it "gives it contents" do
       expect(texts(parts, "IEEEStdsLevel1frontmatter")).to include("Contents")
     end
+
+    # header_amd.html, header h1 and footer f3, which dates the copyright
+    # by the draft (January 2021), not the document (2020).
+    it "keeps the legacy amendment header and footer lines" do
+      expect(running_lines(parts, "header1"))
+        .to eq(["IEEE #{draft_header.first}"])
+      expect(running_lines(parts, "footer1"))
+        .to eq(draft_footer.map { |l| l.sub("© 2020", "© 2021") })
+    end
   end
 
   context "with a published standard", :aggregate_failures do
@@ -576,6 +637,24 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
       cover = parts["document"].at_xpath("//w:sectPr")
       expect(cover.xpath("./w:headerReference")).to be_empty
       expect(cover.xpath("./w:lnNumType")).not_to be_empty
+    end
+
+    # header.html, header h1 and footer f3 of a published standard with no
+    # draft number: no unapproved-draft line ({% if draft %}), and the cover
+    # (mso-title-page) without either.
+    def final
+      shared(:final) do
+        published("IEEE Standard for Testing")
+          .gsub(%r{<version>.*?</version>}m, "")
+      end
+    end
+
+    it "keeps the legacy published header and footer lines" do
+      expect(running_lines(final, "header1").join("|"))
+        .to match(/\AIEEE Std 987\.6-\d{4}\|IEEE /)
+      expect(running_lines(final, "footer1")).to eq(["{PAGE}1", copyright])
+      expect(final["document"].at_xpath("(//w:sectPr)[1]/w:footerReference"))
+        .to be_nil
     end
   end
 
@@ -626,6 +705,15 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
         .to include("IEEE SA", "TABLE OF CONTENTS")
       expect(parts["footer1"].text).to include("IEEE SA")
       expect(parts["document"].text).not_to include("\u{E000}")
+    end
+
+    # header_wp.html: empty header h3; footer f3 with the page number,
+    # "IEEE SA" and the copyright line; the logo artwork of the title page.
+    it "keeps the legacy white paper running lines and logo artwork" do
+      expect(running_lines(parts, "header1")).to be_empty
+      expect(running_lines(parts, "footer1").join(" "))
+        .to include("{PAGE}", "IEEE SA", "IEEE. All rights reserved.")
+      expect(parts["entries"]).to include(*wp_art)
     end
 
     def pictures

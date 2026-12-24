@@ -35,9 +35,11 @@ RSpec.describe Metanorma::Ieee do
         <sections/>
       </metanorma>
     OUTPUT
+    FileUtils.rm_f("test.docx")
     expect(strip_guid(Asciidoctor.convert(input, *OPTIONS)))
       .to be_xml_equivalent_to output
     expect(File.exist?("test.html")).to be true
+    expect(File.binread("test.docx", 2)).to eq("PK")
   end
 
   it "processes default metadata" do

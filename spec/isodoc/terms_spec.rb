@@ -526,85 +526,11 @@ RSpec.describe IsoDoc do
       </iso-standard>
     PRESXML
 
-    word = <<~WORD
-      <body lang="EN-US" link="blue" vlink="#954F72">
-        <div class="WordSection1">
-          <p> </p>
-        </div>
-        <p class="section-break">
-          <br clear="all" class="section"/>
-        </p>
-        <div class="WordSection2">
-          <div class="WordSectionContents">
-            <h1 class="IEEEStdsLevel1frontmatter">Contents</h1>
-          </div>
-          <p> </p>
-        </div>
-        <p class="section-break">
-          <br clear="all" class="section"/>
-        </p>
-        <div class="WordSectionMiddleTitle"></div>
-        <p class="section-break">
-          <br clear="all" style="page-break-before:auto;mso-break-type:section-break"/>
-        </p>
-        <div class="WordSectionMain">
-          <div id="_">
-            <h1>1.<span style="mso-tab-count:1">  </span>Terms and Definitions</h1>
-            <p>For the purposes of this document, the following terms and definitions apply.</p>
-            <p class="TermNum" id="paddy1"></p>
-            <p><b>paddy</b>, &lt;rice&gt;, &lt;in agriculture, dated&gt;<span class="fmt-termsource-delim">(</span><span class="std_publisher">ISO</span> <span class="std_docNumber">7301</span>:<span class="std_year">2011</span>,  3.1, modified — The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here<span class="fmt-termsource-delim">)</span>: rice retaining its husk after threshing <span class="fmt-termsource-delim">(</span>adapted from t1, adapted; Termbase IEV, term ID xyz, adapted — with adjustments<span class="fmt-termsource-delim">)</span></p>
-            <div id="_" class="example" style="page-break-after: avoid;page-break-inside: avoid;">
-              <p class="example-title"><i>Example 1</i><i>:</i></p>
-              <p id="_">Foreign seeds, husks, bran, sand, dust.</p>
-              <div class="ul_wrap">
-                <ul>
-                  <li id="_">A</li>
-                </ul>
-              </div>
-            </div>
-            <div id="_" class="example">
-              <p class="example-title"><i>Example 2</i><i>:</i></p>
-              <div class="ul_wrap">
-                <ul>
-                  <li id="_">A</li>
-                </ul>
-              </div>
-            </div>
-            <p class="TermNum" id="paddy"></p>
-            <p><b>paddy</b>: rice retaining its husk after threshing <i>Syn:</i> <b>paddy rice</b>, &lt;in agriculture&gt;; <b>rough rice</b>. <span class="fmt-termsource-delim">[</span><span class="std_publisher">ISO</span> <span class="std_docNumber">7301</span>:<span class="std_year">2011</span>,  3(1)<span class="fmt-termsource-delim">]</span></p>
-            <div id="_" class="example">
-              <p class="example-title"><i>Example</i><i>:</i></p>
-              <div class="ul_wrap">
-                <ul>
-                  <li id="_">A</li>
-                </ul>
-              </div>
-            </div>
-            <div id="_" class="Note" style="page-break-after: avoid;page-break-inside: avoid;">
-              <p><span class="note_label">NOTE 1—</span>The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-            </div>
-            <div id="_" class="Note">
-              <p><span class="note_label">NOTE 2—</span>The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-            </div>
-            <p class="TermNum" id="_"></p>
-            <p><b>paddy rice</b>, &lt;in agriculture&gt;:  <i>See:</i> <b>paddy</b>.</p>
-            <p class="TermNum" id="_"></p>
-            <p><b>rough rice</b>:  <i>See:</i> <b>paddy</b>.</p>
-          </div>
-        </div>
-      </body>
-    WORD
     pres_output = IsoDoc::Ieee::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    # we need to get rid of the self-closing <p class="TermNum" id="_"/>
-    # for canon diff, so need to run postproc
-    FileUtils.rm_rf("test.html")
-    expect(strip_guid(Nokogiri::HTML(IsoDoc::Ieee::WordConvert.new({})
-      .convert("test", pres_output, true))
-      .at("//body").to_xhtml)).to be_html4_equivalent_to word
   end
 
   it "sorts terms" do

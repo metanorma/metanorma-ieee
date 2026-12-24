@@ -25,7 +25,7 @@ module IsoDoc
         end
 
         def converter_for(docxml)
-          converter = IsoDoc::Ieee::WordConvert.new({})
+          converter = IsoDoc::Ieee::XrefHost.new({})
           converter.docxml_var_init(docxml)
           converter.convert_i18n_init(docxml)
           language, script = %w[language script].map do |name|
