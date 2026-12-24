@@ -104,8 +104,12 @@ module IsoDoc
           true
         end
 
+        # Parses into the IEEE root model itself: the ISO adapter asks
+        # root_class only from metanorma-iso#2120, and released versions
+        # read the ISO root, whose preface has no acknowledgements.
         def parse_xml(source)
-          super(PresentationXml.adjust(source.to_s))
+          xml = PresentationXml.adjust(source.to_s)
+          parse_model_with_ordering(root_class, flatten_number_stems(xml))
         end
 
         def root_class

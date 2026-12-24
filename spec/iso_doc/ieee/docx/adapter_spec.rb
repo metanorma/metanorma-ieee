@@ -150,6 +150,22 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
     XML
   end
 
+  # Released metanorma-iso (3.5.74 and before) parses into the ISO root
+  # model, without the root_class hook of metanorma-iso#2120; the IEEE
+  # preface (acknowledgements) must not depend on it.
+  context "when the ISO adapter reads only its own root model" do
+    before(:example) do
+      allow_any_instance_of(IsoDoc::Iso::Docx::Adapter) # rubocop:disable RSpec/AnyInstance
+        .to receive(:parse_xml).and_raise("ISO parse_xml used")
+    end
+
+    it "parses into the IEEE root, with its preface", :aggregate_failures do
+      model = described_class.new.send(:parse_xml, sample)
+      expect(model).to be_a(described_class::Root)
+      expect(model.preface).to respond_to(:acknowledgements)
+    end
+  end
+
   context "with a draft standard", :aggregate_failures do
     def parts
       shared(:draft) { sample }
