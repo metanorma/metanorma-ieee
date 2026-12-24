@@ -48,6 +48,7 @@ RSpec.describe IsoDoc::Ieee::Docx::Converter do
   it "leaves no legacy Word converter behind", :aggregate_failures do
     expect(defined?(IsoDoc::Ieee::WordConvert)).to be_nil
     expect(defined?(IsoDoc::Ieee::WordWPConvert)).to be_nil
+    expect(defined?(Html2Doc::Ieee)).to be_nil
     expect(IsoDoc::Ieee::XrefHost.superclass).to eq IsoDoc::Convert
   end
 end
