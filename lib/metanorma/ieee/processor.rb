@@ -3,10 +3,22 @@ require "metanorma/processor"
 module Metanorma
   module Ieee
     class Processor < Metanorma::Processor
+      # :doc and :docx write the same file, on two threads when both are
+      # asked for.
+      DOCX_LOCK = Thread::Mutex.new
+
       def initialize
         @short = :ieee
         @input_format = :asciidoc
         @asciidoctor_backend = :ieee
+      end
+
+      # Both Word formats need the fmt-* renderings of presentation XML: from
+      # semantic XML the participants, numbers and labels come out raw.
+      def use_presentation_xml(ext)
+        return true if %i[doc docx].include?(ext)
+
+        super
       end
 
       def output_formats
@@ -48,8 +60,10 @@ module Metanorma
         case format
         when :html then output_html(isodoc_node, inname, outname, options)
         when :doc, :docx
-          IsoDoc::Ieee::Docx::Converter.new(options)
-            .convert(inname, isodoc_node, nil, outname)
+          DOCX_LOCK.synchronize do
+            IsoDoc::Ieee::Docx::Converter.new(options)
+              .convert(inname, isodoc_node, nil, outname)
+          end
         when *CONVERTERS.keys
           IsoDoc::Ieee.const_get(CONVERTERS[format]).new(options)
             .convert(inname, isodoc_node, nil, outname)
