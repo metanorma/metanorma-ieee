@@ -90,6 +90,7 @@ module Metanorma
                      error: "Bibliography must be either the first or the last document annex",
                      severity: 2 },
       }.freeze
+      Ractor.make_shareable(IEEE_LOG_MESSAGES)
       # rubocop:enable Naming/VariableNumber
 
       def log_messages
