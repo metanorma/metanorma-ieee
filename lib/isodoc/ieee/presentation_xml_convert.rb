@@ -155,7 +155,7 @@ module IsoDoc
         super
         n = elem.at(ns("./fmt-name")) or return
         n << l10n("<span class='fmt-caption-delim'>:</span>")
-        n.children.wrap("<em></em>")
+        n.children.each { |c| c.wrap("<em></em>") }
       end
 
       # before processing, move license termnotes to fn at end of term,
