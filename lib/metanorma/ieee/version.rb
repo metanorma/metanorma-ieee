@@ -1,5 +1,5 @@
 module Metanorma
   module Ieee
-    VERSION = "1.7.18".freeze
+    VERSION = "1.7.19".freeze
   end
 end
