@@ -13,12 +13,11 @@ module Metanorma
         @asciidoctor_backend = :ieee
       end
 
-      # Both Word formats need the fmt-* renderings of presentation XML: from
-      # semantic XML the participants, numbers and labels come out raw. The
-      # IEEE STS output is built from the presentation XML's typed document
-      # model too.
+      # Both Word formats and the IEEE STS / IEEE JATS outputs need the fmt-*
+      # renderings of presentation XML: from semantic XML the participants,
+      # numbers and labels come out raw.
       def use_presentation_xml(ext)
-        return true if %i[doc docx sts].include?(ext)
+        return true if %i[doc docx sts ieee].include?(ext)
 
         super
       end
@@ -64,8 +63,7 @@ module Metanorma
 
       # The converters of the PDF and intermediate formats.
       CONVERTERS = {
-        pdf: :PdfConvert, presentation: :PresentationXMLConvert,
-        ieee: :IeeeXMLConvert
+        pdf: :PdfConvert, presentation: :PresentationXMLConvert
       }.freeze
 
       # :doc is another name for :docx: both go to the IEEE DOCX adapter,
@@ -79,6 +77,8 @@ module Metanorma
             IsoDoc::Ieee::Docx::Converter.new(options)
               .convert(inname, isodoc_node, nil, outname)
           end
+        when :ieee
+          output_ieee(isodoc_node, inname, outname)
         when *CONVERTERS.keys
           IsoDoc::Ieee.const_get(CONVERTERS[format]).new(options)
             .convert(inname, isodoc_node, nil, outname)
@@ -88,6 +88,15 @@ module Metanorma
       end
 
       private
+
+      def output_ieee(isodoc_node, inname, outname)
+        xml = case isodoc_node
+              when String then isodoc_node
+              when nil then File.read(inname, encoding: "utf-8")
+              else isodoc_node.to_xml
+              end
+        File.write(outname, Metanorma::Ieee::Jats.convert(xml))
+      end
 
       def output_html(isodoc_node, inname, outname, options)
         Metanorma::Core::Isodoc.create(
