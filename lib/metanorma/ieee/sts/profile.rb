@@ -42,7 +42,8 @@ module Metanorma
           engine = Metanorma::Document::Sts::Transformer
           ieee = Metanorma::Ieee::Sts::Transformer
           %i[Context DocumentTransformer FrontTransformer BodyTransformer
-             BackTransformer Standard].to_h do |name|
+             BackTransformer BlockDispatcher SectionTransformer
+             ReferenceTransformer FormulaTransformer Standard].to_h do |name|
             [engine.const_get(name), ieee.const_get(name)]
           end
         end
