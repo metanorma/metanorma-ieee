@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma xmlns="https://www.metanorma.org/ns/standoc" type="presentation" version="1.7.0" schema-version="v2.2.0" flavor="ieee">
+<bibdata type="standard">
+<title type="title-abbrev" language="en">IEEE Gde. for the Design, Construction, and Operation of Electric Power Substations for Community Acceptance and Environmental Compatibility</title>
+<title type="main" language="en">IEEE Guide for the Design, Construction, and Operation of Electric Power Substations for Community Acceptance and Environmental Compatibility</title>
+<title language="en" type="title-main">the Design, Construction, and Operation of Electric Power Substations for Community Acceptance and Environmental Compatibility</title><title type="provenance" language="en">Revision of IEEE 1127-1998</title>
+<docidentifier type="IEEE" primary="true">IEEE Std 1127-2014</docidentifier><docidentifier type="IEEE" scope="PDF">STD98512</docidentifier><docidentifier type="IEEE" scope="print">STDPD98512</docidentifier><docidentifier type="ISBN" scope="PDF">978-0-7381-8880-5</docidentifier><docidentifier type="ISBN" scope="print">978-0-7381-8881-2</docidentifier><docnumber>1127</docnumber><date type="ieee-sasb-approved" format="text">
+   <on>&#x3c;Date Approved&#x3e;</on>
+</date>
+<date type="issued"><on>2013-12-11</on></date><date type="issued" format="ddMMMyyyy"><on>11 Dec 2013</on></date><contributor><role type="author"/><organization>
+<name>Institute of Electrical and Electronic Engineers</name>
+<abbreviation>IEEE</abbreviation></organization></contributor><contributor><role type="authorizer"><description>committee</description></role><organization>
+<name>Institute of Electrical and Electronic Engineers</name>
+<subdivision type="Society">
+<name>Power and Energy Society</name>
+</subdivision><subdivision type="Working group">
+<name>Community Acceptance</name>
+</subdivision><subdivision type="Committee">
+<name>Substations Committee</name>
+</subdivision><abbreviation>IEEE</abbreviation></organization></contributor><contributor><role type="publisher"/><organization>
+<name>Institute of Electrical and Electronic Engineers</name>
+<abbreviation>IEEE</abbreviation></organization></contributor><language current="true">en</language><script current="true">Latn</script><abstract><p>Significant community acceptance and environmental compatibility items to be considered during the planning and design phases, the construction period, and the operation of electric supply substations are identified, and ways to address these concerns to obtain community acceptance and environmental compatibility are documented. On-site generation and telecommunication facilities are not considered.</p>
+</abstract><status><stage>approved</stage></status><copyright><from>2014</from><owner><organization>
+<name>Institute of Electrical and Electronic Engineers</name>
+<abbreviation>IEEE</abbreviation></organization></owner></copyright><relation type="updates"><bibitem>
+<title>--</title>
+<docidentifier>IEEE 1127-1998</docidentifier><docidentifier scope="biblio-tag">IEEE 1127-1998</docidentifier></bibitem>
+</relation><keyword><vocab>A-weighted sound level</vocab></keyword><keyword><vocab>commercial zone</vocab></keyword><keyword><vocab>community involvement</vocab></keyword><keyword><vocab>hazardous material</vocab></keyword><keyword><vocab>IEEE 1127(TM)</vocab></keyword><keyword><vocab>industrial zone</vocab></keyword><keyword><vocab>noise</vocab></keyword><keyword><vocab>permitting process</vocab></keyword><keyword><vocab>residential zone</vocab></keyword><keyword><vocab>wetlands</vocab></keyword><ext><doctype>guide</doctype><subdoctype>document</subdoctype><flavor>ieee</flavor><structuredidentifier><agency>IEEE</agency><class>guide</class><docnumber>1127</docnumber><year>2014</year></structuredidentifier><stage>approved</stage></ext></bibdata>
+<preface></preface><sections><clause id="sec1" inline-header="false" obligation="normative"><title>Overview</title><p id="p1">Text.</p></clause></sections><annex id="annexA" obligation="informative" autonum="A"><title>Bibliography</title></annex></metanorma>

@@ -27,7 +27,7 @@ RSpec.describe Metanorma::Ieee::Processor do
 
   it "registers output formats against metanorma" do
     output = <<~OUTPUT
-      [[:doc, "docx"], [:docx, "docx"], [:html, "html"], [:ieee, "ieee.xml"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
+      [[:doc, "docx"], [:docx, "docx"], [:html, "html"], [:ieee, "ieee.xml"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:sts, "sts.xml"], [:xml, "xml"]]
     OUTPUT
     expect(processor.output_formats.sort.to_s).to eq output.strip
   end
@@ -89,6 +89,21 @@ RSpec.describe Metanorma::Ieee::Processor do
   it "renders both Word formats from presentation XML" do
     expect(processor.use_presentation_xml(:doc)).to be true
     expect(processor.use_presentation_xml(:docx)).to be true
+    expect(processor.use_presentation_xml(:sts)).to be true
+  end
+
+  it "writes IEEE STS v2.0 XML for the :sts output" do
+    xml = File.read("spec/fixtures/ieee/1127/compact.presentation.xml")
+
+    Dir.mktmpdir do |dir|
+      input = write_presentation(dir, xml)
+      out = File.join(dir, "test.sts.xml")
+      processor.output(nil, input, out, :sts)
+      written = File.read(out)
+      expect(written).to include('dtd-version="IEEE-2.0"')
+      expect(written).to include("<std-meta>")
+      expect(written).to include("<main>IEEE Guide for the Design")
+    end
   end
 
   # :doc and :docx share the .docx name, and a compile asking for both
