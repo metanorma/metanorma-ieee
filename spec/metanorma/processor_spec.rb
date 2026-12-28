@@ -1,25 +1,12 @@
 require "spec_helper"
 require "metanorma-core"
+require "niso/jats"
 require "zip"
 
 RSpec.describe Metanorma::Ieee::Processor do
   registry = Metanorma::Registry.instance
   registry.register(Metanorma::Ieee::Processor)
   processor = registry.find_processor(:ieee)
-
-  inputxml = <<~INPUT
-      <metanorma xmlns="http://riboseinc.com/isoxml" flavor="ieee">
-      <sections>
-        <terms id="_" anchor="H" obligation="normative" displayorder="1"><fmt-title>Terms</fmt-title>
-          <term id="_" anchor="J">
-            <fmt-name>1.1.</fmt-name>
-            <fmt-preferred><p>Term2</p></fmt-preferred>
-          </term>
-        </terms>
-        <preface/>
-      </sections>
-    </metanorma>
-  INPUT
 
   it "registers against metanorma" do
     expect(processor).not_to be nil
@@ -49,19 +36,15 @@ RSpec.describe Metanorma::Ieee::Processor do
       .to be_xml_equivalent_to output
   end
 
-  it "generates IEEE XML from Metanorma XML" do
-    FileUtils.rm_f "test.xml"
-    FileUtils.rm_f "test.ieee.xml"
-    File.write("test.xml", inputxml)
-    processor.output(inputxml, "test.xml", "test.ieee.xml", :ieee)
-    expect(File.exist?("test.ieee.xml")).to be true
-    FileUtils.rm_f "test.ieee.xml"
-    begin
-      expect do
-        processor.output(inputxml, "test.xml", "test.ieee.xml", :ieee,
-                         { ieeedtd: "XXX" })
-      end.to raise_error StandardError
-    rescue StandardError
+  it "generates IEEE JATS XML from presentation XML" do
+    xml = File.read("spec/fixtures/ieee/p987.6/document.presentation.xml")
+
+    Dir.mktmpdir do |dir|
+      input = write_presentation(dir, xml)
+      out = File.join(dir, "test.ieee.xml")
+      processor.output(nil, input, out, :ieee)
+      document = Niso::Jats::StandardsDocument.from_xml(File.read(out))
+      expect(document.dtd_version).to eq("1.7")
     end
   end
 
@@ -86,10 +69,11 @@ RSpec.describe Metanorma::Ieee::Processor do
     end
   end
 
-  it "renders both Word formats from presentation XML" do
+  it "renders Word formats, IEEE STS and IEEE JATS from presentation XML" do
     expect(processor.use_presentation_xml(:doc)).to be true
     expect(processor.use_presentation_xml(:docx)).to be true
     expect(processor.use_presentation_xml(:sts)).to be true
+    expect(processor.use_presentation_xml(:ieee)).to be true
   end
 
   it "writes IEEE STS v2.0 XML for the :sts output" do

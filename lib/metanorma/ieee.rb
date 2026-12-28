@@ -10,6 +10,7 @@ module Metanorma
     autoload :CitationStyle, "metanorma/ieee/citation_style"
     autoload :IeeeElements, "metanorma/ieee/ieee_elements"
     autoload :Sts, "metanorma/ieee/sts"
+    autoload :Jats, "metanorma/ieee/jats"
     ORGANIZATION_NAME_SHORT = "IEEE"
     ORGANIZATION_NAME_LONG = "Institute of Electrical and Electronics Engineers"
   end

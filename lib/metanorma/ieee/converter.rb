@@ -98,10 +98,12 @@ module Metanorma
         IsoDoc::Ieee::Docx::Converter.new(doc_extract_attributes(node))
       end
 
+      # IEEE JATS output is produced from presentation XML by the
+      # model-driven Metanorma::Ieee::Jats transformer.
       def ieee_xml_converter(node)
         return nil if node.attr("no-pdf")
 
-        IsoDoc::Ieee::IeeeXMLConvert.new(html_extract_attributes(node))
+        Metanorma::Ieee::Jats::Converter.new(html_extract_attributes(node))
       end
     end
   end
