@@ -14,9 +14,11 @@ module Metanorma
       end
 
       # Both Word formats need the fmt-* renderings of presentation XML: from
-      # semantic XML the participants, numbers and labels come out raw.
+      # semantic XML the participants, numbers and labels come out raw. The
+      # IEEE STS output is built from the presentation XML's typed document
+      # model too.
       def use_presentation_xml(ext)
-        return true if %i[doc docx].include?(ext)
+        return true if %i[doc docx sts].include?(ext)
 
         super
       end
@@ -28,7 +30,20 @@ module Metanorma
           docx: "docx",
           pdf: "pdf",
           ieee: "ieee.xml",
+          sts: "sts.xml",
         )
+      end
+
+      # The IEEE STS v2.0 (IEEE-2.0) output runs through the shared
+      # Metanorma::Document::Sts engine with the :ieee profile.
+      def document_transformers
+        {
+          sts: {
+            reader: Metanorma::Ieee::Document::Root,
+            transformer: Metanorma::Ieee::Sts::Transformer::Standard,
+            strip_default_namespace: true,
+          },
+        }
       end
 
       def fonts_manifest
