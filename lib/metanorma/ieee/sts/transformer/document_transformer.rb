@@ -12,12 +12,19 @@ module Metanorma
           Metanorma::Document::Sts::Transformer::DocumentTransformer
           def transform(source)
             pre_register_reference_ids(source)
+            body = build_body(source)
+            back = build_back(source)
+            counts = DocumentCounts.new(body: body, back: back).counts
+            root_model(source, body, back, counts)
+          end
+
+          def root_model(source, body, back, counts)
             ModelBuilder.standard(
               dtd_version: dtd_version,
               revision: revision_for(source),
-              front: build_front(source),
-              body: build_body(source),
-              back: build_back(source),
+              front: build_front(source, counts),
+              body: body,
+              back: back,
             )
           end
 
@@ -27,10 +34,11 @@ module Metanorma
 
           private
 
-          def build_front(source)
+          def build_front(source, counts = nil)
             return nil unless source.has_metadata?
 
-            context.build(FrontTransformer).new(context).transform(source)
+            context.build(FrontTransformer).new(context)
+              .transform(source, counts: counts)
           end
 
           def build_body(source)

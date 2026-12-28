@@ -23,14 +23,15 @@ module Metanorma
           IEEE_SA_BOARD = "IEEE-SA Standards Board"
           IEEE_ADDRESS = "3 Park Avenue, New York, NY 10016-5997, USA"
 
-          def transform(bibdata)
+          def transform(source, counts: nil, participants: nil)
+            bibdata = source.bibdata
             return ModelBuilder.std_meta unless bibdata
 
             ModelBuilder.std_meta do |meta|
               apply_identity(meta, bibdata)
-              apply_dates(meta, bibdata)
+              apply_dates(meta, bibdata, counts)
               apply_relations(meta, bibdata)
-              apply_publication(meta, bibdata)
+              apply_publication(meta, bibdata, participants)
             end
           end
 
@@ -45,11 +46,12 @@ module Metanorma
             apply_empty_refs(meta)
           end
 
-          def apply_dates(meta, bibdata)
+          def apply_dates(meta, bibdata, counts = nil)
             apply_pub_date(meta, bibdata)
             apply_release_date(meta)
             apply_comm_ref(meta)
             apply_page_count(meta)
+            apply_counts(meta, counts)
           end
 
           def apply_relations(meta, bibdata)
@@ -59,9 +61,10 @@ module Metanorma
             apply_keywords(meta, bibdata)
           end
 
-          def apply_publication(meta, bibdata)
+          def apply_publication(meta, bibdata, participants = nil)
             apply_xplore_ids(meta)
             apply_product_numbers(meta, bibdata)
+            apply_contrib_groups(meta, participants)
             apply_publisher(meta, bibdata)
             apply_sponsor(meta, bibdata)
             apply_approval(meta, bibdata)
@@ -202,6 +205,18 @@ module Metanorma
 
           def apply_page_count(meta)
             meta.page_count = ModelBuilder.page_count(count: "0")
+          end
+
+          def apply_counts(meta, counts)
+            meta.counts = counts if counts
+          end
+
+          def apply_contrib_groups(meta, participants)
+            return unless participants
+
+            participants.contrib_groups.each do |group|
+              meta.contrib_group group
+            end
           end
 
           # ---- dates -------------------------------------------------

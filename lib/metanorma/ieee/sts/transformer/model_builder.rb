@@ -28,6 +28,121 @@ module Metanorma
             end
           end
 
+          def notes(id: nil, label: nil, title: nil, paragraph: [],
+                    sec: [])
+            ::Sts::IeeeSts::Notes.new do |n|
+              n.id = id if id
+              append_notes_label(n, label)
+              append_notes_title(n, title)
+              Array(paragraph).each { |p| n.paragraph p }
+              Array(sec).each { |s| n.sec s }
+            end
+          end
+
+          def append_notes_label(notes, label)
+            return unless label
+
+            notes.label = ::Sts::IsoSts::Label.new(content: [label])
+          end
+
+          def append_notes_title(notes, title)
+            return unless title
+
+            notes.title = ::Sts::IsoSts::Title.new(content: [title])
+          end
+
+          def counts(fig_count: 0, table_count: 0, equation_count: 0,
+                     ref_count: 0)
+            ::Sts::IeeeSts::Counts.new do |c|
+              c.fig_count = count_model(::Sts::IeeeSts::FigCount, fig_count)
+              c.table_count =
+                count_model(::Sts::IeeeSts::TableCount, table_count)
+              c.equation_count =
+                count_model(::Sts::IeeeSts::EquationCount, equation_count)
+              c.ref_count = count_model(::Sts::IeeeSts::RefCount, ref_count)
+            end
+          end
+
+          def count_model(klass, value)
+            klass.new(count: value.to_s)
+          end
+
+          def contrib_group(id: nil, content_type: nil, contrib: [])
+            ::Sts::IeeeSts::ContribGroup.new do |group|
+              group.id = id if id
+              group.content_type = content_type if content_type
+              Array(contrib).each { |c| group.contrib c }
+            end
+          end
+
+          def contrib(id: nil, contrib_type: nil, name_alternatives: nil,
+                      role: nil, collab: nil)
+            ::Sts::IeeeSts::Contrib.new do |c|
+              c.id = id if id
+              c.contrib_type = contrib_type if contrib_type
+              c.name_alternatives name_alternatives if name_alternatives
+              c.collab collab if collab
+              c.role role if role
+            end
+          end
+
+          def name_alternatives(given_names: nil, surname: nil)
+            sn = ::Sts::IsoSts::StringName.new
+            append_given_names(sn, given_names)
+            append_surname(sn, surname)
+            na = ::Sts::IsoSts::NameAlternatives.new
+            na.string_name sn
+            na
+          end
+
+          def append_given_names(name, given_names)
+            return unless given_names
+
+            name.given_names =
+              ::Sts::IsoSts::GivenNames.new(content: [given_names])
+          end
+
+          def append_surname(name, surname)
+            return unless surname
+
+            name.surname = ::Sts::IsoSts::Surname.new(content: [surname])
+          end
+
+          def role(text:)
+            ::Sts::IsoSts::Role.new do |r|
+              r.italic ::Sts::IsoSts::Italic.new(content: [text])
+            end
+          end
+
+          def collab(content:)
+            ::Sts::IsoSts::Collab.new(content: Array(content))
+          end
+
+          def xref(ref_type: nil, rid: nil, content: nil)
+            ::Sts::IsoSts::Xref.new do |x|
+              x.ref_type = ref_type if ref_type
+              x.rid = rid if rid
+              x.content = content if content
+            end
+          end
+
+          def boxed_text(paragraph: [], list: [], def_list: [], id: nil)
+            ::Sts::IeeeSts::BoxedText.new do |bt|
+              bt.id = id if id
+              Array(paragraph).each { |p| bt.paragraph p }
+              Array(list).each { |l| bt.list l }
+              Array(def_list).each { |d| bt.def_list d }
+            end
+          end
+
+          # Re-parse a NISO STS model (the engine's shared content
+          # vocabulary) into the IEEE STS element class.
+          def from_niso(klass, niso_model)
+            return nil unless niso_model
+
+            klass.from_xml(niso_model.to_xml)
+          end
+
           def std_meta
             ::Sts::IeeeSts::StdMeta.new do |meta|
               yield meta if block_given?
@@ -265,10 +380,11 @@ module Metanorma
             end
           end
 
-          def paragraph(content: [], id: nil)
+          def paragraph(content: [], id: nil, xref: nil)
             ::Sts::IeeeSts::Paragraph.new do |p|
               p.id = id if id
               Array(content).each { |c| p.content c }
+              p.xref xref if xref
             end
           end
 
@@ -310,10 +426,12 @@ module Metanorma
             ::Sts::IsoSts::Label.new(content: Array(content))
           end
 
-          def list(list_type: "bullet", list_item: [], id: nil)
+          def list(list_type: "bullet", list_item: [], id: nil,
+                   list_content: nil)
             ::Sts::IeeeSts::List.new do |l|
               l.id = id if id
               l.list_type = list_type if list_type
+              l.list_content = list_content if list_content
               Array(list_item).each { |i| l.list_item i }
             end
           end
@@ -391,13 +509,6 @@ module Metanorma
               df.id = id if id
               df.label = ::Sts::IsoSts::Label.new(content: [label]) if label
               Array(content).each { |c| df.content c }
-            end
-          end
-
-          def boxed_text(paragraph: [], id: nil)
-            ::Sts::IeeeSts::BoxedText.new do |bt|
-              bt.id = id if id
-              Array(paragraph).each { |p| bt.paragraph p }
             end
           end
         end
