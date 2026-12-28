@@ -35,7 +35,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "metanorma-plugin-glossarist", "~> 0.5"
   spec.add_dependency "metanorma-plugin-lutaml", "~> 0.7", ">= 0.7.74"
   spec.add_dependency "metanorma-plugin-plantuml", "~> 1.0.0"
-  spec.add_dependency "mnconvert", "~> 1.20"
+  spec.add_dependency "niso-jats", "~> 0.3", ">= 0.3.11"
+  spec.add_dependency "sts", "~> 0.6", ">= 0.6.24"
   spec.add_dependency "pubid", "~> 2.0.3"
   spec.add_dependency "relaton", "~> 3.1.30"
 end
