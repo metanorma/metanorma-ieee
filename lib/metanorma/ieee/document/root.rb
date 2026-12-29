@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "metanorma/standoc"
+require "relaton/ieee"
 module Metanorma
   module Ieee::Document
     class Root < Lutaml::Model::Serializable
@@ -10,7 +11,7 @@ module Metanorma
         :ieee_document
       end
 
-      attribute :bibdata, Metadata::IeeeBibliographicItem
+      attribute :bibdata, ::Relaton::Ieee::Bibdata
       attribute :preface,
                 Metanorma::Standoc::Document::Sections::Preface
       attribute :sections,

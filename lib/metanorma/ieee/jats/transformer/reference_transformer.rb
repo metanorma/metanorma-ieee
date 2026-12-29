@@ -5,7 +5,7 @@ module Metanorma
     module Jats
       module Transformer
         # Builds Niso::Jats::RefList from a references section's
-        # BibliographicItem entries.
+        # Relaton bibitem entries.
         class ReferenceTransformer < Base
           def transform_list(section)
             refs = Array(section.references).map { |item| transform_ref(item) }
@@ -13,15 +13,14 @@ module Metanorma
           end
 
           def transform_ref(item)
-            id = item.class.attributes.key?(:id) ? item.id : nil
-            ModelBuilder.ref(id: id, mixed_citation: citation_text(item))
+            ModelBuilder.ref(id: item.id, mixed_citation: citation_text(item))
           end
 
           private
 
           def citation_text(item)
             candidates = [
-              RenderedTextExtractor.text_of(item.formatted_ref),
+              RenderedTextExtractor.text_of(item.formattedref),
               RenderedTextExtractor.text_of(item.title),
               identifiers_text(item),
             ]
@@ -29,7 +28,7 @@ module Metanorma
           end
 
           def identifiers_text(item)
-            Array(item.docidentifier).map { |id| id.id.to_s }.join(" ")
+            Array(item.docidentifier).map { |id| id.content.to_s }.join(" ")
           end
         end
       end

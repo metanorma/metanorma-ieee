@@ -12,7 +12,6 @@ end
 
 module Metanorma
   module Ieee::Document
-    autoload :Metadata, "metanorma/ieee/document/metadata"
     autoload :Root, "metanorma/ieee/document/root"
     autoload :Sections, "metanorma/ieee/document/sections"
   end
