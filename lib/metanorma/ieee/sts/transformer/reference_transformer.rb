@@ -103,7 +103,7 @@ module Metanorma
           end
 
           def formatted_entries(bibitem)
-            formatted = bibitem.formatted_ref
+            formatted = bibitem.formattedref
             return [] unless formatted
 
             paragraph_transformer.entries_for(formatted)
@@ -126,7 +126,7 @@ module Metanorma
           end
 
           def citation_text(bibitem)
-            formatted = bibitem.formatted_ref
+            formatted = bibitem.formattedref
             text = formatted ? text_of(formatted) : ""
             text = identifier_text(bibitem) if text.empty?
             text.empty? ? nil : text
@@ -138,7 +138,7 @@ module Metanorma
             end
             return "" if identifiers.empty?
 
-            (identifiers.first.id || identifiers.first).to_s.strip
+            (identifiers.first.content || identifiers.first).to_s.strip
           end
 
           def ordinal_label(bibitem)
@@ -152,7 +152,7 @@ module Metanorma
           end
 
           def ordinal_value(ident)
-            ident ? (ident.id || ident).to_s.strip : ""
+            ident ? (ident.content || ident).to_s.strip : ""
           end
 
           def biblio_tag_label(bibitem)
