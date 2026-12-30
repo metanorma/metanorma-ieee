@@ -3,6 +3,7 @@
 require "metanorma-iso"
 require "isodoc/iso/docx/adapter"
 require "metanorma/standoc"
+require "moxml"
 require "tmpdir"
 require "yaml"
 require_relative "layout"
@@ -58,10 +59,6 @@ module IsoDoc
           finish(output_path)
         end
 
-        def convert_model(*)
-          raise NotImplementedError, "IEEE DOCX is converted from XML"
-        end
-
         private
 
         # Windows cannot delete the template while a reader of it has not
@@ -82,7 +79,7 @@ module IsoDoc
 
         def doctype(xml)
           path = %w[bibdata ext doctype].map { |n| "*[local-name()='#{n}']" }
-          Nokogiri::XML(xml, &:huge).at("/*/#{path.join('/')}")&.text
+          Moxml.new.parse(xml, strict: false).at("/*/#{path.join('/')}")&.text
         end
 
         def save_document(model, output_path)

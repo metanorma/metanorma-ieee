@@ -52,7 +52,7 @@ module IsoDoc
 
         def declare_namespaces(xml)
           VML.each do |prefix, href|
-            next if xml.root.namespaces.key?("xmlns:#{prefix}")
+            next if xml.root.namespaces.any? { |ns| ns.prefix == prefix }
 
             xml.root.add_namespace_definition(prefix, href)
           end
