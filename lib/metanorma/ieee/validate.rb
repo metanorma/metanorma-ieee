@@ -1,3 +1,4 @@
+require "moxml"
 require_relative "validate_section"
 require_relative "validate_style"
 
@@ -141,7 +142,7 @@ module Metanorma
                { hierarchicalassets: @hierarchical_assets })
         # don't process refs without relaton-render init
         xrefs.parse_inclusions(clauses: true, assets: true)
-          .parse(Nokogiri::XML(xmldoc.to_xml))
+          .parse(Moxml.new.parse(xmldoc.to_xml, strict: false))
         xrefs
       end
 
