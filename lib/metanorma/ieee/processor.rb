@@ -80,8 +80,10 @@ module Metanorma
         when :ieee
           output_ieee(isodoc_node, inname, outname)
         when *CONVERTERS.keys
-          Metanorma::Ieee.const_get(CONVERTERS[format]).new(options)
-            .convert(inname, isodoc_node, nil, outname)
+          klass = format == :presentation ?
+            Metanorma::Ieee::Presentation::XMLConvert :
+            Metanorma::Ieee.const_get(CONVERTERS[format])
+          klass.new(options).convert(inname, isodoc_node, nil, outname)
         else
           super
         end
