@@ -1,7 +1,7 @@
 require "spec_helper"
 require_relative "../../lib/metanorma/ieee/citation_style"
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   it "preserves bibliography entries without a rendering" do
     converter = Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
     bib = Nokogiri::XML(<<~XML).root
