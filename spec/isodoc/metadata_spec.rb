@@ -6,7 +6,7 @@ RSpec.describe Metanorma::Ieee do
                                        "lib", "isodoc", "ieee", "html"))
 
   it "processes default metadata" do
-    csdc = IsoDoc::Ieee::XrefHost.new({})
+    csdc = Metanorma::Ieee::Presentation::XrefHost.new({})
     input = <<~INPUT
           <ieee-standard xmlns="https://www.calconnect.org/standards/ieee">
               <bibdata type="standard">
@@ -364,7 +364,7 @@ RSpec.describe Metanorma::Ieee do
   end
 
   it "processes ICAP, ICR metadata" do
-    csdc = IsoDoc::Ieee::XrefHost.new({})
+    csdc = Metanorma::Ieee::Presentation::XrefHost.new({})
     input = <<~INPUT
           <ieee-standard xmlns="https://www.calconnect.org/standards/ieee">
               <bibdata type="standard">
@@ -777,7 +777,7 @@ RSpec.describe Metanorma::Ieee do
   end
 
   it "processes metadata with no nominated contributors or scoped identifiers" do
-    csdc = IsoDoc::Ieee::XrefHost.new({})
+    csdc = Metanorma::Ieee::Presentation::XrefHost.new({})
     docxml, = csdc.convert_init(<<~INPUT, "test", true)
       <ieee-standard xmlns="https://www.calconnect.org/standards/ieee">
         <bibdata type="standard">
@@ -944,7 +944,7 @@ RSpec.describe Metanorma::Ieee do
           <date type="feedback-ended" format="ddMMMyyyy">01 Aug 2018</date>
        </bibdata>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert
       .new({ hierarchicalassets: true })
       .convert("test", input, true))
       .at("//xmlns:bibdata").to_xml))

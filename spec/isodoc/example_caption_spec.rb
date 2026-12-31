@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Ieee do
+RSpec.describe Metanorma::Ieee do
   it "puts each part of an example caption in italics" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -9,7 +9,7 @@ RSpec.describe IsoDoc::Ieee do
         </foreword></preface>
       </iso-standard>
     INPUT
-    xml = IsoDoc::Ieee::PresentationXMLConvert
+    xml = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options).convert("test", input, true)
     name = Nokogiri::XML(xml).at("//xmlns:example/xmlns:fmt-name")
     expect(name.children.map(&:name).uniq).to eq ["em"]

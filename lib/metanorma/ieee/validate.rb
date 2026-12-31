@@ -135,9 +135,9 @@ module Metanorma
       end
 
       def xrefs(xmldoc)
-        klass = IsoDoc::Ieee::XrefHost.new(language: @lang, script: @script)
-        xrefs = IsoDoc::Ieee::Xref
-          .new(@lang, @script, klass, IsoDoc::Ieee::I18n.new(@lang, @script),
+        klass = Metanorma::Ieee::Presentation::XrefHost.new(language: @lang, script: @script)
+        xrefs = Metanorma::Ieee::Presentation::Xref
+          .new(@lang, @script, klass, Metanorma::Ieee::I18n.new(@lang, @script),
                { hierarchicalassets: @hierarchical_assets })
         # don't process refs without relaton-render init
         xrefs.parse_inclusions(clauses: true, assets: true)

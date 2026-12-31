@@ -103,7 +103,7 @@ RSpec.describe Metanorma::Ieee do
            </p>
         </foreword>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)).at("//xmlns:foreword").to_xml))
       .to be_xml_equivalent_to output
   end
@@ -191,7 +191,7 @@ RSpec.describe Metanorma::Ieee do
            </p>
         </foreword>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml))
       .to be_xml_equivalent_to output
@@ -396,7 +396,7 @@ RSpec.describe Metanorma::Ieee do
            </p>
         </foreword>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert
       .new({})
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml))
@@ -535,7 +535,7 @@ RSpec.describe Metanorma::Ieee do
            </p>
         </foreword>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert
       .new({ hierarchicalassets: true })
       .convert("test", input, true))
       .at("//xmlns:foreword").to_xml))

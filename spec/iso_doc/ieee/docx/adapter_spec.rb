@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 require "spec_helper"
-require "isodoc/ieee/docx/adapter"
+require "metanorma/ieee/docx/adapter"
 require "nokogiri"
 require "zip"
 
-RSpec.describe IsoDoc::Ieee::Docx::Adapter do
+RSpec.describe Metanorma::Ieee::Docx::Adapter do
   # The parts of the DOCX converted from +xml+.
   def convert(xml)
     Dir.mktmpdir do |dir|
@@ -155,7 +155,7 @@ RSpec.describe IsoDoc::Ieee::Docx::Adapter do
   # preface (acknowledgements) must not depend on it.
   context "when the ISO adapter reads only its own root model" do
     before(:example) do
-      allow_any_instance_of(IsoDoc::Iso::Docx::Adapter) # rubocop:disable RSpec/AnyInstance
+      allow_any_instance_of(Metanorma::Iso::Docx::Adapter) # rubocop:disable RSpec/AnyInstance
         .to receive(:parse_xml).and_raise("ISO parse_xml used")
     end
 

@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Ieee do
+RSpec.describe Metanorma::Ieee do
   it "processes eref content" do
     input = <<~INPUT
         <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -203,7 +203,7 @@ RSpec.describe IsoDoc::Ieee do
           </semx>
        </p>
       OUTPUT
-    output = IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    output = Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(Nokogiri::XML(output)
       .at("//xmlns:p[@id ='A']").to_xml))
@@ -387,7 +387,7 @@ RSpec.describe IsoDoc::Ieee do
           </p>
        </itu-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true))).to be_xml_equivalent_to output
   end
 
@@ -683,7 +683,7 @@ RSpec.describe IsoDoc::Ieee do
           </ul>
        </p>
     OUTPUT
-    xml = Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    xml = Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true))
     expect(strip_guid(xml.at("//xmlns:p[@id = 'A']").to_xml))
       .to be_xml_equivalent_to presxml
@@ -742,7 +742,7 @@ RSpec.describe IsoDoc::Ieee do
           </fmt-stem>
        </p>
     OUTPUT
-    xml = Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert.new({})
+    xml = Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert.new({})
       .convert("test", input, true))
     xml = xml.at("//xmlns:p[@id = 'A']")
     expect(strip_guid(xml.to_xml))

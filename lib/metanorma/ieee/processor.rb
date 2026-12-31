@@ -63,7 +63,7 @@ module Metanorma
 
       # The converters of the PDF and intermediate formats.
       CONVERTERS = {
-        pdf: :PdfConvert, presentation: :PresentationXMLConvert
+        pdf: :PdfConvert, presentation: :"Presentation::XMLConvert"
       }.freeze
 
       # :doc is another name for :docx: both go to the IEEE DOCX adapter,
@@ -74,13 +74,13 @@ module Metanorma
         when :html then output_html(isodoc_node, inname, outname, options)
         when :doc, :docx
           DOCX_LOCK.synchronize do
-            IsoDoc::Ieee::Docx::Converter.new(options)
+            Metanorma::Ieee::Docx::Converter.new(options)
               .convert(inname, isodoc_node, nil, outname)
           end
         when :ieee
           output_ieee(isodoc_node, inname, outname)
         when *CONVERTERS.keys
-          IsoDoc::Ieee.const_get(CONVERTERS[format]).new(options)
+          Metanorma::Ieee.const_get(CONVERTERS[format]).new(options)
             .convert(inname, isodoc_node, nil, outname)
         else
           super

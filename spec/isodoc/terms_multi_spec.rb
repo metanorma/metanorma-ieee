@@ -137,7 +137,7 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     PRESXML
-    expect(strip_guid(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
@@ -416,7 +416,7 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     PRESXML
-    expect(strip_guid(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
@@ -639,7 +639,7 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     PRESXML
-    expect(strip_guid(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
@@ -1128,7 +1128,7 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     PRESXML
-    expect(strip_guid(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml

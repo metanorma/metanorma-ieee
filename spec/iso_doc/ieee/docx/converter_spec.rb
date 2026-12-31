@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe IsoDoc::Ieee::Docx::Converter do
+RSpec.describe Metanorma::Ieee::Docx::Converter do
   let(:dir) { Dir.mktmpdir }
   let(:xml) do
     File.read("spec/fixtures/ieee/p987.6/document.presentation.xml")
@@ -46,9 +46,9 @@ RSpec.describe IsoDoc::Ieee::Docx::Converter do
   end
 
   it "leaves no legacy Word converter behind", :aggregate_failures do
-    expect(defined?(IsoDoc::Ieee::WordConvert)).to be_nil
-    expect(defined?(IsoDoc::Ieee::WordWPConvert)).to be_nil
+    expect(defined?(Metanorma::Ieee::Presentation::WordConvert)).to be_nil
+    expect(defined?(Metanorma::Ieee::Presentation::WordWPConvert)).to be_nil
     expect(defined?(Html2Doc::Ieee)).to be_nil
-    expect(IsoDoc::Ieee::XrefHost.superclass).to eq IsoDoc::Convert
+    expect(Metanorma::Ieee::Presentation::XrefHost.superclass).to eq Metanorma::Presentation::Convert
   end
 end

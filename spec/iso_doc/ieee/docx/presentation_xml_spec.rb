@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 require "spec_helper"
-require "isodoc/ieee/docx/adapter"
+require "metanorma/ieee/docx/adapter"
 require "nokogiri"
 
-RSpec.describe IsoDoc::Ieee::Docx::PresentationXml do
+RSpec.describe Metanorma::Ieee::Docx::PresentationXml do
   # A bibliography entry whose text carries +footnote+, and whose
   # availability note reads +note+.
   def entry(footnote, note = "Sold at\n https://example.com/.")

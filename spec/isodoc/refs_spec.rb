@@ -3,7 +3,7 @@ require_relative "../../lib/metanorma/ieee/citation_style"
 
 RSpec.describe IsoDoc do
   it "preserves bibliography entries without a rendering" do
-    converter = IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    converter = Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
     bib = Nokogiri::XML(<<~XML).root
       <bibitem id="missing" type="book">
         <title>Unrendered reference</title>
@@ -657,7 +657,7 @@ RSpec.describe IsoDoc do
        </p></semx></fmt-fn-body><fmt-fn-body id="_" target="" reference="4"><semx element="fn" source="_"><p><fmt-fn-label><span class="fmt-caption-label"><sup><semx element="autonum" source="_">4</semx></sup></span><span class="fmt-caption-delim"><tab/></span></fmt-fn-label>The numbers in brackets correspond to those of the bibliography in Annex B.</p></semx></fmt-fn-body></fmt-footnote-container></iso-standard>
     PRESXML
     out = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     expect(strip_guid(out.to_xml))
@@ -787,7 +787,7 @@ RSpec.describe IsoDoc do
       </clause>
     PRESXML
     out = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     out = out.at("//xmlns:clause[@id = 'A']")
@@ -884,7 +884,7 @@ RSpec.describe IsoDoc do
        </clause>
     PRESXML
     out = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     out = out.at("//xmlns:clause[@id = 'A']")
@@ -972,7 +972,7 @@ RSpec.describe IsoDoc do
       </iso-standard>
     PRESXML
     out = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     expect(strip_guid(out.to_xml))
@@ -1104,7 +1104,7 @@ RSpec.describe IsoDoc do
       </iso-standard>
     PRESXML
     out = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     expect(strip_guid(out.to_xml))
@@ -1215,7 +1215,7 @@ RSpec.describe IsoDoc do
       </clause>
     PRESXML
     out = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     out = out.at("//xmlns:clause[@id = 'A']")
@@ -1664,7 +1664,7 @@ RSpec.describe IsoDoc do
       </iso-standard>
     PRESXML
     pres_output = Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     )
     pres_output.at("//xmlns:localized-strings").remove

@@ -70,7 +70,7 @@ module Metanorma
       end
 
       def presentation_xml_converter(node)
-        IsoDoc::Ieee::PresentationXMLConvert
+        Metanorma::Ieee::Presentation::XMLConvert
           .new(html_extract_attributes(node)
           .merge(output_formats: ::Metanorma::Ieee::Processor.new.output_formats))
       end
@@ -90,12 +90,12 @@ module Metanorma
       def pdf_converter(node)
         return nil if node.attr("no-pdf")
 
-        IsoDoc::Ieee::PdfConvert.new(pdf_extract_attributes(node))
+        Metanorma::Ieee::PdfConvert.new(pdf_extract_attributes(node))
       end
 
       # Word output is a DOCX package from the IEEE DOCX adapter.
       def doc_converter(node)
-        IsoDoc::Ieee::Docx::Converter.new(doc_extract_attributes(node))
+        Metanorma::Ieee::Docx::Converter.new(doc_extract_attributes(node))
       end
 
       # IEEE JATS output is produced from presentation XML by the

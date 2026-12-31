@@ -1,6 +1,6 @@
 require "metanorma/ieee"
 require "asciidoctor"
-require "isodoc/ieee"
+require "metanorma/ieee/presentation"
 require "metanorma-core"
 
 if defined? Metanorma::Registry

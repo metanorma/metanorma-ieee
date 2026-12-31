@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Ieee do
+RSpec.describe Metanorma::Ieee do
   it "processes section names" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -479,7 +479,7 @@ RSpec.describe IsoDoc::Ieee do
        </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
@@ -524,7 +524,7 @@ RSpec.describe IsoDoc::Ieee do
           </clause>
        </sections>
     PRESXML
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(Nokogiri::XML(pres_output)
@@ -614,7 +614,7 @@ RSpec.describe IsoDoc::Ieee do
            </annex>
         </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
@@ -915,7 +915,7 @@ RSpec.describe IsoDoc::Ieee do
        </iso-standard>
     OUTPUT
     FileUtils.rm_rf "test.html"
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
@@ -992,7 +992,7 @@ RSpec.describe IsoDoc::Ieee do
          </sections>
       </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     xml = Nokogiri::XML(pres_output)
@@ -1056,7 +1056,7 @@ RSpec.describe IsoDoc::Ieee do
           </sections>
        </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input.sub("<doctype>standard</doctype>",
                                  "<doctype>whitepaper</doctype>"), true)
@@ -1136,7 +1136,7 @@ RSpec.describe IsoDoc::Ieee do
          </clause>
       </annex>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(Nokogiri::XML(pres_output)
@@ -1198,7 +1198,7 @@ RSpec.describe IsoDoc::Ieee do
          </clause>
       </annex>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input.sub("<doctype>standard</doctype>",
                                  "<doctype>whitepaper</doctype>"), true)

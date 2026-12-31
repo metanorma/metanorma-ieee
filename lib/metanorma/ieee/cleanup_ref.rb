@@ -20,7 +20,7 @@ module Metanorma
       end
 
       def sort_biblio(bib)
-        @i = IsoDoc::Ieee::PresentationXMLConvert
+        @i = Metanorma::Ieee::Presentation::XMLConvert
           .new({ lang: @lang, script: @script, locale: @locale })
         @i.i18n_init(@lang, @script, @locale)
         sort_keys = bib.each_with_object({}) do |b, m|

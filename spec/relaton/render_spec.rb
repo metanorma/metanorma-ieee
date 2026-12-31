@@ -648,7 +648,7 @@ RSpec.describe Metanorma::Ieee::CitationStyle do
   private
 
   def renderer
-    i = IsoDoc::Ieee::PresentationXMLConvert.new({})
+    i = Metanorma::Ieee::Presentation::XMLConvert.new({})
     i.i18n_init("en", "Latn", nil)
     Metanorma::Ieee::CitationStyle.new(i18nhash: i.i18n.get)
   end

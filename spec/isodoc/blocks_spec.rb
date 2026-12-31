@@ -216,12 +216,12 @@ RSpec.describe IsoDoc do
        </iso-standard>
     PRESXML
 
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert
       .new({ hierarchicalassets: true })
       .convert("test", input, true))
       .at("//xmlns:table/xmlns:fmt-name").to_xml))
@@ -409,7 +409,7 @@ RSpec.describe IsoDoc do
          </fmt-footnote-container>
       </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output)
@@ -441,7 +441,7 @@ RSpec.describe IsoDoc do
          </semx>
       </fmt-name>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert
+    expect(strip_guid(Nokogiri::XML(Metanorma::Ieee::Presentation::XMLConvert
      .new({ hierarchicalassets: true })
      .convert("test", input, true))
      .at("//xmlns:figure/xmlns:fmt-name").to_xml))
@@ -579,7 +579,7 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output)
@@ -649,7 +649,7 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -758,7 +758,7 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
@@ -1026,7 +1026,7 @@ RSpec.describe IsoDoc do
       </clause>
     OUTPUT
     expect(strip_guid(Nokogiri::XML(
-      IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true),
     ).at("//xmlns:clause[@id = 'A']").to_xml))
       .to be_xml_equivalent_to presxml
@@ -1120,7 +1120,7 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert.new({})
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert.new({})
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
@@ -1187,7 +1187,7 @@ RSpec.describe IsoDoc do
     INPUT
     input = input.sub("<preface>",
                       "<bibdata><ext><doctype>whitepaper</doctype></ext></bibdata><preface>")
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert.new({})
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert.new({})
       .convert("test", input, true)
     expect(strip_guid(pres_output
                                        .sub(%r{<localized-strings>.*</localized-strings>}m, "")
@@ -1435,7 +1435,7 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert.new({})
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert.new({})
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
@@ -1659,7 +1659,7 @@ RSpec.describe IsoDoc do
          </preface>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert.new({})
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert.new({})
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<metanorma-extension>.*</metanorma-extension>}m, "")))
@@ -1983,7 +1983,7 @@ RSpec.describe IsoDoc do
           </bibdata>
        </iso-standard>
     OUTPUT
-    pres_output = IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Ieee::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
