@@ -76,9 +76,9 @@ module Metanorma
 
           def stage_text(status)
             stages = Array(status.stage)
-            stage = stages.find { |item| item.language.to_s.empty? } ||
+            stage = stages.find { |item| /\A[[:alpha:]]/.match?(item.content.to_s) } ||
               stages.first
-            stage ? Array(stage.value).join.strip : ""
+            stage ? stage.content.to_s.strip : ""
           end
 
           def inject_namespaces(xml)

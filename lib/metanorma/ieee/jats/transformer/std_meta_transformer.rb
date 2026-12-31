@@ -68,7 +68,7 @@ module Metanorma
 
           def designation_full(source)
             identifier = source.doc_identifier(type: "IEEE")
-            identifier ? identifier.value.to_s : ""
+            identifier ? identifier.content.to_s : ""
           end
 
           # Insert the trademark sign between the standard number and
@@ -104,7 +104,7 @@ module Metanorma
 
             meta.product_num ModelBuilder.product_num(
               publication_format: publication_format,
-              content: identifier.value,
+              content: identifier.content,
             )
           end
 
@@ -132,7 +132,7 @@ module Metanorma
 
           def revision_alt_title(relation)
             identifier = Array(relation.bibitem&.docidentifier).first
-            identifier_text = identifier ? identifier.id.to_s : ""
+            identifier_text = identifier ? identifier.content.to_s : ""
             ModelBuilder.alt_title do |alt|
               alt.related_article ModelBuilder.related_article(
                 related_article_type: "revision-of",
@@ -161,7 +161,7 @@ module Metanorma
             return unless identifier
 
             meta.isbn ModelBuilder.isbn(publication_format: publication_format,
-                                        value: identifier.value)
+                                        value: identifier.content)
           end
 
           def add_publisher(meta, source)
@@ -339,10 +339,12 @@ module Metanorma
             abstract = source.abstracts.first
             return unless abstract
 
-            paragraphs = Array(abstract.p).map do |para|
-              paragraph_transformer.transform(para)
-            end
-            paragraphs = [text_paragraph(abstract)] if paragraphs.empty?
+            paragraphs = RenderedTextExtractor
+              .abstract_paragraphs(abstract).map do |text|
+                ModelBuilder.paragraph { |para| para.content text }
+              end
+            return if paragraphs.empty?
+
             meta.abstract ModelBuilder.abstract(abstract_type: "short",
                                                 paragraphs: paragraphs)
           end

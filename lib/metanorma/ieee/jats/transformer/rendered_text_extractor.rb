@@ -19,6 +19,32 @@ module Metanorma
             extractor.text
           end
 
+          # The paragraph texts of a Relaton abstract: its InlineContent
+          # blocks, each stripped of markup and whitespace-normalised.
+          def self.abstract_paragraphs(abstract)
+            nodes = abstract.inline_content.nodes
+            paragraphs = nodes.filter_map do |node|
+              next unless node.is_a?(::Relaton::Bib::InlineContent::P)
+
+              inline_text(node.inline_content.nodes).gsub(/\s+/, " ").strip
+            end.reject(&:empty?)
+            return paragraphs unless paragraphs.empty?
+
+            text = inline_text(nodes).gsub(/\s+/, " ").strip
+            text.empty? ? [] : [text]
+          end
+
+          def self.inline_text(node)
+            case node
+            when ::String then node
+            when ::Array then node.map { |n| inline_text(n) }.join
+            when ::Relaton::Bib::InlineContent::Br then " "
+            when ::Relaton::Bib::InlineContent::Element
+              inline_text(node.inline_content.nodes)
+            else ""
+            end
+          end
+
           # Text of the `fmt-caption-label` span in a `fmt-title` (the
           # clause number, e.g. "1." or "1.1").
           def self.caption_label(fmt_title)

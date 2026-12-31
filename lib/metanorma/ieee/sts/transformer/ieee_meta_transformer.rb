@@ -6,9 +6,8 @@ module Metanorma
   module Ieee
     module Sts
       module Transformer
-        # Builds the IEEE STS v2.0 <std-meta> from the Metanorma bibdata
-        # (Metanorma::Ieee::Document::Metadata::IeeeBibliographicItem),
-        # following the IEEE Std 1127-2013 reference document:
+        # Builds the IEEE STS v2.0 <std-meta> from the Relaton IEEE
+        # bibdata, following the IEEE Std 1127-2013 reference document:
         # title-wrap, std-ident/std-id-group, xplore ids, product-num,
         # isbn, std-sponsor, approval, dates, permissions, keywords,
         # abstract.
@@ -81,21 +80,18 @@ module Metanorma
 
           def title_text(bibdata)
             titles = title_list(bibdata)
-            title = titles.find { |item| item._type == "main" } ||
-              titles.find { |item| item._type == "title-main" } ||
+            title = titles.find { |item| item.type == "main" } ||
+              titles.find { |item| item.type == "title-main" } ||
               titles.first
             title && title_value(title)
           end
 
           def title_list(bibdata)
-            titles = bibdata.titles
-            titles = titles.items if titles.is_a?(Lutaml::Model::Collection)
-            Array(titles)
+            Array(bibdata.title)
           end
 
           def title_value(title)
-            value = title.value.to_s.strip
-            value = Array(title.content).join.strip if value.empty?
+            value = title.content.to_s.strip
             value.empty? ? nil : value
           end
 
@@ -140,11 +136,11 @@ module Metanorma
             primary = ids.find(&:primary) ||
               ids.find { |ident| ident.scope.nil? } ||
               ids.first
-            text_value(primary&.value)
+            text_value(primary&.content)
           end
 
           def ieee_identifiers(bibdata)
-            Array(bibdata.doc_identifier).select do |ident|
+            Array(bibdata.docidentifier).select do |ident|
               ident.type == "IEEE"
             end
           end
@@ -161,7 +157,7 @@ module Metanorma
           end
 
           def isbns_for(bibdata)
-            Array(bibdata.doc_identifier).filter_map do |ident|
+            Array(bibdata.docidentifier).filter_map do |ident|
               isbn_for(ident)
             end
           end
@@ -170,7 +166,7 @@ module Metanorma
             return unless identifier.type == "ISBN"
 
             format = publication_format(identifier.scope)
-            value = text_value(identifier.value)
+            value = text_value(identifier.content)
             return unless format && value
 
             ModelBuilder.isbn(publication_format: format, content: value)
@@ -249,10 +245,10 @@ module Metanorma
           end
 
           def date_value(date)
-            on = date.on
-            return "" unless on
+            at = date.at || date.from
+            return "" unless at
 
-            on.content.to_s.strip
+            at.to_s.strip
           end
 
           def long_date(iso)
@@ -289,7 +285,7 @@ module Metanorma
 
             ids = Array(bibitem.docidentifier)
             entry = ids.find { |ident| ident.scope.nil? } || ids.first
-            entry&.id.to_s.strip
+            entry&.content.to_s.strip
           end
 
           # IEEE 1127-1998 → IEEE Std 1127-1998.
@@ -322,15 +318,7 @@ module Metanorma
             from = copyright&.from
             return nil unless from
 
-            text_value(copyright_from(from))
-          end
-
-          def copyright_from(from)
-            if from.is_a?(Metanorma::Document::Relaton::DateTime)
-              from.content
-            else
-              from.to_s
-            end
+            text_value(from)
           end
 
           def copyright_owner_name(copyright)
@@ -342,7 +330,7 @@ module Metanorma
             organization = copyright_organization(copyright)
             return nil unless organization
 
-            text_value(organization.abbreviation)
+            text_value(organization.abbreviation&.content)
           end
 
           def copyright_organization(copyright)
@@ -377,11 +365,28 @@ module Metanorma
                           ))
           end
 
+          # The Relaton abstract's markup carries its paragraphs as
+          # InlineContent blocks; read the plain text off the nodes.
           def abstract_text(abstract)
-            texts = Array(abstract.p).map { |para| Array(para.text).join }
-            text = texts.join.strip
-            text = Array(abstract.value).join.strip if text.empty?
-            text_value(text)
+            nodes = abstract.inline_content.nodes
+            paragraphs = nodes.filter_map do |node|
+              next unless node.is_a?(::Relaton::Bib::InlineContent::P)
+
+              inline_text(node.inline_content.nodes)
+            end
+            text = paragraphs.empty? ? inline_text(nodes) : paragraphs.join(" ")
+            text_value(text.to_s.gsub(/\s+/, " "))
+          end
+
+          def inline_text(node)
+            case node
+            when ::String then node
+            when ::Array then node.map { |n| inline_text(n) }.join
+            when ::Relaton::Bib::InlineContent::Br then " "
+            when ::Relaton::Bib::InlineContent::Element
+              inline_text(node.inline_content.nodes)
+            else ""
+            end
           end
 
           # ---- keywords ----------------------------------------------
@@ -408,12 +413,9 @@ module Metanorma
           def keyword_text(keyword)
             return keyword.to_s.strip if keyword.is_a?(String)
 
-            vocab = keyword.vocab
-            text = if vocab
-                     Array(vocab.value).join.strip
-                   else
-                     keyword.content.to_s.strip
-                   end
+            text = Array(keyword.vocab).map do |vocab|
+              vocab.is_a?(String) ? vocab : vocab.content.to_s
+            end.join.strip
             text.empty? ? nil : text
           end
 
@@ -433,7 +435,7 @@ module Metanorma
           # ---- product-num -------------------------------------------
 
           def apply_product_numbers(meta, bibdata)
-            Array(bibdata.doc_identifier).each do |identifier|
+            Array(bibdata.docidentifier).each do |identifier|
               number = product_number(identifier)
               meta.product_num(number) if number
             end
@@ -443,7 +445,7 @@ module Metanorma
             return unless identifier.type == "IEEE"
 
             format = product_format(identifier.scope)
-            value = text_value(identifier.value)
+            value = text_value(identifier.content)
             return unless format && value
 
             ModelBuilder.product_num(
@@ -477,7 +479,7 @@ module Metanorma
           end
 
           def publisher_name(org)
-            abbr = org.abbreviation.to_s.strip
+            abbr = org.abbreviation&.content.to_s.strip
             return IEEE_ORG_NAME if abbr == "IEEE"
 
             text_value(name_text(org)) || abbr

@@ -45,7 +45,7 @@ module Metanorma
           def content_type(source)
             ext = source.ext
             subdoctype = ext&.subdoctype.to_s.strip
-            doctype = doctype_of(ext)
+            doctype = doctype_of(source)
             return subdoctype if %w[amendment corrigendum].include?(subdoctype)
             return "errata" if subdoctype == "erratum"
             return doctype if %w[standard guide
@@ -55,8 +55,8 @@ module Metanorma
             doctype
           end
 
-          def doctype_of(ext)
-            Array(ext&.doctype_element).first&.value.to_s.strip
+          def doctype_of(source)
+            Metanorma::Iso::Document::Doctype.code(source.bibdata).to_s.strip
           end
 
           def revision(source)

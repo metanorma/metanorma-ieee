@@ -59,11 +59,11 @@ module Metanorma
         # ---- bibdata slices ------------------------------------------
 
         def doc_identifiers
-          Array(bibdata&.doc_identifier)
+          Array(bibdata&.docidentifier)
         end
 
         def titles
-          items(bibdata&.titles)
+          items(bibdata&.title)
         end
 
         def contributors
@@ -100,8 +100,7 @@ module Metanorma
 
         def language
           langs = Array(bibdata&.language)
-          current = langs.find { |l| l.current.to_s == "true" } || langs.first
-          value = current&.value.to_s
+          value = langs.first.to_s
           value.empty? ? "en" : value
         end
 
@@ -157,8 +156,8 @@ module Metanorma
         def date_iso(date)
           return nil unless date
 
-          node = date.on || date.from || date.to
-          first_present(node&.content, node&.text, date.text).strip
+          node = date.at || date.from || date.to
+          first_present(node, date.text).strip
         end
 
         def first_present(*values)
@@ -167,21 +166,21 @@ module Metanorma
 
         def publisher_abbreviation
           org = publisher_organization
-          org&.abbreviation.to_s
+          org&.abbreviation&.content.to_s
         end
 
         def copyright_year
           from = copyright&.from
           return nil unless from
 
-          content = from.content.to_s.strip
-          content.empty? ? from.text.to_s.strip : content
+          content = from.to_s.strip
+          content.empty? ? nil : content
         end
 
         def copyright_owner_abbreviation
           owners = Array(copyright&.owner)
           org = owners.first&.organization
-          org&.abbreviation.to_s.strip
+          org&.abbreviation&.content.to_s.strip
         end
 
         def owner_name_text
@@ -198,12 +197,11 @@ module Metanorma
         end
 
         def title_type(title)
-          title._type
+          title.type
         end
 
         def stage_value(stage)
-          value = stage.value
-          value.is_a?(Array) ? value.join : value.to_s
+          stage.content.to_s
         end
       end
     end
