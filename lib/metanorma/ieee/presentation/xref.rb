@@ -105,7 +105,7 @@ module Metanorma
 
       def annex_name_lbl(clause, num)
         if @doctype == "whitepaper"
-          title = Common::case_with_markup(@labels["annex"], "capital",
+          title = Metanorma::Presentation::Common::case_with_markup(@labels["annex"], "capital",
                                            @script)
           l10n(labelled_autonum(title, num))
         else super

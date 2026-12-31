@@ -23,7 +23,7 @@ module Metanorma
 
       def bibdate(isoxml, _out)
         isoxml.xpath(ns("//bibdata/date[@format = 'ddMMMyyyy']")).each do |d|
-          set(:"#{d['type'].tr('-', '_')}date", Common::date_range(d))
+          set(:"#{d['type'].tr('-', '_')}date", Metanorma::Presentation::Common::date_range(d))
         end
         draft = isoxml.at(ns("//bibdata/date[@type = 'issued']")) ||
           isoxml.at(ns("//bibdata/date[@type = 'circulated']")) ||
@@ -156,7 +156,7 @@ module Metanorma
           abbrev_doctitle: "title-abbrev", provenance_doctitle: "provenance" }
           .each do |k, v|
           t = isoxml.at(ns("//bibdata/title[@type='#{v}']")) and
-            set(k, Common::to_xml(t.children))
+            set(k, Metanorma::Presentation::Common::to_xml(t.children))
         end
       end
 
