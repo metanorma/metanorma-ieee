@@ -10,7 +10,7 @@ module Metanorma
       def initialize
         @short = :ieee
         @input_format = :asciidoc
-        @asciidoctor_backend = :ieee
+        @converter_backend = :ieee
       end
 
       # Both Word formats and the IEEE STS / IEEE JATS outputs need the fmt-*
