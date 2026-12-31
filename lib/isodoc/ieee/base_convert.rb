@@ -5,7 +5,7 @@ require "fileutils"
 # omitted it from SPAN_UNWRAP_CLASSES, so the span leaks into HTML/DOC output.
 # Fold it into the unwrap list.
 module IsoDoc
-  module Function
+  module HtmlSnippet
     module Inline
       remove_const(:SPAN_UNWRAP_CLASSES) if const_defined?(:SPAN_UNWRAP_CLASSES, false)
       SPAN_UNWRAP_CLASSES =
@@ -21,12 +21,6 @@ module IsoDoc
     module BaseConvert
       def clause_attrs(node)
         { id: node["id"], type: node["type"] }
-      end
-
-      def top_element_render(elem, out)
-        elem.name == "clause" && elem["type"] == "overview" and
-          return scope(elem, out, 0)
-        super
       end
 
       def scope(node, out, num)
