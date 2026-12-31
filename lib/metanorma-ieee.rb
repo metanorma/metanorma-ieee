@@ -1,5 +1,4 @@
 require "metanorma/ieee"
-require "asciidoctor"
 require "metanorma/ieee/presentation"
 require "metanorma-core"
 
