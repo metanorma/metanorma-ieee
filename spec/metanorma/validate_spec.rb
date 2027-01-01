@@ -1407,6 +1407,28 @@ RSpec.describe Metanorma::Ieee, type: :validation do
       expect(wrong_image_names_in_tables).to include("Image name 1000-fig4.png is expected to be Tab2Row3Col1")
     end
 
+    it "checks only the images inside the table against its cells" do
+      errors = convert_and_capture_errors(<<~INPUT)
+        = Document title
+        Author
+        :docfile: test.adoc
+        :nodoc:
+        :no-isobib:
+        :docnumber: 1000
+        :copyright-year: 2000
+        :data-uri-image: false
+
+        == Clause
+        image::spec/assets/rice_image1.png[]
+
+        |===
+        | A a| image::spec/assets/1000-fig2.png[]
+        |===
+      INPUT
+      expect(errors).to include("Image name 1000-fig2.png is expected to be Tab1Row1Col2")
+      expect(errors).not_to include("Image name rice_image1.png is expected to be Tab")
+    end
+
     it "warn on two images in a table cell" do
       expect(two_images_in_cell).to include("More than one image in the table cell")
       expect(single_image_in_cell).not_to include("More than one image in the table cell")

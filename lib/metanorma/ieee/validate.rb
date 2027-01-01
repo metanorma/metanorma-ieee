@@ -186,7 +186,7 @@ module Metanorma
 
       def table_figure_name_validate(xmldoc, xrefs)
         xmldoc.xpath("//table[.//figure]").each do |t|
-          xmldoc.xpath(".//figure").each do |f|
+          t.xpath(".//td//figure | .//th//figure").each do |f|
             (i = f.at("./image") and !i["src"]&.start_with?("data:")) or next
             num = tablefigurenumber(t, f, xrefs)
             base = File.basename(i["src"])
