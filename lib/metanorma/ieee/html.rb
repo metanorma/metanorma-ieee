@@ -8,6 +8,7 @@ module Metanorma
     # the harness from ieee/document.rb. Renders iso-style; the IEEE
     # root uses the IEEE sections plus shared standoc classes.
     module Html
+      autoload :Cover, "#{__dir__}/html/cover"
       autoload :Renderer, "#{__dir__}/html/renderer"
 
       # The flavor's theme directory: theme.yaml under themes/ieee/.

@@ -7,6 +7,8 @@ module Metanorma
       # register alongside the shared standoc classes the model uses
       # (exact-class dispatch, OGC pattern).
       class Renderer < Metanorma::Html::StandardRenderer
+        include Cover
+
         # Office-holder lists are written as a header paragraph followed by
         # member paragraphs, with a tab between the columns. They render as
         # one table: the header paragraph is the header row and each member
