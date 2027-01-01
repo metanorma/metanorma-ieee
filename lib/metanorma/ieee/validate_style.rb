@@ -10,7 +10,7 @@ module Metanorma
       def extract_text(node)
         return "" if node.nil?
 
-        node1 = Nokogiri::XML.fragment(node.to_s)
+        node1 = Moxml.parse("<root>#{node}</root>", strict: false).root
         node1.xpath("//link | //locality | //localityStack").each(&:remove)
         ret = ""
         node1.traverse { |x| ret += x.text if x.text? }

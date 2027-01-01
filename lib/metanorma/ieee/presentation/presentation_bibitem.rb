@@ -53,7 +53,8 @@ module Metanorma
         Metanorma::Ieee::CitationStyle.new(language: @lang,
                                            i18nhash: @i18n.get)
           .creator_names(
-            Nokogiri::XML(bib.to_xml).tap(&:remove_namespaces!).root.to_xml,
+            Moxml.parse(bib.to_xml, strict: false)
+              .remove_namespaces!.root.to_xml,
           )
       end
 

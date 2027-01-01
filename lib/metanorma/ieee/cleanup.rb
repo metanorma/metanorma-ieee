@@ -95,8 +95,7 @@ module Metanorma
       end
 
       def boilerplate_isodoc(xmldoc)
-        x = dup_with_namespace(xmldoc.root)
-        xml = Nokogiri::XML(x.to_xml)
+        xml = Moxml.parse(metadata_shell_xml(xmldoc), strict: false)
         @isodoc ||= isodoc(@lang, @script, @locale)
         @isodoc.bibdata_i18n(xml.at("//xmlns:bibdata"))
         @isodoc.localdir = @localdir

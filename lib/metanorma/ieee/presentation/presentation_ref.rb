@@ -88,7 +88,7 @@ module Metanorma
             ord: bib.at(ns("./docidentifier[@type = 'metanorma' or " \
                          "@type = 'metanorma-ordinal']")) }
         %i(title author ord).each do |k|
-          acc[bib["id"]][k].is_a?(Nokogiri::XML::Node) and
+          acc[bib["id"]][k].is_a?(Moxml::Node) and
             acc[bib["id"]][k] = acc[bib["id"]][k].text
         end
       end
@@ -166,9 +166,9 @@ module Metanorma
       end
 
       def strip_initial_clause(linkend)
-        x = Nokogiri::XML("<a>#{linkend}</a>")
-        x.at(".//span[@class = 'fmt-element-name']")&.remove
-        to_xml(x.elements.first.children).strip
+        x = Moxml.parse("<a>#{linkend}</a>", strict: false)
+        x.at("//span[@class = 'fmt-element-name']")&.remove
+        to_xml(x.root.children).strip
       end
 
       def eref_locality_populate(type, node, number)
@@ -207,9 +207,7 @@ module Metanorma
         node.add_next_sibling(biblio_ref_inform_fn)
         remaining_text && !remaining_text.empty? and
           node.next_sibling
-            .add_next_sibling(Nokogiri::XML::Text.new(
-                                remaining_text, docxml
-                              ))
+            .add_next_sibling(docxml.create_text(remaining_text))
       end
 
       def biblio_ref_inform_fn

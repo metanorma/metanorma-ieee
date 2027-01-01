@@ -141,7 +141,7 @@ module Metanorma
                { hierarchicalassets: @hierarchical_assets })
         # don't process refs without relaton-render init
         xrefs.parse_inclusions(clauses: true, assets: true)
-          .parse(Nokogiri::XML(xmldoc.to_xml))
+          .parse(Moxml.parse(xmldoc.to_xml, strict: false))
         xrefs
       end
 
