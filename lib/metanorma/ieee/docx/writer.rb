@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "nokogiri"
+require "moxml"
 
 module Metanorma
   module Ieee
@@ -15,7 +15,7 @@ module Metanorma
         # Metadata values are XML fragments; the text of one.
         def plain(value)
           fragment = value.to_s.gsub(%r{<br\b[^>]*>(</br>)?}, "\n")
-          Nokogiri::XML.fragment(fragment).text.strip
+          Moxml.parse("<root>#{fragment}</root>", strict: false).root.text.strip
         end
 
         def builder(key)

@@ -3,6 +3,7 @@
 require "metanorma-iso"
 require "metanorma/iso/docx/adapter"
 require "metanorma/standoc"
+require "moxml"
 require "tmpdir"
 require "yaml"
 require_relative "layout"
@@ -82,7 +83,7 @@ module Metanorma
 
         def doctype(xml)
           path = %w[bibdata ext doctype].map { |n| "*[local-name()='#{n}']" }
-          Nokogiri::XML(xml, &:huge).at("/*/#{path.join('/')}")&.text
+          Moxml.new.parse(xml, strict: false).at("/*/#{path.join('/')}")&.text
         end
 
         def save_document(model, output_path)
