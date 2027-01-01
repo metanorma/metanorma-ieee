@@ -7,6 +7,7 @@ gem "kaleidl", "~> 0.1"
 gem "metanorma", github: "metanorma/metanorma", branch: "main"
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
+gem "nokogiri", group: :test
 
 group :development, :test do
   gem "canon"
