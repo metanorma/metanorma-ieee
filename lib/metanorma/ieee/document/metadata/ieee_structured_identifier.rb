@@ -10,6 +10,8 @@ module Metanorma
         attribute :klass, :string
         attribute :version, :string
         attribute :year, :string
+        attribute :amendment, :string
+        attribute :corrigendum, :string
 
         xml do
           element "structuredidentifier"
@@ -18,6 +20,8 @@ module Metanorma
           map_element "class", to: :klass
           map_element "version", to: :version
           map_element "year", to: :year
+          map_element "amendment", to: :amendment
+          map_element "corrigendum", to: :corrigendum
         end
       end
     end

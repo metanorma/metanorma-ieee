@@ -1,0 +1,17 @@
+/* The IEEE title page: the amendment line under the title, and the
+   committee, society and board set apart as on the printed page. */
+.ieee-cover .cover-amendment {
+  margin-top: 1em;
+}
+.ieee-cover .cover-committee,
+.ieee-cover .cover-society,
+.ieee-cover .cover-board {
+  font-weight: 700;
+}
+.ieee-cover .cover-development {
+  margin-top: 1.5em;
+}
+/* one date to a line, under the title page */
+.coverpage-date {
+  display: block;
+}

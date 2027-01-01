@@ -1,0 +1,37 @@
+{% comment %} The IEEE title page: designation, title, amendment, the
+developing committee and society, the Standards Board approval, then the
+dates and descriptors. A line without a value is left out. {% endcomment %}
+<div class="title-section ieee-cover">
+{% if doc_id %}
+  <p class="cover-doc-id">{{ doc_id | escape }}</p>
+{% endif %}
+{% if title %}
+  <div class="cover-title"><div>
+    <span class="subtitle">{{ title | escape }}</span>
+  </div></div>
+{% endif %}
+{% if amendment and amendment != "" %}
+  <p class="cover-doc-id cover-amendment">{{ amendment | escape }}</p>
+{% endif %}
+{% if tc_html %}{{ tc_html }}{% endif %}
+{% if standard %}
+  <div class="cover-development">
+  {% if committee or society %}
+    <p>Developed by the</p>
+    {% if committee %}<p class="cover-committee">{{ committee | escape }}</p>{% endif %}
+    {% if society %}
+      {% if committee %}<p>of the</p>{% endif %}
+      <p class="cover-society">{{ society | escape }}</p>
+    {% endif %}
+  {% endif %}
+  {% if approved %}<p class="cover-approved">Approved {{ approved | escape }}</p>{% endif %}
+    <p class="cover-board">IEEE SA Standards Board</p>
+  </div>
+{% endif %}
+{% if stage_html %}{{ stage_html }}{% endif %}
+</div>
+{% if dates_html %}{{ dates_html }}{% endif %}
+{% if descriptors != "" %}
+  <p class="cover-descriptors"><strong>Descriptors:</strong> {{ descriptors | escape }}</p>
+{% endif %}
+<hr class="cover-separator" />
