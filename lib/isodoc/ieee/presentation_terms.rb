@@ -92,13 +92,22 @@ module IsoDoc
         ret = collapse_term_template(
           pref: term.at(ns("./fmt-preferred"))&.remove,
           def: term.at(ns("./fmt-definition")),
-          rels: term.at(ns("./fmt-related"))&.remove,
+          rels: extract_term_related(term),
           source: term.at(ns("./fmt-termsource"))&.remove,
           fns: term.xpath(ns("./fn")).map(&:remove),
         )
         term.at(ns("./fmt-admitted"))&.remove
         ins = term.at(ns("./fmt-definition")) and
           ins.children = ret
+      end
+
+      # Renders the related terms before detaching them: a detached node
+      # loses the namespace its descendants inherit, and so is not searchable
+      def extract_term_related(term)
+        rels = term.at(ns("./fmt-related"))
+        ret = collapse_term_related(rels)
+        rels&.remove
+        ret
       end
 
       def collapse_term_related(rels)
@@ -141,7 +150,7 @@ module IsoDoc
           src = "<span class='fmt-termsource-delim'>(</span>#{to_xml(opt[:source].children).strip}<span class='fmt-termsource-delim'>)</span>"
         end
         opt[:fns].empty? or fn = opt[:fns].map { |f| to_xml(f) }.join
-        "#{collapse_term_related(opt[:rels])} #{src}#{fn}".strip
+        "#{opt[:rels]} #{src}#{fn}".strip
       end
 
       def collapse_term_pref(opt)

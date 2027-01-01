@@ -2029,4 +2029,30 @@ RSpec.describe IsoDoc do
     label = xml.at("//termnote[@id = 'N1']/fmt-xref-label[not(@container)]")
     expect(label.text.strip).to eq("Note")
   end
+
+  it "renders related terms in a document using the standoc namespace" do
+    input = <<~INPUT
+      <metanorma xmlns="https://www.metanorma.org/ns/standoc">
+        <sections><terms id="A" obligation="normative">
+          <title>Terms</title>
+          <term id="B">
+            <preferred><expression><name>drift</name></expression></preferred>
+            <related type="seealso">
+              <preferred><expression><name>drift rate</name></expression></preferred>
+              <xref target="B"/>
+            </related>
+            <definition><verbal-definition><p>A change.</p></verbal-definition></definition>
+          </term>
+        </terms></sections>
+      </metanorma>
+    INPUT
+    output = IsoDoc::Ieee::PresentationXMLConvert.new(presxml_options)
+      .convert("test", input, true)
+    ns = { "x" => "https://www.metanorma.org/ns/standoc" }
+    definition = Moxml.new.parse(output).at_xpath("//x:term/x:fmt-definition", ns)
+
+    expect(definition.at_xpath(".//x:em", ns).text).to eq("See also:")
+    expect(definition.at_xpath(".//x:fmt-preferred", ns).text.strip)
+      .to eq("drift rate")
+  end
 end
