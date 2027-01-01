@@ -37,13 +37,13 @@ RSpec.describe IsoDoc do
                   <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='author'>text3</eref>
                   <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='no-biblio-tag'>text4</eref>
                   <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967'><locality type="clause"><referenceFrom>1</referenceFrom></locality></eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='title'><locality type="clause"><referenceFrom>2</referenceFrom><</locality></eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='author'><locality type="clause"><referenceFrom>3</referenceFrom><</locality></eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom><</locality></eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967'><locality type="clause"><referenceFrom>1</referenceFrom><</locality>text1</eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='title'><locality type="clause"><referenceFrom>2</referenceFrom><</locality>text2</eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='author'><locality type="clause"><referenceFrom>3</referenceFrom><</locality>text3</eref>
-                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom><</locality>text4</eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='title'><locality type="clause"><referenceFrom>2</referenceFrom></locality></eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='author'><locality type="clause"><referenceFrom>3</referenceFrom></locality></eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom></locality></eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967'><locality type="clause"><referenceFrom>1</referenceFrom></locality>text1</eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='title'><locality type="clause"><referenceFrom>2</referenceFrom></locality>text2</eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='author'><locality type="clause"><referenceFrom>3</referenceFrom></locality>text3</eref>
+                  <eref type='inline' bibitemid='ref4' citeas='ISO 639:1967' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom></locality>text4</eref>
                   <eref type='inline' bibitemid='Johns' citeas='ISO 639:1967'/>
                   <eref type='inline' bibitemid='ref5' citeas='[B2]'/>
                   <eref type='inline' bibitemid='ref5' citeas='[B2]' style='title'/>
@@ -54,13 +54,13 @@ RSpec.describe IsoDoc do
                   <eref type='inline' bibitemid='ref5' citeas='[B2]' style='author'>text3</eref>
                   <eref type='inline' bibitemid='ref5' citeas='[B2]' style='no-biblio-tag'>text4</eref>
                   <eref type='inline' bibitemid='ref5' citeas='[B2]'><locality type="clause"><referenceFrom>1</referenceFrom></locality></eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='title'><locality type="clause"><referenceFrom>2</referenceFrom><</locality></eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='author'><locality type="clause"><referenceFrom>3</referenceFrom><</locality></eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom><</locality></eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]'><locality type="clause"><referenceFrom>1</referenceFrom><</locality>text1</eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='title'><locality type="clause"><referenceFrom>2</referenceFrom><</locality>text2</eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='author'><locality type="clause"><referenceFrom>3</referenceFrom><</locality>text3</eref>
-                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom><</locality>text4</eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='title'><locality type="clause"><referenceFrom>2</referenceFrom></locality></eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='author'><locality type="clause"><referenceFrom>3</referenceFrom></locality></eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom></locality></eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]'><locality type="clause"><referenceFrom>1</referenceFrom></locality>text1</eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='title'><locality type="clause"><referenceFrom>2</referenceFrom></locality>text2</eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='author'><locality type="clause"><referenceFrom>3</referenceFrom></locality>text3</eref>
+                  <eref type='inline' bibitemid='ref5' citeas='[B2]' style='no-biblio-tag'><locality type="clause"><referenceFrom>4</referenceFrom></locality>text4</eref>
                   <eref type='inline' bibitemid='ref6' citeas='[B1]'/>
                   <eref type='inline' bibitemid='ref8' citeas='[B4]'/>
                 </p>

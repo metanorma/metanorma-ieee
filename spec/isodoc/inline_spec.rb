@@ -745,7 +745,9 @@ RSpec.describe IsoDoc::Ieee do
     xml = Nokogiri::XML(IsoDoc::Ieee::PresentationXMLConvert.new({})
       .convert("test", input, true))
     xml = xml.at("//xmlns:p[@id = 'A']")
-    expect(strip_guid(xml.to_xml))
-      .to be_xml_equivalent_to output
+    # the paragraph alone has no declaration for the m: prefix of its math
+    wrap = "<x xmlns:m='http://www.w3.org/1998/Math/MathML'>%s</x>"
+    expect(format(wrap, strip_guid(xml.to_xml)))
+      .to be_xml_equivalent_to format(wrap, output)
   end
 end
