@@ -76,7 +76,8 @@ module IsoDoc
         docxml.xpath(ns("//*[termnote]")).each do |t|
           c = Counter.new
           sequence = UUIDTools::UUID.random_create.to_s
-          notes = t.xpath(ns("./termnote"))
+          # a license note becomes a footnote, and takes no note number
+          notes = t.xpath(ns("./termnote[not(@type = 'license')]"))
           notes.noblank.each do |n|
             # blank for a lone note, which takes no number: not "Note 0"
             num = increment_label(notes, n, c)

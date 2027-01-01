@@ -72,8 +72,11 @@ module IsoDoc
         math = node.to_xml.gsub(/ xmlns=["'][^"']+["']/, "")
           .gsub(%r{<[^:/]+:}, "<").gsub(%r{</[^:/]+:}, "</")
         ret = Plurimath::Math.parse(math, "mathml").to_latex
-        ret = HTMLEntities.new.encode(ret, :basic)
-        node.next = "<latexmath>#{ret}</latexmath>"
+        # An element of the document: markup parsed at the math node takes
+        # the math node's MathML namespace
+        dup = node.document.create_element("latexmath")
+        dup.text = ret
+        node.next = dup
       rescue StandardError => e
         warn "Failure to convert MathML to LaTeX\n#{node.parent.to_xml}\n#{e}"
       end
