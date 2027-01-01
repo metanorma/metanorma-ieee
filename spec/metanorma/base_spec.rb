@@ -287,7 +287,7 @@ RSpec.describe Metanorma::Ieee do
           <title type="title-abbrev" language="en">Draft Std. for Document title</title>
           <title type="main" language="en">Draft Standard for Document title</title>
           <title language="en" type="title-main">Document title</title>
-          <docidentifier type="IEEE" primary="true">IEEE Draft 1000/D3, 2026</docidentifier>
+          <docidentifier type="IEEE" primary="true">IEEE Draft 1000/D3, #{Date.today.year}</docidentifier>
                   <docnumber>1000</docnumber>
                    <contributor>
              <role type="author"/>

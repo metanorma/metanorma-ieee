@@ -895,7 +895,7 @@ RSpec.describe Metanorma::Ieee do
 
   
   
-  <docidentifier type="ETSI" primary="true">ETSI GS ZSM 012 V1.1.1 (2022-12)</docidentifier>
+  <docidentifier type="ETSI" primary="true">ETSI GS ZSM 012 V1.1.1</docidentifier>
   
   
   
@@ -1334,7 +1334,7 @@ RSpec.describe Metanorma::Ieee do
 
 
   
-  <docidentifier type="ITU" primary="true">ITU-R P.838-3</docidentifier>
+  <docidentifier type="ITU" primary="true">ITU-R P.838</docidentifier>
   
   
   
@@ -1344,7 +1344,7 @@ RSpec.describe Metanorma::Ieee do
 
 
   
-  <docidentifier type="ITU" primary="true">ITU-R P.839-4</docidentifier>
+  <docidentifier type="ITU" primary="true">ITU-R P.839</docidentifier>
   
   
   

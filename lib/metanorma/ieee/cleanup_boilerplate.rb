@@ -64,7 +64,7 @@ module Metanorma
       end
 
       def emeritus_sign(xml)
-        p = xml.at(".//p[@type = 'emeritus_sign']") or return
+        p = xml.at("//p[@type = 'emeritus_sign']") or return
         ul = xml.at("//clause[@anchor = 'boilerplate-participants-sb']//ul") or
           return
         has_asterisk = ul.xpath(".//p")&.any? do |li|

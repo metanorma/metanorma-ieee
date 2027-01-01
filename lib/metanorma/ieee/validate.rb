@@ -142,8 +142,17 @@ module Metanorma
                { hierarchicalassets: @hierarchical_assets })
         # don't process refs without relaton-render init
         xrefs.parse_inclusions(clauses: true, assets: true)
-          .parse(Moxml.new.parse(xmldoc.to_xml, strict: false))
+          .parse(Moxml.new.parse(namespaced_xml(xmldoc), strict: false))
         xrefs
+      end
+
+      # Validation runs before the document namespace is declared, and
+      # the numbering finds nothing without it.
+      def namespaced_xml(xmldoc)
+        xmldoc.root.namespace and return xmldoc.to_xml
+        xmldoc.to_xml.sub(/<#{xmldoc.root.name}\b/) do |tag|
+          "#{tag} xmlns='#{@conv.xml_namespace}'"
+        end
       end
 
       def image_name_prefix(xmldoc)
