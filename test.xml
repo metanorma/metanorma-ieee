@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="1.7.20" schema-version="v2.3.0" flavor="ieee">
+<metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="1.7.8" schema-version="v2.3.0" flavor="ieee">
 <bibdata type="standard">
 <title type="title-abbrev" language="en">IEEE Std. for A</title>
 <title type="main" language="en">IEEE Standard for A</title>
@@ -8,13 +8,13 @@
 <name>Institute of Electrical and Electronic Engineers</name>
 <abbreviation>IEEE</abbreviation></organization></contributor><contributor><role type="publisher"/><organization>
 <name>Institute of Electrical and Electronic Engineers</name>
-<abbreviation>IEEE</abbreviation></organization></contributor><language>en</language><script>Latn</script><status><stage>approved</stage></status><copyright><from>2027</from><owner><organization>
+<abbreviation>IEEE</abbreviation></organization></contributor><language>en</language><script>Latn</script><status><stage>approved</stage></status><copyright><from>2026</from><owner><organization>
 <name>Institute of Electrical and Electronic Engineers</name>
 <abbreviation>IEEE</abbreviation></organization></owner></copyright><ext><doctype>standard</doctype><subdoctype>document</subdoctype><flavor>ieee</flavor><stage>approved</stage></ext></bibdata><metanorma-extension><semantic-metadata><stage-published>true</stage-published></semantic-metadata>
 <presentation-metadata><toc-heading-levels>2</toc-heading-levels><html-toc-heading-levels>2</html-toc-heading-levels><doc-toc-heading-levels>2</doc-toc-heading-levels><pdf-toc-heading-levels>2</pdf-toc-heading-levels></presentation-metadata></metanorma-extension>
 <boilerplate><copyright-statement>
 
-<clause id="_ee8776b1-b9b3-1a79-c050-569c51d45f1f" inline-header="false" obligation="normative"><p id="_78e3da85-f71c-7d29-0dc7-ab57a81c67c3" anchor="copyright" align="left">Copyright © 2027 by The Institute of Electrical and Electronics Engineers, Inc.<br/> Three Park Avenue<br/> New York, New York 10016-5997, USA</p>
+<clause id="_942f93c6-3773-40d8-7ce6-a45300ea0454" inline-header="false" obligation="normative"><p id="_ad4bb44a-c71b-79ef-cd3d-464798a56c23" anchor="copyright" align="left">Copyright © 2026 by The Institute of Electrical and Electronics Engineers, Inc.<br/> Three Park Avenue<br/> New York, New York 10016-5997, USA</p>
 
 <p id="_23944417-305f-cfcd-5d8a-78dbfdf64407">All rights reserved.</p>
 </clause>
@@ -235,7 +235,7 @@ Users are encouraged to periodically check for errata.</p>
 <clause id="_c80f6526-dc06-b653-6c81-c7fdb9c5702b" inline-header="false" obligation="normative"><p id="_dd56b106-870c-e60e-641e-c874c2afc682" align="left">The Institute of Electrical and Electronics Engineers, Inc.<br/> 3 Park Avenue, New York, NY 10016-5997, USA</p>
 </clause>
 
-<clause id="_7240682f-7289-49db-7d7b-5ab6b625d650" inline-header="false" obligation="normative"><p id="_e1ed2cbc-e291-e181-b48e-9d740141d3ac">Copyright © 2027 by The Institute of Electrical and Electronics Engineers, Inc.<br/> All rights reserved. Published  XXX. Printed in the United States of America.</p>
+<clause id="_7403eb56-761f-9788-ed09-4ddb2cddcc30" inline-header="false" obligation="normative"><p id="_04336d05-518f-bbe2-2f84-82a1af158a64">Copyright © 2026 by The Institute of Electrical and Electronics Engineers, Inc.<br/> All rights reserved. Published  XXX. Printed in the United States of America.</p>
 </clause>
 
 <clause id="_0f399c27-5630-4570-31c8-accf9b062f7a" inline-header="false" obligation="normative"><p id="_d4ca6cb3-27bc-753f-dc2a-150ef6046673">IEEE is a registered trademark in the U.S. Patent &amp; Trademark Office, owned by The Institute of Electrical and Electronics Engineers, Incorporated.</p>
