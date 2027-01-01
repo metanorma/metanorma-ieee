@@ -51,6 +51,15 @@ module Metanorma
           }
         end
 
+        # The type in the document language. metanorma reads <doctype> of this
+        # model only after 3.6.30.
+        def cover_doctype_value(bibdata)
+          types = Array(safe_attr(safe_attr(bibdata, :ext), :doctype_element))
+          type = types.find { |t| safe_attr(t, :language) == language } ||
+            types.first
+          cover_date_text(type) || super
+        end
+
         # The maturity band names the stage alone: every date is shown once,
         # in the date list or on the approval line.
         def cover_stage_html(bibdata)
@@ -86,6 +95,17 @@ module Metanorma
           end.flat_map { |c| Array(c.organization&.subdivision) }
           subdivision = subdivisions.find { |s| s.type == type }
           subdivision && cover_subdivision_name(subdivision)
+        end
+
+        # metanorma has this after 3.6.30. It is repeated here so that the
+        # cover also renders with the older releases the gemspec allows.
+        def cover_subdivision_name(subdivision)
+          Array(safe_attr(subdivision, :name)).each do |name|
+            text = cover_date_text(name) ||
+              Array(safe_attr(name, :content)).join
+            return text.strip unless text.strip.empty?
+          end
+          nil
         end
 
         def cover_amendment(bibdata)
